@@ -1,0 +1,14 @@
+[
+  {"file": "tools/scan.mjs", "from": "const lost = blind(list); if (lost.length)", "to": "const lost = []; if (lost.length)", "why": "the scan no longer proves that it sees", "test": "the scan stops when it no longer sees what is planted"},
+  {"file": "tools/scan.mjs", "from": "for (const { id, bytes } of bytesOf(root, [...past.keys()]))", "to": "for (const { id, bytes } of bytesOf(root, []))", "why": "the old versions are not read", "test": "a leak that was erased is still found in the old version, with its commit"},
+  {"file": "tools/scan.mjs", "from": "for (const { where, text } of told(root)) found.push(...judge(text, where, list));", "to": "", "why": "the words of a commit are not read", "test": "the words, the author and the address of a commit are read, and those of a tag"},
+  {"file": "tools/scan.mjs", "from": "if (!existsSync(file)) throw", "to": "if (existsSync(file) && !existsSync(file)) throw", "why": "a missing list is not said", "test": "a list that is missing, empty or without one of its kinds stops the scan"},
+  {"file": "tools/scan.mjs", "from": "if (own.broken) hits.push", "to": "if (own.never) hits.push", "why": "a broken file passes", "test": "a file that nobody can vouch for stops the scan"},
+  {"file": "tools/scan/past.mjs", "from": "'--root', '-m', '--raw'", "to": "'--root', '--raw'", "why": "a line written while merging is not read", "test": "an old name of a file is found, on a branch and in a merge too"},
+  {"file": "tools/scan/past.mjs", "from": "'--cached', '--others', '--exclude-standard'", "to": "'--cached'", "why": "a new file is not read before its commit", "test": "a file that is not committed yet is read too, and an ignored one is not"},
+  {"file": "tools/scan/list.mjs", "from": "<= (MAY_SAY[where] ?? 0)", "to": "<= (MAY_SAY[where] ?? 9)", "why": "any file may name others", "test": "the notice and the history page may name others, the page once, and nobody of the private list"},
+  {"file": "tools/scan/list.mjs", "from": "if (!rows.some((r) => r.group === g)) throw", "to": "if (!g) throw", "why": "an empty list passes", "test": "a list that is missing, empty or without one of its kinds stops the scan"},
+  {"file": "tools/scan/written.mjs", "from": "packed(inflateSync, body.subarray(name + 2))", "to": "body.subarray(name + 2)", "why": "the packed notes of a picture are not opened", "test": "a word written in the notes of a picture is found, packed or not"},
+  {"file": "tools/scan/written.mjs", "from": "/^(?:IDAT|fdAT|", "to": "/^(?:fdAT|", "why": "the pixels of a picture are read as words", "test": "the pixels of a picture and the samples of a sound are never read"},
+  {"file": "tools/scan/written.mjs", "from": "=== 0x8825) return true", "to": "=== 0x8825) return false", "why": "the place of a photo is not seen", "test": "a photo that says where it was taken is found"}
+]

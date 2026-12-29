@@ -1,0 +1,9 @@
+Person.settings | record | what the member chose in Settings, with the drawings of their Desktop | the page, the Directory's line, the sign-in | until an erase | self
+Person.layouts | record | the places of the windows, for each look and each size of screen | the page when it opens | until an erase | self
+Person.desk_icons | record | where the member put each icon of the Desktop, for each size of grid | the Desktop | until an erase | self
+Person.shortcuts | record | the shortcuts that the member put on the Desktop | the Desktop | until an erase | self
+Person.seats | view | the conferences where the member has a place of their own | the Desktop, the search | until an erase | self
+Person.marks | record | how far the member has read each conference | the Desktop, for the unread flags | until an erase | self
+Person.notices_read | record | the announcements that the member read in each conference | the window of a conference, for the unread flags | until an erase | self
+Person.first_reads | record | when the member read each post for the first time | the History of a post | until an erase | self
+Person.home | record | the number of the BBS that the member made, until it ends or somebody else runs it | the Desktop, the door that makes one | until an erase | self

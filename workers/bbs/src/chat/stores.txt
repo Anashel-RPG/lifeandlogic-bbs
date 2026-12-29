@@ -1,0 +1,14 @@
+Room.lines | record | one line of talk: its number, who said it, its text, its time, and what the operator decided | the room, and the operator for one reported line | 30 days | rooms
+Room.members | row | the number of each member who has a place in a private room | the room, at each question | until an erase | rooms
+Room.asks | state | an invitation that waits: who asks, who is asked | the room, when somebody says yes | 30 days | rooms
+Room.here | state | who is in the room now, when a place that fell ends, who fell silent, and who does not show that they are online | the room, for its list of people | until an erase | rooms
+Room.about | record | the name of the room, what it is about, whether it is private, who made it | the room, at each question | until an erase | rooms
+Room.last | mark | the number of the last line | the room, for the next line | no end | stays: a number that says nothing of anybody
+Room.ended | mark | when the room ended | the room, so that it never opens again | no end | stays: a date that says nothing of anybody
+Room.entry:erased | mark | the number of an account that ended, with no name | the room alone, so that nothing late writes the person again | no end | stays: a number that names nobody
+Person.invitations | record | an invitation to a room: who asks, the room, the answer | the member, in Chat and in their MailBox | 30 days | self
+Person.chats | row | the private rooms where this member has a place | the member, in the list of their rooms | until an erase | self
+Person.talks | state | the rooms and the conferences where each session opened a line | the member's object, when a session ends | until an erase | self
+Room.owed | state | an invitation that has not reached the object of the person invited yet, by its number | the room, at its next ring | until an erase | rooms
+Room.ceiling/peak | mark | the busiest second of the day | the room, for its report of the night | no end | stays: it names no person
+Room.ceiling/said | mark | the day when the room last said that it is almost full | the room, for its report of the night | no end | stays: it names no person

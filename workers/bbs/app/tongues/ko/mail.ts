@@ -1,0 +1,73 @@
+// follows: simple
+// The words of MailBox, of a message, of a draft and of a history in Korean.
+import type { Pack } from '../types';
+
+export const mail: Pack['mail'] = {
+  ENVELOPE: {
+    from: '보낸 사람', subject: '제목', to: '받는 사람', cc: '참조', bcc: '숨은 참조', untitled: '(제목 없음)',
+    viewIt: '보기', view: (name: string): string => `“${name}” 보기`, downloadIt: '내려받기', download: (name: string): string => `“${name}” 내려받기`,
+    noWindow: '창에서 열 수 없는 형식입니다. 내려받을 수는 있습니다.',
+  },
+  NAMES: {
+    found: (field: string): string => `“${field}” 칸에 넣을 이름`, conference: '게시판', remove: (name: string): string => `“${name}” 빼기`,
+    added: (name: string): string => `“${name}” 이름을 추가했습니다.`, removed: (name: string): string => `“${name}” 이름을 뺐습니다.`,
+    count: (n: number): string => `이름 ${n}개. 아래쪽 화살표 키를 눌러 고르세요.`,
+    nobody: (typed: string): string => `“${typed}” 이름을 쓰는 사람이 없습니다. 이름을 고치거나 “회원 명부” 창을 여세요.`,
+    several: (typed: string): string => `“${typed}” 이름에 맞는 사람이 여럿입니다. 목록에서 하나를 고르세요.`,
+    part: (typed: string, name: string): string => `“${typed}” 부분만 입력했습니다. “${name}” 이름을 모두 쓰거나 목록에서 고르세요.`,
+    offline: (typed: string): string => `“${typed}” 이름은 온라인일 때 확인할 수 있습니다. 쓴 내용은 여기에 남습니다.`,
+    correct: (name: string): string => `“${name}” 고치기`,
+  },
+  COMPOSE: {
+    title: '새 메시지', titled: (subject: string): string => `새 메시지 • ${subject}`, from: '보낸 사람', subject: '제목', to: '받는 사람', cc: '참조', bcc: '숨은 참조', file: '파일',
+    message: '메시지', more: '참조, 숨은 참조, 중요도', attach: '파일 첨부…', directory: '회원 명부…', send: '보내기', writeOn: '계속 쓰기',
+    priority: '중요도', priorities: [['normal', '보통'], ['urgent', '긴급'], ['bulk', '단체']],
+    unsent: '보내지 않은 메시지', waiting: '파일을 기다리는 중', wrote: (name: string, when: string): string => `${when}, ${name} 님이 쓴 내용:`,
+    goneTo: '받는 사람, 참조, 숨은 참조에 더 이상 존재하지 않는 이름이 있습니다. 이름을 고친 다음 다시 보내세요.',
+    changed: '조금 전 다른 기기에서 이 초안이 바뀌었습니다. 읽어 본 다음 다시 보내세요.', saved: '저장됨', device: '이 기기에 보관됨', unkept: '아직 저장되지 않았습니다. 이 창을 열어 두세요.',
+    noOne: '“받는 사람” 칸에 이름을 쓴 다음 보내세요.', noText: '내용을 쓰거나 파일을 첨부한 다음 보내세요.', sending: '보내는 중…', sent: '메시지를 보냈습니다.',
+    leaves: (when: string): string => `메시지가 차례를 기다립니다. ${when} 자동으로 전송됩니다.`, waitsFiles: '파일이 모두 올라오면 메시지가 자동으로 전송됩니다.',
+    fileOut: (name: string): string => `“${name}” 파일을 첨부하지 못했습니다. 메시지는 보내지 않았습니다. 파일을 다시 첨부하거나 “보내기” 버튼을 누르세요.`,
+    waits: (there: boolean): string => (there ? '지금은 BBS가 메시지를 받을 수 없습니다. 기다리다가 가능해지면 자동으로 전송됩니다.' :
+      '오프라인 상태입니다. 메시지가 기다리다가 온라인이 되면 자동으로 전송됩니다.'),
+    returned: (why: string): string => `메시지를 보내지 못했습니다. ${why}`,
+    thisOne: '이 게시판', reader: (name: string): string => `이제 “${name}” 게시판은 읽기만 할 수 있고 글은 쓸 수 없습니다. 쓴 내용은 여기에 남습니다.`,
+    twice: '다른 기기에서도 이 초안을 바꿨습니다. 그 내용은 메일함에 별도의 초안으로 있습니다.',
+    other: '다른 기기에서 이 초안을 바꿨습니다. 지금 보이는 것이 마지막 내용입니다.',
+    gone: '다른 기기에서 이미 보냈거나 버린 메시지입니다.',
+    again: '다른 기기에서 이미 보냈거나 버린 메시지입니다. 마지막에 쓴 내용은 여기 새 초안에서 이어집니다.', leaving: '메시지를 보내는 중입니다.',
+    ask: { title: '이 메시지를 닫을까요?', text: '아직 보내지 않았습니다. 지금 보내거나 메일함에 초안으로 보관하거나 버릴 수 있습니다.', send: '보내기', keep: '보관', discard: '버리기' },
+    drop: { title: '이 초안을 버릴까요?', text: '내용과 파일이 완전히 삭제됩니다.', yes: '버리기', no: '돌아가기' },
+    kept: '초안을 메일함에 보관했습니다.', keptHere: '초안을 이 기기에 보관했습니다. 가능해지면 BBS로 옮깁니다.', discarded: '초안을 버렸습니다.',
+    notKept: 'BBS가 응답하지 않고 이 브라우저도 내용을 보관하지 않습니다. 닫기 전에 쓴 내용을 복사하세요.',
+    undone: '실행을 취소했습니다.', redone: '다시 실행했습니다.', quoted: '메시지를 인용했습니다.',
+  },
+  MAIL: {
+    title: '메일함', trash: '휴지통', list: '메시지', folders: '폴더', columns: { who: '이름', size: '크기', subject: '제목', at: '날짜' }, empty: '메시지가 없습니다.',
+    folder: '폴더', files: (n: number): string => `파일 ${n}개`, goneFolder: '더 이상 존재하지 않는 폴더입니다.', trashNote: '여기에 있는 것은 30일 동안 복원할 수 있습니다.',
+    to: (names: string): string => (names ? `받는 사람: ${names}` : '받는 사람: 아직 없음'),
+    unread: (n: number): string => `안 읽음 ${n}개`, inside: (n: number): string => `메시지 ${n}개`, rename: '이름 바꾸기…',
+    unsent: '보내지 않음', waiting: '대기 중', returned: '전송 실패', urgent: '긴급', bulk: '단체', here: '보내지 않음, 이 기기에 있음', leaves: (when: string): string => `${when} 전송`,
+    message: '메시지', leavesAt: (when: string): string => `메시지가 차례를 기다립니다. ${when} 자동으로 전송됩니다.`,
+    made: (name: string): string => `“${name}” 폴더를 만들었습니다.`, renamed: (name: string): string => `폴더 이름을 바꿨습니다: “${name}”.`,
+    noFolder: '아직 폴더가 없습니다. 먼저 하나 만드세요.', openDraft: '이 초안은 창에 열려 있습니다. 먼저 그 창을 닫으세요.', again: '다시 시도',
+    gone: '더 이상 존재하지 않거나 내 것이 아닌 메시지입니다.', inTrash: '휴지통에 있는 메시지입니다.', putBack: '복원', write: '새 메시지',
+    deleted: (n: number): string => (n === 1 ? '휴지통으로 옮겼습니다. 30일 동안 복원할 수 있습니다.' : `${n}개를 휴지통으로 옮겼습니다. 30일 동안 복원할 수 있습니다.`),
+    restored: '복원했습니다.', moved: (to: string): string => `“${to}” 폴더로 옮겼습니다.`,
+    noUnread: '안 읽은 메시지가 없습니다.', markedUnread: '안 읽음으로 표시했습니다.', markedRead: '읽음으로 표시했습니다.', later: '오프라인 상태입니다. 온라인일 때 다시 시도하세요.',
+    dropFull: (name: string, n: number) => ({ title: `“${name}” 폴더와 그 안의 내용을 삭제할까요?`,
+      text: `안에 항목 ${n}개가 있습니다. 모두 휴지통으로 가고 30일 동안 복원할 수 있습니다.`, yes: '모두 삭제', no: '돌아가기' }),
+    dropSure: (name: string, n: number) => ({ title: '정말 삭제할까요?', text: `“${name}” 폴더와 그 안의 항목 ${n}개가 지금 메일함에서 사라집니다.`, yes: '예, 모두 삭제', no: '돌아가기' }),
+    moveTitle: '폴더로 옮기기', move: '옮기기', cancel: '취소', newFolder: '새 폴더…', folderTitle: '새 폴더', folderName: '이름', folderIn: '상위 폴더', create: '만들기',
+    renameTitle: '폴더 이름 바꾸기', renameIt: '이름 바꾸기', noName: '폴더 이름을 입력하세요.', taken: '이곳에 같은 이름의 폴더가 있습니다. 다른 이름을 고르세요.',
+    room: '비공개 채팅에 초대받았습니다.', roomOpen: '초대 보기', answered: { yes: '수락했습니다.', no: '거절했습니다.', maybe: '미정이라고 답했습니다.' },
+  },
+  UNSEND: {
+    result: '보내기 취소: 받은 사람별 결과', gone: '회수함', kept: '폴더에 있어 그대로 남음', waiting: '회수하는 중', person: '사람', what: '결과',
+  },
+  HISTORY: {
+    title: '이력', event: '내용', user: '사용자', date: '날짜', none: '아직 아무 일도 없습니다.',
+    acts: { created: '작성', sent: '전송', delivered: '도착', read: '읽음', downloaded: '내려받음', replied: '답장함', forwarded: '전달함', unsent: '보내기 취소',
+      approved: '승인', refused: '거절', removed: '내림', restored: '복원' },
+  },
+};

@@ -1,0 +1,11 @@
+Person.profile | record | the place, the text and the number of the picture of My Profile | every member who opens the profile, the Directory's line | until an erase | self
+Person.profile-held | record | the place, the text and the number of the picture of a profile that a report for the law closed, until the police have the notice or the operator gives it back | the object itself, to give the profile back when the report was a mistake; no page shows it | until an erase | self
+Person.here | state | whether a page of this member is open now, gone when the last page closes | the profile and the Directory, when the member chose to show it | until an erase | self
+Person.blocks | record | the people that this member blocked, with the name and the date of that day, until the member unblocks them | this member's own pages, the mail, the chat | until an erase | self
+Directory.names | record | every name that is taken, and for 30 days the names that a member left | the Directory alone, when somebody chooses a name | until an erase | directory
+Directory.people | view | name, place, chat and online mark of the members who are listed now | every member, in the Directory | until an erase | directory
+Directory.words | view | the words of those names, without capitals and accents | the search of the Directory | until an erase | directory
+Directory.owed | state | what the Directory still has to tell its neighbours | the Directory alone | until an erase | directory
+Directory.ceiling/peak | mark | the busiest second of the day | the log of the night | no end | stays: it names no person
+Directory.ceiling/said | mark | the last day when half of a ceiling was told | the log of the night | no end | stays: it names no person
+Directory.entry:erased | mark | the number of an account that ended, with no name | the Directory alone, so that nothing late writes the person again | no end | stays: a number that names nobody

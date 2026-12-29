@@ -1,0 +1,87 @@
+{
+ "apple-touch-icon.png": {
+  "files": 1,
+  "bytes": 802,
+  "digest": "aee9090e6878d31090e73767"
+ },
+ "favicon.ico": {
+  "files": 1,
+  "bytes": 1206,
+  "digest": "c533d076b7bbf7a57ddfb2ff"
+ },
+ "font/harbour-system.woff2": {
+  "files": 1,
+  "bytes": 3692,
+  "digest": "32a2ff700679531de2c579e2"
+ },
+ "icons/commands": {
+  "files": 334,
+  "bytes": 4968367,
+  "digest": "b4ad5e71eba09add01343f04"
+ },
+ "icons/deepspace": {
+  "files": 334,
+  "bytes": 5521972,
+  "digest": "4ce11a9ad181790274172cee"
+ },
+ "icons/enamel": {
+  "files": 334,
+  "bytes": 5152381,
+  "digest": "808ee6c0976d304eefff05fe"
+ },
+ "icons/sodapop": {
+  "files": 334,
+  "bytes": 4966820,
+  "digest": "e2ffa165769c7a29c375a1a6"
+ },
+ "icons/workshop": {
+  "files": 334,
+  "bytes": 4990689,
+  "digest": "734fe72a05cf6178d6b5e97d"
+ },
+ "letter.jpg": {
+  "files": 1,
+  "bytes": 116959,
+  "digest": "391c1bafff218164bceb3944"
+ },
+ "mark-16.png": {
+  "files": 1,
+  "bytes": 291,
+  "digest": "aa74b4726094b67717e9d1e9"
+ },
+ "mark-192.png": {
+  "files": 1,
+  "bytes": 969,
+  "digest": "6b8ffb933c2c4b2eb3465dca"
+ },
+ "mark-32.png": {
+  "files": 1,
+  "bytes": 500,
+  "digest": "31f04765f4ec6bf36101716f"
+ },
+ "roles.ts": {
+  "files": 1,
+  "bytes": 20767,
+  "digest": "48f486c0e126d79edaac3ff9"
+ },
+ "social.jpg": {
+  "files": 1,
+  "bytes": 251906,
+  "digest": "fb16d7cce47ec03aa7942f31"
+ },
+ "splash/harbour-small.webp": {
+  "files": 1,
+  "bytes": 124736,
+  "digest": "3bcbe3346a7b45d8311fe53f"
+ },
+ "splash/harbour.jpg": {
+  "files": 1,
+  "bytes": 609710,
+  "digest": "62cc6adc8e84b3d62d43e5d6"
+ },
+ "splash/harbour.webp": {
+  "files": 1,
+  "bytes": 360208,
+  "digest": "d70dfaab219b0705a7d6eb65"
+ }
+}

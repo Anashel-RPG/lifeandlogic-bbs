@@ -1,0 +1,15 @@
+{
+  // Plays the mail service, the vault and the portal for the practice place. It has no address: only the practice Workers reach it, by private bindings.
+  "name": "ll-bbs-stand-in-next",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-22",
+  "compatibility_flags": ["nodejs_als"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": { "enabled": true, "redact_query_string": true, "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false } },
+  "secrets": { "required": ["SEED"] },
+  "durable_objects": { "bindings": [{ "name": "POST_OFFICE", "class_name": "PostOffice" }] },
+  "exports": { "PostOffice": { "type": "durable-object", "storage": "sqlite" } }
+}

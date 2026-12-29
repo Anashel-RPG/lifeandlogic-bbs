@@ -1,0 +1,72 @@
+// follows: simple, quiet
+// The words of the menus and of the windows in French.
+import type { Pack } from '../types';
+
+export const shell: Pack['shell'] = {
+  WORDS: {
+    desktop: 'Accueil', mail: 'Boîte aux lettres', files: 'Bibliothèque de fichiers', search: 'Chercher…', close: 'Fermer la fenêtre', open: 'Ouvrir',
+    'new-folder': 'Nouveau dossier…', 'new-conference': 'Nouveau babillard…', announce: 'Nouvelle annonce…',
+    attach: 'Joindre un fichier…', download: 'Télécharger', export: 'Copie de mon compte…', leave: 'Supprimer mon compte…', 'sign-out': 'Se déconnecter', login: 'Se connecter…',
+    undo: 'Annuler', redo: 'Rétablir', select: 'Tout sélectionner', copy: 'Copier', delete: 'Supprimer', restore: 'Restaurer', move: 'Déplacer vers un dossier…',
+    compose: 'Nouveau message', reply: 'Répondre', 'reply-sender': 'Répondre à l’expéditeur', 'reply-conference': 'Répondre au babillard', 'reply-all': 'Répondre à tous',
+    quote: 'Répondre en citant', forward: 'Transférer',
+    send: 'Envoyer', unsend: 'Annuler l’envoi', 'save-draft': 'Enregistrer le brouillon', keep: 'Garder le brouillon et fermer', discard: 'Jeter le brouillon', flag: 'Marquer comme non lu',
+    'read-all': 'Tout marquer comme lu',
+    next: 'Prochain non lu', 'next-thread': 'Suivant dans le fil', 'prev-thread': 'Précédent dans le fil', history: 'Historique', report: 'Signaler…',
+    board: 'Babillards', community: 'Communauté', post: 'Nouvelle publication', about: 'À propos de ce babillard', access: 'Permissions', shortcut: 'Ajouter au Bureau',
+    'leave-conference': 'Quitter ce babillard…',
+    approve: 'Approuver', refuse: 'Refuser…', remove: 'Retirer…',
+    'make-home': 'Créer mon BBS…', 'open-home': 'Ouvrir mon BBS', 'edit-home': 'Personnaliser mon BBS…', 'edit-this-home': 'Personnaliser ce BBS…', 'join-home': 'Devenir membre de ce BBS',
+    'edit-board': 'Personnaliser le BBS principal…',
+    directory: 'Répertoire', chat: 'Clavardage public', 'new-room': 'Nouveau salon…', invite: 'Inviter à clavarder…', accept: 'Accepter', maybe: 'Peut-être', decline: 'Décliner',
+    'leave-room': 'Quitter le salon',
+    profile: 'Mon profil', settings: 'Réglages', block: 'Bloquer', unblock: 'Débloquer', blocked: 'Personnes bloquées', listed: 'Me mettre au Répertoire', reports: 'Mes signalements',
+    session: 'État de la session', 'end-session': 'Déconnecter cet appareil',
+    offline: 'Hors ligne',
+    console: 'Console de l’exploitant', members: 'Membres', log: 'Journal', telemetry: 'Télémétrie', notice: 'Avis à tous…', suspend: 'Suspendre…',
+    unsuspend: 'Lever la suspension ou l’exclusion…',
+    calendar: 'Calendrier', 'new-date': 'Nouvel événement…', today: 'Aller à aujourd’hui', day: 'Vue du jour', week: 'Vue de la semaine', month: 'Vue du mois', icons: 'Personnaliser cette icône…',
+    'move-icon': 'Déplacer l’icône', 'icons-back': 'Replacer les icônes', sort: 'Trier', tile: 'Juxtaposer les fenêtres',
+    stack: 'Empiler les fenêtres', arrange: 'Ranger les fenêtres', cycle: 'Fenêtre suivante',
+    'move-window': 'Déplacer la fenêtre', 'size-window': 'Changer la taille de la fenêtre', zoom: 'Agrandir la fenêtre', min: 'Réduire la fenêtre', shade: 'Enrouler la fenêtre',
+    'restore-positions': 'Replacer les fenêtres',
+    'letter-keys': 'Raccourcis d’une lettre', menus: 'Aller aux menus', help: 'Aide', guide: 'Guide d’utilisation', sysop: 'Soutien',
+  },
+  MENUS: { file: 'Fichier', edit: 'Édition', message: 'Message', board: 'Babillards', service: 'Services', view: 'Affichage', window: 'Fenêtre', help: 'Aide' },
+  SAY: {
+    menus: 'Menus', back: 'Retour', menu: 'Menu', palette: 'Commandes flottantes', movePalette: 'Déplacer la palette avec les touches fléchées', windowMenu: 'Menu de la fenêtre',
+    close: 'Fermer', minimize: 'Réduire', maximize: 'Agrandir', zoom: 'Zoom', back1: 'Rétablir la taille', collapse: 'Enrouler', expand: 'Dérouler',
+    divider: 'Hauteur des icônes',
+    opened: (title) => `Fenêtre ouverte : ${title}.`,
+    waiting: 'Ouverture…',
+    failed: 'Cette fenêtre n’a pas pu s’ouvrir. Fermez-la et réessayez.',
+    noScreen: 'Cette fenêtre n’est pas disponible.',
+    unavailable: (name) => `Cette commande n’est pas disponible ici : ${name}.`,
+    moving: 'Déplacez la fenêtre avec les touches fléchées. Appuyez sur Entrée pour garder la place ou sur Échap pour revenir.',
+    sizing: 'Changez la taille de la fenêtre avec les touches fléchées. Appuyez sur Entrée pour garder la taille ou sur Échap pour revenir.',
+    kept: 'C’est gardé.', given: 'La fenêtre a repris sa place.',
+    tiled: 'Les fenêtres sont côte à côte.', stacked: 'Les fenêtres sont empilées.', arranged: 'Les fenêtres sont rangées.', restored: 'Les fenêtres ont repris leur taille et leur place d’origine.',
+    copied: 'Copié dans le presse-papiers.', copyRefused: 'Votre navigateur n’a pas permis la copie. Utilisez les touches de copie de votre navigateur.', selected: 'Tout le texte est sélectionné.',
+    keysOn: 'Les raccourcis d’une lettre sont actifs.', keysOff: 'Les raccourcis d’une lettre sont désactivés.',
+    release: 'Une nouvelle version du BBS est prête. Vos fenêtres et votre texte reviendront.', load: 'La charger maintenant', later: 'Plus tard',
+    leave: {
+      title: 'Se déconnecter maintenant ?', stay: 'Rester', go: 'Se déconnecter et supprimer',
+      owed: ({ messages, drafts }) => {
+        const all = ([[messages, 'message'], [drafts, 'brouillon']] as const).filter(([n]) => n > 0).map(([n, word]) => `${n} ${word}${n < 2 ? '' : 's'}`), one = messages + drafts < 2;
+        return `${all.join(' et ')} ${one ? 'n’a' : 'n’ont'} pas quitté cet appareil. Si vous vous déconnectez maintenant, ${one ? 'il sera supprimé' : 'ils seront supprimés'}.`;
+      },
+      failed: (why) => `Votre session est encore ouverte. ${why}`,
+    },
+    onlyHere: (n) => (n < 2 ? 'Ce navigateur ne garde rien et votre message attend donc dans cette page. Laissez la page ouverte jusqu’à son départ.'
+      : `Ce navigateur ne garde rien et ${n} messages attendent donc dans cette page. Laissez la page ouverte jusqu’à leur départ.`),
+    signedOut: 'Votre session est fermée sur cet appareil.', signIn: 'Se connecter',
+    lostMessages: (n) => (n < 2 ? 'Un message n’avait pas quitté cet appareil et il a été supprimé.' : `${n} messages n’avaient pas quitté cet appareil et ils ont été supprimés.`),
+    lastWords: { saved: 'Ce que vous aviez écrit est dans vos brouillons.', lost: 'Vos derniers mots n’ont pas été enregistrés.' },
+    outSilent: 'Votre session est fermée sur cet appareil. Le BBS ne répond pas. Vérifiez votre connexion, puis réessayez.',
+    skip: 'Passer à la fenêtre ouverte', mail: (n) => (n < 2 ? `Nouveau courrier. ${n} message est non lu.` : `Nouveau courrier. ${n} messages sont non lus.`),
+    mailFrom: (who, subject) => `Nouveau courrier envoyé par ${who} : ${subject}`, offline: 'Hors ligne',
+    offlineLong: 'Vous êtes hors ligne. Vous pouvez lire ce qui était ouvert. Ce que vous écrivez attend ici.',
+    cannot: 'Le BBS ne répond pas',
+    notice: 'Avis de l’exploitant', gotIt: 'Fermer l’avis', silent: 'Le BBS ne répond pas. Vérifiez votre connexion, puis réessayez.', again: 'Réessayer',
+  },
+};

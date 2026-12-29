@@ -1,0 +1,7 @@
+[
+  {"file": "workers/bbs/app/home/community.ts", "from": "(b.home?.members ?? 0) - (a.home?.members ?? 0)", "to": "0", "why": "« Most members » gives the names in order", "test": "lists the newest first, or the fullest, the latest message or the names, and a tie goes by the names"},
+  {"file": "workers/bbs/app/kit/homes.ts", "from": "return ['home', { id }];", "to": "return ['home', { id, in: '1' }];", "why": "nobody ever sees the splash that a member made", "test": "leads to its splash each time, as a call to it"},
+  {"file": "workers/bbs/app/kit/store.ts", "from": "everything().filter((c) => c.home?.entry !== 'ask' || inHome(c.id))", "to": "everything()", "why": "a BBS that asks first stands among the conferences that a person can open and search", "test": "a BBS that asks first is a card, and a conference like the others for somebody who is in it"},
+  {"file": "workers/bbs/app/home/cut.ts", "from": "x: (wide - w) / 2, y: (high - h) / 2,", "to": "x: 0, y: 0,", "why": "the picture of a welcome loses its middle", "test": "keeps the middle of a picture, three wide for two high, and makes no small one larger"},
+  {"file": "workers/bbs/app/home/cut.ts", "from": "Math.min(WIDE, w)", "to": "WIDE", "why": "a small picture is made larger, and blurred", "test": "keeps the middle of a picture, three wide for two high, and makes no small one larger"}
+]

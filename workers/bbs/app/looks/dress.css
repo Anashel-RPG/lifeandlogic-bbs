@@ -1,0 +1,85 @@
+/* follows: simple
+   The colours that a member gives to their BBS, or the operator to the board. A dress changes flat colours and nothing else: the look, the letters and every size stay the reader's.
+   `--bar` carries white letters, and `--surface` and `--sheet` carry black ones. `test/looks` measures both. */
+[data-dress=harbour][data-dress]{--surface:#c3d0dc;--sheet:#d9e2ea;--bar:#1f4e79;--accent:#1f4e79;--ring:#1f4e79;--back:#6f8ba6}
+[data-dress=forest][data-dress]{--surface:#c5d1c2;--sheet:#dae3d7;--bar:#2c5a32;--accent:#2c5a32;--ring:#2c5a32;--back:#6d8a6f}
+[data-dress=brick][data-dress]{--surface:#dccbc3;--sheet:#eaded8;--bar:#8a3324;--accent:#8a3324;--ring:#8a3324;--back:#a5796d}
+[data-dress=plum][data-dress]{--surface:#d3c6d8;--sheet:#e4dbe8;--bar:#5d2f73;--accent:#5d2f73;--ring:#5d2f73;--back:#87729a}
+[data-dress=sand][data-dress]{--surface:#ddd3b8;--sheet:#ebe5d3;--bar:#6b5518;--accent:#6b5518;--ring:#6b5518;--back:#a3946a}
+[data-dress=night][data-dress]{--surface:#b4bccf;--sheet:#d0d6e3;--bar:#151c3d;--accent:#151c3d;--ring:#151c3d;--back:#39436b}
+#stage[data-dress]{background-color:var(--back);background-image:none}
+:is(.window[data-dress],[data-dress] .window){background:var(--surface)}
+:is(.window[data-dress],[data-dress] .window)>:is(.toolbar,.bottom),:is(.window[data-dress],[data-dress] .window) .tool{background:var(--surface)}
+:is(.window[data-dress],[data-dress] .window)>.summary{background:var(--sheet)}
+.stripes :is(.window[data-dress],[data-dress] .window) .tool{background:transparent}
+:is(.stripes .active[data-dress],.stripes[data-dress] .active) .title:is(:before,:after){background:repeating-linear-gradient(white 0 1px,var(--bar) 1px 2px)}
+:is(.window[data-dress],[data-dress] .window) .icon-bank [aria-pressed=true] span{background:var(--accent)}
+
+/* The splash of a member's BBS, in its window and as a small copy where it is made */
+.poster{position:relative;display:grid;align-items:center;min-height:0;overflow:hidden;background:var(--bar);color:#fff3cf;container-type:size}
+.poster .sign{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5cqw;padding:5cqh 7cqw}
+.poster .glyph{width:min(30cqw,48cqh);height:min(30cqw,48cqh)}
+.poster .glyph img{width:100%;height:100%;image-rendering:pixelated}
+.poster b{display:block;font:normal clamp(18px,8.4cqw,60px)/1.02 "Harbour System",Geneva,Arial,sans-serif;overflow-wrap:anywhere;text-shadow:2px 2px #0a1030}
+.poster p{max-height:42cqh;margin:3cqh 0 0;overflow:hidden;font-size:clamp(11px,2.7cqw,17px);line-height:1.4;white-space:pre-line;overflow-wrap:anywhere}
+.poster .coast{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster.harbour{align-items:start}
+.poster.harbour .sign{position:relative;grid-template-columns:minmax(0,1fr);max-width:62cqw}
+.poster.harbour p{display:table;padding:4px 9px;background:var(--bar)}
+.home-door{display:grid;grid-template-rows:minmax(0,1fr);grid-auto-rows:auto;height:100%}
+/* The picture that its owner chose fills the window, three wide for two high, and its middle is always in sight. */
+.scene{--w:max(100cqw,150cqh);position:relative;min-height:0;overflow:hidden;background:#111;container-type:size}
+.scene>img{position:absolute;left:calc((100cqw - var(--w))/2);top:calc((100cqh - var(--w)/1.5)/2);width:var(--w);height:calc(var(--w)/1.5)}
+/* The newest announcement: one line, and its text over it once it is chosen */
+.door-notice{border-top:1px solid #111;background:var(--notice,#fffbe0);color:#111}
+.door-line{display:grid;grid-template-columns:auto 14px minmax(0,1fr) auto;align-items:center;gap:7px;width:100%;min-height:34px;overflow:clip;padding:2px 14px 2px 10px;color:inherit;text-align:left}
+.door-line .glyph{width:19px;height:19px}
+.door-line span:nth-child(3){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.door-line[data-state=unread] span:nth-child(3){font-weight:bold}
+.door-line time{font-size:12px}
+.door-pin{position:relative;height:16px}
+.door-pin .signal{top:1px;right:auto;left:2px}
+.door-from{margin:2px 0 12px;color:#555;font-size:12px}
+.door-text{max-height:200px;overflow:auto;padding:10px 14px 10px 50px;border-bottom:1px solid #bbb}
+.door-text>.text{padding:0}
+.home-door .connection{flex-wrap:wrap}
+.home-door .connection b{font-weight:bold}
+.home-door .connection .grow button{padding:0;border:0;background:none;box-shadow:none;color:inherit;text-decoration:underline}
+/* A splash is a card: nothing to pull at its corner. */
+.window.as-card>.bottom{display:none}
+.window.as-card>.content{border-bottom:1px solid #222}
+
+/* The windows where a BBS is made and customized: what one types at the left, what it gives at the right */
+.home-look{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px 24px;flex:1}
+.home-look>div{display:flex;flex-direction:column;gap:11px;min-width:0}
+.home-look :is(.poster,.scene){height:200px;border:1px solid #111}
+.home-picture{flex-wrap:wrap;gap:8px 10px}
+.home-look textarea{min-height:76px}
+.swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px}
+.swatches legend{padding:0 0 4px;font-weight:bold}
+.form .swatches .choice{gap:6px;min-height:26px;font-size:12px}
+/* A finger needs 44 px, as in every form. */
+@media (max-width:699.98px),(pointer:coarse){.form .swatches .choice{min-height:44px}}
+@media (max-width:699.98px){.form .swatches .choice{font-size:16px}}
+/* « Plain » is the look of the reader, also in a window that wears other colours. */
+.swatches .plain{--bar:#000080;--surface:#c8c8c8}
+.swatches i{flex:none;width:18px;height:18px;border:1px solid #111;background:linear-gradient(var(--bar) 0 9px,var(--surface) 9px)}
+.home-icon{display:grid;grid-template-columns:97px auto 1fr;align-items:center;gap:9px}
+.form .home-icon .glyph{width:41px;height:41px}
+.home-icon button{justify-self:start}
+.home-folders{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px 24px;flex:1;min-height:0}
+.home-folders>.rooms{flex:none;max-height:none;min-height:190px}
+.home-folders>.group{align-self:start}
+.home-asks{display:flex;flex-direction:column;border:1px solid #888;background:white;overflow:auto;max-height:220px}
+.home-asks>div{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #ccc}
+.home-asks>div:last-child{border-bottom:none}
+.home-asks span{flex:1;min-width:0;overflow-wrap:anywhere}
+.home-asks p{padding:10px}
+.home-folders .acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 12px;margin-top:9px}
+.section{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:8px 12px 2px}
+@container (max-width:560px){
+  .home-look,.home-folders{grid-template-columns:minmax(0,1fr)}
+  .home-look :is(.poster,.scene){height:170px}
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:420px){.home-icon{grid-template-columns:auto 1fr}.home-icon>span{grid-column:1/-1}}

@@ -1,0 +1,20 @@
+{
+  "host": "bbs-next.example.com",
+  "standIn": "ll-bbs-stand-in-next",
+  "plays": { "PORTAL": "BoardLink" },
+  "routes": [
+    "bbs-next.example.com"
+  ],
+  "crons": [],
+  "vars": {
+    "HOSTS": "bbs-next.example.com",
+    "PAGE": "https://bbs-next.example.com/sign-in",
+    "CONTACT": "https://bbs-next.example.com/contact",
+    "GREETER": "",
+    "GREETER_NAME": "",
+    "DISCORD": "https://chat.example.com/invite",
+    "PORTAL_PAGE": "https://bbs-next.example.com/#agent=practice-code",
+    "PORTAL_NAME": "portal.example.com",
+    "PORTAL_HOME": "https://portal.example.com/home"
+  }
+}

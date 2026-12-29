@@ -1,0 +1,4 @@
+Person.agent | state | the key that casts a vote for the agent of the member, sealed by the portal: only the portal opens it. « Disconnect » and a second agent take it away | the Worker, for a vote and for the member's own marks. No page and no copy of the account ever holds it | until an erase | agent
+Person.agent-ask | state | a connection on its way: its proof, the session that asked, and where the member was | the Worker, when the person comes back | 10 minutes | self
+Person.agent-vote | state | the one vote that was pressed before the agent was there | the Worker, once, when the person comes back | 10 minutes | self
+Person.agent-ending | state | the keys that the portal still has to end | the job of the outbox, until the portal has answered | until an erase | agent

@@ -1,0 +1,276 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The drawings of the documentation</title>
+<style>
+@font-face { font-family: Garamond; src: url(/type/EBGaramond-normal400.woff2); font-weight: 400 }
+@font-face { font-family: Garamond; src: url(/type/EBGaramond-normal600.woff2); font-weight: 600 }
+@font-face { font-family: Garamond; src: url(/type/EBGaramond-italic400.woff2); font-style: italic }
+* { box-sizing: border-box; margin: 0 }
+body { background: #fff; color: #000; font: 22px/1.28 Garamond, serif; width: 1100px }
+figure { width: 1100px; padding: 34px 40px 38px; background: #fff; border: 2px solid #000; position: relative; margin-bottom: 40px }
+b, h2, h3, .s { font-family: Helvetica, Arial, sans-serif }
+h2 { font-size: 30px; font-weight: 700; display: flex; align-items: center; gap: 16px; border-bottom: 3px solid #000; padding-bottom: 14px; margin-bottom: 26px }
+h2 img { width: 56px; height: 56px }
+h3 { font-size: 20px; line-height: 1.2; margin-bottom: 4px }
+img { image-rendering: auto }
+.i { width: 60px; height: 60px; flex: none }
+.s { font-size: 16px; line-height: 1.3 }
+.box { border: 2px solid #000; background: #fff; padding: 14px 16px; position: relative }
+.win { border: 2px solid #000; background: #fff; box-shadow: 4px 4px 0 #000 }
+.win > .bar { height: 30px; border-bottom: 2px solid #000; display: flex; align-items: center; gap: 10px; padding: 0 8px; font: 700 16px Helvetica, Arial, sans-serif; white-space: nowrap }
+.win > .bar::before { content: ''; width: 14px; height: 14px; border: 2px solid #000; flex: none }
+.win > .bar::after, .win > .bar i { content: ''; flex: 1; height: 12px; background: repeating-linear-gradient(#000 0 1px, #fff 1px 3px) }
+.win > .in { padding: 12px 14px }
+.n { display: inline-flex; width: 32px; height: 32px; border-radius: 50%; background: #000; color: #fff; font: 700 18px Helvetica, Arial, sans-serif; align-items: center; justify-content: center; flex: none }
+.row { display: flex; gap: 16px }
+.grid { display: grid; gap: 22px }
+.foot { border-top: 1px solid #000; margin-top: 24px; padding-top: 12px; font-style: italic; font-size: 21px }
+svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none }
+.tag { position: absolute; background: #fff; padding: 1px 6px; font: 16px/1.2 Helvetica, Arial, sans-serif }
+.abs { position: absolute }
+.shade { background: #eee }
+  /* Korean breaks a line between words. */
+  :lang(ko) { word-break: keep-all; }
+</style>
+
+<figure id="cover" style="height:470px;padding:0;overflow:hidden">
+  <div class="abs" style="left:52px;top:40px;width:560px">
+    <div class="row" style="align-items:center;border-bottom:2px solid #000;padding-bottom:14px"><img src="/art/mark-192.png" style="width:44px;height:44px"><span style="font-size:26px">Life and Logic</span></div>
+    <div style="font-size:74px;line-height:1;margin-top:26px;letter-spacing:-2px;font-weight:600;white-space:nowrap">Life and Logic BBS</div>
+    <div style="font-size:42px;margin-top:10px">Owner’s Guide</div>
+    <div style="font-size:25px;margin-top:20px;line-height:1.3">A bulletin board like those of the 1990s, in your browser.<br>How it works, and how to open one of your own.</div>
+  </div>
+  <div class="abs row" style="left:52px;bottom:34px;gap:18px"><img class="i" src="/i/mail.png"><img class="i" src="/i/board.png"><img class="i" src="/i/chat.png"><img class="i" src="/i/calendar.png"><img class="i" src="/i/files.png"><img class="i" src="/i/night-desk.png"></div>
+  <img class="abs" src="/guide/compact-mac.jpg" style="right:20px;top:46px;width:465px;mix-blend-mode:multiply">
+</figure>
+
+<figure id="cloudflare-words">
+  <h2><img src="/i/book.png">Eight Cloudflare words, in an office</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:18px">
+    <div class="win"><div class="bar"><span>Domain</span></div><div class="in"><img class="i" src="/i/web.png"><h3>The street address</h3>What people type to find you, such as bbs.example.com.</div></div>
+    <div class="win"><div class="bar"><span>Worker</span></div><div class="in"><img class="i" src="/i/login.png"><h3>The front desk</h3>A program that answers each visitor. It keeps nothing itself.</div></div>
+    <div class="win"><div class="bar"><span>Durable Object</span></div><div class="in"><img class="i" src="/i/cabinet.png"><h3>A cabinet and its clerk</h3>One small store with one clerk. Each member has a cabinet.</div></div>
+    <div class="win"><div class="bar"><span>R2 bucket</span></div><div class="in"><img class="i" src="/i/package.png"><h3>The storeroom</h3>Shelves for big things: photos, sounds and the night copies.</div></div>
+    <div class="win"><div class="bar"><span>Secrets Store</span></div><div class="in"><img class="i" src="/i/locked.png"><h3>The safe</h3>Keys go in. Nobody can read them back, and only a named Worker uses them.</div></div>
+    <div class="win"><div class="bar"><span>Static assets</span></div><div class="in"><img class="i" src="/i/newsfeed.png"><h3>The leaflet rack</h3>Ready-made files, handed out near the visitor.</div></div>
+    <div class="win"><div class="bar"><span>Tail Worker</span></div><div class="in"><img class="i" src="/i/monitor.png"><h3>The person counting</h3>Hears about each visit once it is over, and adds it up.</div></div>
+    <div class="win"><div class="bar"><span>Wrangler</span></div><div class="in"><img class="i" src="/i/tools.png"><h3>Your toolbox</h3>The program on your computer that sets all this up.</div></div>
+  </div>
+</figure>
+
+<figure id="data-plane" style="height:1216px">
+  <h2><img src="/i/patch-cable.png">Where everything goes</h2>
+  <svg class="lines" viewBox="0 0 1100 1216" fill="none" stroke="#000" stroke-width="3">
+    <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#000" stroke="none"/></marker></defs>
+    <path d="M400 258V352" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M400 506V592" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M400 984V1050" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M640 398H762" marker-end="url(#a)"/>
+    <path d="M910 340V262" marker-end="url(#a)"/>
+    <path d="M640 470H700V700H762" stroke-dasharray="9 7" marker-end="url(#a)"/>
+    <path d="M910 566V498" marker-end="url(#a)"/>
+  </svg>
+  <div class="abs s" style="left:40px;top:160px;width:110px"><b>Outside</b></div>
+  <div class="abs win" style="left:170px;top:134px;width:470px"><div class="bar"><span>The browser</span></div><div class="in row"><img class="i" src="/i/computer.png"><div>Draws the Desktop and its windows. Keeps saved pages for reading offline.</div></div></div>
+  <div class="abs win" style="left:765px;top:134px;width:295px"><div class="bar"><span>Resend</span></div><div class="in row"><img class="i" src="/i/airmail.png"><div>Delivers the sign-in letters.</div></div></div>
+  <div class="tag" style="left:414px;top:290px">asks and answers</div>
+  <div class="tag" style="left:924px;top:290px">the letter</div>
+
+  <div class="abs s" style="left:40px;top:372px;width:115px"><b>The front desk</b><br>Workers</div>
+  <div class="abs win shade" style="left:170px;top:354px;width:470px"><div class="bar" style="background:#fff"><span>ll-bbs</span></div><div class="in row"><img class="i" src="/i/login.png"><div>The only door to the board. Checks who asks and what they may do, then asks the right clerk.</div></div></div>
+  <div class="abs win" style="left:765px;top:342px;width:295px"><div class="bar"><span>ll-bbs-seal</span></div><div class="in row"><img class="i" src="/i/stamp.png"><div>Opens a sealed address and sends the letter.</div></div></div>
+  <div class="tag" style="left:646px;top:352px;line-height:1.15;background:none">a sealed<br>address</div>
+  <div class="tag" style="left:414px;top:538px">the right clerk answers</div>
+  <div class="abs win" style="left:765px;top:566px;width:295px;height:76px"><div class="in row" style="align-items:center;padding:6px 14px"><img class="i" src="/i/locked.png"><div><h3 style="margin:0">Secrets Store</h3>the key of Resend</div></div></div>
+  <div class="tag" style="left:924px;top:522px">the key</div>
+
+  <div class="abs s" style="left:40px;top:612px;width:115px"><b>The cabinets</b><br>Durable Objects</div>
+  <div class="abs win" style="left:170px;top:594px;width:470px;height:386px"><div class="bar"><span>One clerk for each cabinet</span></div>
+    <div class="in" style="display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:20px;line-height:1.2">
+      <div class="row" style="gap:10px"><img src="/i/user.png" width="48" height="48"><div><h3>Person</h3>one per member: letters, settings</div></div>
+      <div class="row" style="gap:10px"><img src="/i/board.png" width="48" height="48"><div><h3>Conference</h3>one per discussion: posts, rights</div></div>
+      <div class="row" style="gap:10px"><img src="/i/chat.png" width="48" height="48"><div><h3>Room</h3>one per chat: the lines of talk</div></div>
+      <div class="row" style="gap:10px"><img src="/i/network.png" width="48" height="48"><div><h3>Board</h3>the list of places, the open pages</div></div>
+      <div class="row" style="gap:10px"><img src="/i/find-text.png" width="48" height="48"><div><h3>Directory, Index</h3>names and words, for finding</div></div>
+      <div class="row" style="gap:10px"><img src="/i/night-desk.png" width="48" height="48"><div><h3>Desk, Access, Watch</h3>the work of the operators</div></div>
+      <div class="s" style="grid-column:1/3;border-top:1px solid #000;padding-top:8px">Also PrintIndex, which finds a member at sign-in, and Tries, which counts attempts.</div>
+    </div></div>
+  <div class="abs win" style="left:765px;top:668px;width:295px"><div class="bar"><span>ll-bbs-telemetry</span></div><div class="in"><div class="row"><img class="i" src="/i/monitor.png"><div>Counts each visit once it is over. The board never waits for it.</div></div></div></div>
+  <div class="tag" style="left:650px;top:716px;line-height:1.15;background:none">afterwards</div>
+  <div class="tag" style="left:414px;top:1006px">files and night copies</div>
+
+  <div class="abs s" style="left:40px;top:1072px;width:115px"><b>The storeroom</b><br>R2 buckets</div>
+  <div class="abs row" style="left:170px;top:1052px;width:470px;gap:18px">
+    <div class="win" style="flex:1"><div class="in row" style="gap:12px"><img class="i" src="/i/files.png"><div><h3>FILES</h3>photos, sounds, documents</div></div></div>
+    <div class="win" style="flex:1"><div class="in row" style="gap:12px"><img class="i" src="/i/floppy.png"><div><h3>COPIES</h3>made at night, kept 30 days</div></div></div>
+  </div>
+  <div class="abs s" style="left:765px;top:1052px;width:295px;border-top:2px solid #000;padding-top:10px"><b>How to read the lines</b><br>A plain line is part of the answer. A dashed line happens after the answer has left.</div>
+</figure>
+
+<figure id="people">
+  <h2><img src="/i/users.png">Who comes to the board</h2>
+  <style>#people .p { display: grid; grid-template-columns: 190px 1fr 1fr; gap: 0 24px; border-bottom: 1px solid #000; padding: 16px 0 }
+  #people .p:last-of-type { border: 0; padding-bottom: 0 } #people .p > div:first-child { display: flex; gap: 14px; align-items: center }</style>
+  <div class="p s" style="padding:0 0 10px"><div></div><b>What they come to do</b><b>What the board asks of them</b></div>
+  <div class="p"><div><img class="i" src="/i/guest.png"><h3>Visitor</h3></div><div>Look around, and read the discussions that are open to everybody.</div><div>Nothing. A visitor has no account, and cannot write or download a file.</div></div>
+  <div class="p"><div><img class="i" src="/i/user.png"><h3>Member</h3></div><div>Write, talk, send letters, share files, answer invitations, open a BBS of their own.</div><div>An email address. A link arrives by letter, and there is no password.</div></div>
+  <div class="p"><div><img class="i" src="/i/home.png"><h3>Owner of a BBS</h3></div><div>Decide who enters, who writes and who approves, choose the look, and keep the place tidy.</div><div>To give each role with care: reader, contributor, approver, moderator, controller.</div></div>
+  <div class="p"><div><img class="i" src="/i/administrator.png"><h3>Operator</h3></div><div>Answer the reports, help the members, read the telemetry and ship new versions.</div><div>A reason for each decision. The log keeps it. A private message opens only when somebody reports it.</div></div>
+</figure>
+
+<figure id="services">
+  <h2><img src="/i/school.png">What the board offers, and who does the work</h2>
+  <style>#services .c { display: grid; grid-template-rows: auto 1fr auto } #services .w { border-top: 2px solid #000; padding: 8px 14px; background: #eee; font: 16px/1.3 Helvetica, Arial, sans-serif }</style>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:18px">
+    <div class="win c"><div class="bar"><span>Discuss</span></div><div class="in"><img class="i" src="/i/board.png"><div>Conferences, replies, approval, announcements.</div></div><div class="w"><b>Conference</b><br>one for each discussion</div></div>
+    <div class="win c"><div class="bar"><span>Write</span></div><div class="in"><img class="i" src="/i/mail.png"><div>Letters, drafts, folders, History and Unsend.</div></div><div class="w"><b>Person</b><br>one copy for each reader</div></div>
+    <div class="win c"><div class="bar"><span>Talk</span></div><div class="in"><img class="i" src="/i/chat.png"><div>Public Chat and private rooms, live.</div></div><div class="w"><b>Room</b><br>one for each chat</div></div>
+    <div class="win c"><div class="bar"><span>Meet</span></div><div class="in"><img class="i" src="/i/calendar.png"><div>Calendar, events, invitations and answers.</div></div><div class="w"><b>Person, Conference</b><br>mine, or shared</div></div>
+    <div class="win c"><div class="bar"><span>Share</span></div><div class="in"><img class="i" src="/i/files.png"><div>File Library, photos, sounds and films.</div></div><div class="w"><b>FILES</b><br>and its message</div></div>
+    <div class="win c"><div class="bar"><span>Find</span></div><div class="in"><img class="i" src="/i/search.png"><div>A word, a file, or a member who chose to be listed.</div></div><div class="w"><b>Index, Directory</b><br>and your own letters</div></div>
+    <div class="win c"><div class="bar"><span>Belong</span></div><div class="in"><img class="i" src="/i/home.png"><div>A BBS of your own, listed in Community.</div></div><div class="w"><b>Conference, Board</b><br>the place and the list</div></div>
+    <div class="win c"><div class="bar"><span>Look after</span></div><div class="in"><img class="i" src="/i/night-desk.png"><div>Reports, notices, log and telemetry.</div></div><div class="w"><b>Desk, Access, Watch</b><br>the work of the operators</div></div>
+  </div>
+</figure>
+
+<figure id="one-click">
+  <h2><img src="/i/send.png">Mara sends a reply to Harbour Watch</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:26px 22px">
+    <div class="box"><div class="row" style="justify-content:space-between"><span class="n">1</span><img class="i" src="/i/computer.png"></div><h3>Mara clicks Send</h3>Her browser sends the request to the address of the board.</div>
+    <div class="box"><div class="row" style="justify-content:space-between"><span class="n">2</span><img class="i" src="/i/login.png"></div><h3>The front desk checks</h3>Is she signed in? Is she sending too fast? May she write in Harbour Watch?</div>
+    <div class="box"><div class="row" style="justify-content:space-between"><span class="n">3</span><img class="i" src="/i/cabinet.png"></div><h3>Her own clerk files it</h3>The message and the errand to deliver it are written together. Neither can be lost alone.</div>
+    <div class="box"><div class="row" style="justify-content:space-between"><span class="n">4</span><img class="i" src="/i/route-slip.png"></div><h3>The errand is run</h3>Harbour Watch checks her role again and files the post. If it does not answer, her clerk tries later.</div>
+    <div class="box"><div class="row" style="justify-content:space-between"><span class="n">5</span><img class="i" src="/i/board-new.png"></div><h3>The others see it</h3>People with Harbour Watch open hear that something is new, and their windows fetch it.</div>
+    <div class="box shade"><div class="row" style="justify-content:space-between"><span class="n">6</span><img class="i" src="/i/monitor.png"></div><h3>The quiet work</h3>Find learns the words of the post. Telemetry adds one visit to its count.</div>
+  </div>
+</figure>
+
+<figure id="set-up">
+  <h2><img src="/i/task-done.png">The road to your own board</h2>
+  <style>#set-up .t { display: grid; grid-template-columns: 32px 60px 1fr; gap: 14px; align-items: start } #set-up h4 { font: 700 18px Helvetica, Arial, sans-serif; border-bottom: 1px solid #000; padding-bottom: 6px }</style>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:26px 30px">
+    <h4>Get ready</h4><h4>Set up the office</h4><h4>Open the doors</h4>
+    <div class="t"><span class="n">1</span><img class="i" src="/i/computer.png"><div><h3>Try it at home</h3>Free, with no account.</div></div>
+    <div class="t"><span class="n">4</span><img class="i" src="/i/forms.png"><div><h3>Fill in your place</h3>One file with your addresses.</div></div>
+    <div class="t"><span class="n">8</span><img class="i" src="/i/school.png"><div><h3>Practise online</h3>A rehearsal that sends no real letter.</div></div>
+    <div class="t"><span class="n">2</span><img class="i" src="/i/register.png"><div><h3>Open two accounts</h3>Cloudflare and Resend.</div></div>
+    <div class="t"><span class="n">5</span><img class="i" src="/i/locked.png"><div><h3>Put the key in the safe</h3>So the board can send letters.</div></div>
+    <div class="t"><span class="n">9</span><img class="i" src="/i/beacon.png"><div><h3>Go live</h3>Your board, still closed to the public.</div></div>
+    <div class="t"><span class="n">3</span><img class="i" src="/i/web.png"><div><h3>Bring a domain</h3>Your street address.</div></div>
+    <div class="t"><span class="n">6</span><img class="i" src="/i/package.png"><div><h3>Make the storerooms</h3>Four R2 buckets.</div></div>
+    <div class="t"><span class="n">10</span><img class="i" src="/i/door.png"><div><h3>Invite everybody</h3>One word in your place file.</div></div>
+    <div></div>
+    <div class="t"><span class="n">7</span><img class="i" src="/i/key.png"><div><h3>Set the secrets</h3>Long random lines, one for each job.</div></div>
+    <div></div>
+  </div>
+</figure>
+
+<figure id="release">
+  <h2><img src="/i/resources.png">How a new version reaches the members</h2>
+  <div style="display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:stretch">
+    <div class="win"><div class="bar"><span>Your computer</span></div><div class="in"><img class="i" src="/i/computer.png"><h3>Build and check</h3>The tests run and the settings are read. Nothing has left yet.<div class="s" style="margin-top:12px">node publish.mjs next --dry-run</div></div></div>
+    <svg viewBox="0 0 60 60" style="align-self:center"><path d="M6 30H44" stroke="#000" stroke-width="4"/><path d="M40 18L58 30L40 42z"/></svg>
+    <div class="win"><div class="bar"><span>Practice place</span></div><div class="in"><img class="i" src="/i/school.png"><h3>Rehearse online</h3>Its own address and its own cabinets. A stand-in keeps the letters.<div class="s" style="margin-top:12px">node publish.mjs next --go</div></div></div>
+    <svg viewBox="0 0 60 60" style="align-self:center"><path d="M6 30H44" stroke="#000" stroke-width="4"/><path d="M40 18L58 30L40 42z"/></svg>
+    <div class="win"><div class="bar"><span>Live board</span></div><div class="in"><img class="i" src="/i/beacon.png"><h3>Open for real</h3>Only a version that passed the practice place may come here.<div class="s" style="margin-top:12px">node publish.mjs live --go</div></div></div>
+  </div>
+  <div class="row" style="margin-top:26px;border-top:2px solid #000;padding-top:18px;align-items:center"><img class="i" src="/i/undo.png"><div><h3>Something looks wrong?</h3>The live board can go back to the version before, and the messages stay in place.<div class="s" style="margin-top:4px">node publish.mjs live --back</div></div></div>
+</figure>
+
+<figure id="telemetry-path">
+  <h2><img src="/i/monitor.png">How a visit becomes a number</h2>
+  <div class="grid" style="grid-template-columns:repeat(4,1fr);gap:20px">
+    <div class="box"><span class="n">1</span> <img class="i" src="/i/login.png" style="float:right"><h3 style="margin-top:36px">The board answers</h3>The visitor has the page. Their wait is over.</div>
+    <div class="box" style="border-style:dashed"><span class="n">2</span> <img class="i" src="/i/route-slip.png" style="float:right"><h3 style="margin-top:36px">A slip is passed on</h3>Cloudflare hands the finished visit to the listener.</div>
+    <div class="box"><span class="n">3</span> <img class="i" src="/i/clear.png" style="float:right"><h3 style="margin-top:36px">Most of it is dropped</h3>The listener keeps a label, a time and a few sums.</div>
+    <div class="box"><span class="n">4</span> <img class="i" src="/i/table.png" style="float:right"><h3 style="margin-top:36px">The sums are added</h3>They wait there until an operator opens the window.</div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:20px;margin-top:26px">
+    <div style="border-top:3px solid #000;padding-top:12px" class="row"><img class="i" src="/i/approve.png"><div><h3>What is counted</h3>Which door was used, whether it failed, how long it took, and how many rows each kind of cabinet read and wrote.</div></div>
+    <div style="border-top:3px solid #000;padding-top:12px" class="row"><img class="i" src="/i/error.png"><div><h3>What is never read</h3>Names, email addresses, messages, file names, network addresses and countries.</div></div>
+  </div>
+</figure>
+
+<figure id="telemetry-kept">
+  <h2><img src="/i/time.png">Three views, three memories</h2>
+  <style>#telemetry-kept .r { display: grid; grid-template-columns: 120px 1fr 250px; gap: 24px; align-items: center; margin-bottom: 20px } #telemetry-kept .b { height: 52px; border: 2px solid #000; display: flex }
+  #telemetry-kept .b i { flex: 1; border-right: 1px solid #000 } #telemetry-kept .b i:last-child { border: 3px dashed #000; background: #fff } #telemetry-kept .b i:nth-child(odd):not(:last-child) { background: #ddd }</style>
+  <div class="r"><h3>Hour</h3><div class="b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div>60 columns of one minute.<br>Kept for 2 hours.</div></div>
+  <div class="r"><h3>Day</h3><div class="b"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div>96 columns of a quarter hour.<br>Kept for 2 days.</div></div>
+  <div class="r" style="margin:0"><h3>90 Days</h3><div class="b"><i></i><i></i><i></i></div><div>90 columns of one day.<br>Kept for 90 days.</div></div>
+  <div class="foot">The dashed column at the end is the one still filling up. The bars show the idea and do not draw every column.</div>
+</figure>
+
+<figure id="telemetry-window" style="height:1000px">
+  <h2><img src="/i/table.png">Reading the Requests page</h2>
+  <img class="abs" src="/shot/screen-telemetry-requests.png" style="left:330px;top:130px;width:730px">
+  <svg class="lines" viewBox="0 0 1100 1000" fill="none" stroke="#000" stroke-width="2"><path d="M306 187H338M306 299H350M306 432H434M306 534H434M306 646H350"/></svg>
+  <div class="abs row" style="left:40px;top:172px;width:262px;gap:12px"><span class="n">1</span><div><h3>Choose a view</h3>The page, then the span of time.</div></div>
+  <div class="abs row" style="left:40px;top:284px;width:262px;gap:12px"><span class="n">2</span><div><h3>Look here first</h3>How many, how many failed, how long it took.</div></div>
+  <div class="abs row" style="left:40px;top:416px;width:262px;gap:12px"><span class="n">3</span><div><h3>The day at a glance</h3>Each column is a quarter hour.</div></div>
+  <div class="abs row" style="left:40px;top:518px;width:262px;gap:12px"><span class="n">4</span><div><h3>Trouble</h3>Errors have a strip of their own.</div></div>
+  <div class="abs row" style="left:40px;top:630px;width:262px;gap:12px"><span class="n">5</span><div><h3>Door by door</h3>The busiest first. Look for the slow one, or the one with errors.</div></div>
+  <div class="abs foot" style="left:40px;right:40px;bottom:26px;margin:0">The figures in this picture are invented.</div>
+</figure>
+
+<style>
+.seq { position: relative; width: 1016px }
+.seq > * { position: absolute }
+.seq .who { background: #fff; border: 2px solid #000; box-shadow: 4px 4px 0 #000; display: flex; gap: 10px; align-items: center; padding: 8px 10px; height: 84px }
+.seq .who img { width: 48px; height: 48px; flex: none }
+.seq .who h3 { font-size: 17px; margin: 0 }
+.seq .life { width: 0; border-left: 2px dotted #000 }
+.seq .say { font-size: 20px; line-height: 1.1; text-align: center; display: flex; align-items: flex-end; justify-content: center; gap: 8px; height: 46px }
+.seq .say span:last-child, .seq .own { background: #fff }
+.seq .say .n { width: 26px; height: 26px; font-size: 15px }
+.seq .own { border: 2px solid #000; background: #eee; padding: 7px 12px; font-size: 19px; line-height: 1.15; display: flex; gap: 10px; align-items: center; min-height: 48px }
+.seq .own .n { width: 26px; height: 26px; font-size: 15px }
+.seq .part { left: 0; width: 1016px; height: 38px; background: #000; color: #fff; font: 700 17px Helvetica, Arial, sans-serif; display: flex; align-items: center; padding: 0 16px }
+</style>
+<script>
+// One figure for each sequence. who: [name, what it is, icon]. A step is [from, to, words, kind], [at, words] for work inside one place, or a line of text for a part.
+// kind: '' is a question, 'back' an answer, 'after' something that nobody waits for. A translation changes the texts in words/<language>.json.
+const SEQUENCES = [
+  { id: 'sequence-visit', icon: 'monitor', title: 'One visit, from the click to the count', who: [['The browser', 'of a visitor', 'computer'], ['Front desk', 'll-bbs', 'login'], ['A cabinet', 'a conference', 'cabinet'], ['The listener', 'll-bbs-telemetry', 'radar'], ['The counts', 'its one notebook', 'table']],
+    steps: ['While the visitor waits', [0, 1, 'Open this discussion', ''], [1, 'Who is asking?'], [1, 2, 'The posts, please', ''], [2, 1, 'Allowed. Here', 'back'], [1, 0, 'The page', 'back'],
+      'After the answer has left', [1, 3, 'This visit is over', 'after'], [3, 'Keep a label, a result and a time. Drop the rest'], [3, 4, 'Add this sum, number 41', ''], [4, 3, 'Added', 'back']],
+    foot: 'A cabinet also reports its own work to the listener. If “Added” does not come back, the listener sends number 41 again, three times in all. The counts know that number and add it once.' },
+  { id: 'sequence-open', icon: 'administrator', title: 'An operator opens the Telemetry window', who: [['The operator', 'in the Console', 'night-desk'], ['Front desk', 'll-bbs', 'login'], ['The listener', 'll-bbs-telemetry', 'radar'], ['The counts', 'its one notebook', 'table']],
+    steps: [[0, 1, 'Requests, for the last hour', ''], [1, 'Is this an operator?'], [1, 2, 'By a private line: that page, please', ''], [2, 'Is it the board that calls?'], [2, 3, 'Read 60 columns', ''], [3, 2, 'Totals, with no name in them', 'back'], [2, 1, 'The page', 'back'], [1, 0, 'The figures', 'back'], [0, 'The browser draws the graph']],
+    foot: 'Anybody else is refused at step 2. The listener has no address on the web, so nobody can go around the front desk.' },
+  { id: 'sequence-night', icon: 'schedule', title: 'The count of the night', who: [['The watch', 'a cabinet of ll-bbs', 'time'], ['Night copies', 'the bucket COPIES', 'floppy'], ['Files', 'the bucket FILES', 'files'], ['The listener', 'll-bbs-telemetry', 'radar']],
+    steps: [[0, 'Wait until the copies of the night are made'], [0, 1, 'What is here, one page at a time?', ''], [1, 0, 'Sizes, and rows in each newest copy', 'back'], [0, 2, 'What is here, one page at a time?', ''], [2, 0, 'Sizes, types and uses', 'back'], [0, 'Remember the place after each page'], [0, 3, 'The totals of the night', ''], [3, 0, 'Filed', 'back']],
+    foot: 'The same night sent twice replaces itself. A walk that is interrupted goes on from the page where it stopped.' },
+  { id: 'sequence-sign-in', icon: 'magic-email', title: 'Signing in without a password', who: [['The browser', 'of Mara', 'computer'], ['Front desk', 'll-bbs', 'login'], ['Her cabinet', 'one per member', 'cabinet'], ['Mail room', 'll-bbs-seal', 'stamp'], ['Resend', 'the mail service', 'airmail']],
+    steps: ['She asks', [0, 1, 'Send me the link', ''], [1, 0, 'Check your mail', 'back'], 'The errand', [1, 2, 'She needs a link', ''], [2, 3, 'A sealed address and a letter', ''], [3, 4, 'The letter, to deliver', ''],
+      'She opens the letter', [0, 1, 'Here is my link', ''], [1, 2, 'Is it good?', ''], [2, 'Spend the link and open the session, together'], [2, 1, 'Yes', 'back'], [1, 0, 'Welcome in', 'back']],
+    foot: 'The answer at step 2 is the same for every address, so nobody can use it to find out who is a member.' },
+  { id: 'sequence-message', icon: 'send', title: 'A reply that meets a problem on the way', who: [['Mara', 'her browser', 'computer'], ['Front desk', 'll-bbs', 'login'], ['Her cabinet', 'one per member', 'cabinet'], ['Harbour Watch', 'the conference', 'board']],
+    steps: [[0, 1, 'Send my reply', ''], [1, 2, 'File it', ''], [2, 'Write the message and the errand, together'], [2, 1, 'Filed', 'back'], [1, 0, 'Sent', 'back'],
+      'The delivery', [2, 3, 'Post number 73 for you', 'after'], [3, 'Check her role, and file the post'], 'The confirmation is lost, so the errand runs again', [2, 3, 'Post number 73 for you', 'after'], [3, 'I have 73 already'], [3, 2, 'It is here', 'back']],
+    foot: 'The post appears once, whatever happens on the way. The numbers in these drawings are examples.' },
+];
+const put = (to, tag, css, cls = '', text = '') => { const e = document.createElement(tag); e.className = cls; e.style.cssText = css; e.textContent = text; to.append(e); return e; };
+for (const { id, icon, title, who, steps, foot } of SEQUENCES) {
+  const figure = put(document.body, 'figure', ''), head = put(figure, 'h2', ''), box = put(figure, 'div', '', 'seq'), W = 1016 / who.length, mid = (i) => Math.round(W * (i + 0.5)), TOP = 84;
+  figure.id = id; head.innerHTML = `<img src="/i/${icon}.png">`; head.append(title);
+  const lives = who.map((_, i) => put(box, 'div', `left:${mid(i) - 1}px;top:${TOP}px`, 'life'));
+  who.forEach(([name, what, pic], i) => { const w = put(box, 'div', `left:${Math.round(W * i) + 4}px;width:${Math.round(W) - 14}px;top:0`, 'who'); w.innerHTML = `<img src="/i/${pic}.png">`; const t = put(w, 'div', ''); put(t, 'h3', '', '', name); put(t, 'div', '', 's', what); });
+  let y = TOP + 22, n = 0;
+  for (const step of steps) {
+    if (typeof step === 'string') { put(box, 'div', `top:${y + 6}px`, 'part', step); y += 62; continue; }
+    if (step.length === 2) {
+      const wide = Math.max(250, Math.round(W * 1.12)), left = Math.min(Math.max(0, mid(step[0]) - wide / 2), 1016 - wide), own = put(box, 'div', `left:${left}px;width:${wide}px;top:${y + 4}px`, 'own');
+      put(own, 'span', '', 'n', String(++n)); put(own, 'span', '', '', step[1]); own.dataset.own = '1'; y += Math.max(own.offsetHeight, 48) + 16; continue;
+    }
+    const [from, to, words, kind] = step, a = mid(from), b = mid(to), left = Math.min(a, b), wide = Math.abs(a - b), d = Math.sign(b - a);
+    const say = put(box, 'div', `left:${left + 10}px;width:${wide - 20}px;top:${y}px`, 'say'); put(say, 'span', '', 'n', String(++n)); put(say, 'span', '', '', words);
+    const dash = kind === 'back' ? 'stroke-dasharray="3 6"' : kind === 'after' ? 'stroke-dasharray="14 7"' : '', tip = kind === 'back' ? `<path d="M${b - d * 16} 3L${b - d * 3} 11L${b - d * 16} 19" fill="none" stroke="#000" stroke-width="3"/>` : `<path d="M${b - d * 18} 2L${b - d * 2} 11L${b - d * 18} 20z"/>`;
+    put(box, 'div', `left:0;top:${y + 46}px;height:22px;width:1016px`).innerHTML = `<svg width="1016" height="22"><path d="M${a} 11H${b - d * 12}" stroke="#000" stroke-width="3" ${dash}/>${tip}</svg>`;
+    y += 78;
+  }
+  for (const life of lives) life.style.height = `${y - TOP}px`;
+  box.style.height = `${y + 4}px`;
+  put(figure, 'div', '', 'foot', foot);
+}
+</script>

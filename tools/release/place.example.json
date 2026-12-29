@@ -1,0 +1,10 @@
+{
+  "account": "00000000000000000000000000000000",
+  "host": "bbs.example.com",
+  "practice": "bbs-next.example.com",
+  "mail": "Life and Logic BBS <bbs@example.com>",
+  "vault": { "store": "00000000000000000000000000000000", "mail": "resend__example-com" },
+  "vars": { "BOARD": "Life and Logic BBS", "RUN_BY": "Life and Logic", "CONTACT": "https://bbs.example.com/contact", "OPENING": "closed" },
+  "portal": { "service": "my-portal", "entrypoint": "BoardLink", "name": "portal.example.com", "page": "https://portal.example.com/connect/bbs", "home": "https://portal.example.com/home", "live": false },
+  "log": "releases"
+}

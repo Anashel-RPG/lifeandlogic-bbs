@@ -1,0 +1,9 @@
+# where | kind | what it is | who reads it | how long | what an erase does with it
+Person.uploads | row | each file that the member sent or is sending: its name, its size, its print, its place | the drafts, the letters, the profile, the space that is used | until an erase | files
+Person.upload_parts | state | the parts that the bucket has of an upload that is open | the upload that goes on after a cut | until an erase | files
+Person.lent | state | the letters with files that left for somebody, until that person or that conference has them, so that no file stays for a letter that never came | the clock, a day later | until an erase | files
+Conference.download_counts | mark | how many times a file of a post was downloaded, with no name. It ends with the conference | the File Library | no end | stays: a count that says nothing of anybody
+ll-bbs-files/files/ | record | each file once, as it was sent, under a number that says nothing | who has the letter, the post, the draft or the profile that shows it | until an erase | files
+ll-bbs-files/shut/ | mark | the print of each file that was sealed for the law, so that the same bytes open nowhere and are not taken again | every download and every new file | no end | stays: a print that says nothing of anybody
+ll-bbs-files/holds/ | state | who has each file: one empty mark for each letter, post and member | the end of a file, when the last one lets go | until an erase | files
+ll-bbs-files/late/ | state | the place of an upload that was stopped, looked at again a day later in case its last bytes landed after | the clock, and the second visit of an erase | until an erase | files

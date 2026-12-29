@@ -1,0 +1,4 @@
+Person.dates | record | the dates that a member made, and those where they are invited with their answer | the calendar, the Desktop, the copy of the account | until an erase | self
+Person.guests | record | the guests of the dates that a member made: number, name, answer, when they hear of it | the date, the copy of the account | until an erase | self
+Person.dates-pace | state | how many invitations may leave now | the pace of the invitations | until an erase | self
+Conference.dates | record | the shared dates of a conference, with the number and the name of who made each one. They end with the conference | the calendar of who may read there | until an erase | conferences

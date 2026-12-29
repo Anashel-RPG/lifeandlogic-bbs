@@ -1,0 +1,8 @@
+[
+  {"file": "tools/pixel/compare.mjs", "from": "if (!why) { outside++;", "to": "if (!why && rects.length === 0) { outside++;", "why": "one explained rectangle hides every other difference", "test": "a rectangle explains what is inside it, and nothing beside it"},
+  {"file": "tools/pixel/compare.mjs", "from": "x < l + w && y >= t", "to": "x <= l + w && y >= t", "why": "a rectangle explains one column more than it says", "test": "a rectangle explains what is inside it, and nothing beside it"},
+  {"file": "tools/pixel/compare.mjs", "from": "r.reason.trim().length > 9", "to": "r.reason.length >= 0", "why": "a difference is waved through without a reason", "test": "a line with no reason, no such scene or a rectangle out of the picture is refused"},
+  {"file": "tools/pixel/compare.mjs", "from": "r.most <= HIGHEST", "to": "r.most <= 1", "why": "a list of reasons can cover a whole scene", "test": "a scene has its own figure only on a line that names it, says why and stays at 50 %"},
+  {"file": "tools/pixel/compare.mjs", "from": "!KINDS.includes(r.kind) && ", "to": "false && ", "why": "a drawing that is not the same passes as a difference of version 1", "test": "a difference is an act, a field or a name, or a picture that is not ours, and nothing else"},
+  {"file": "tools/pixel/compare.mjs", "from": "(r.rect !== undefined || reasons.some((o) => o !== r && o.scene === r.scene)) && ", "to": "false && ", "why": "a window drawn again hides a difference with its own picture", "test": "a window that was drawn again has its day, its reason and nothing else that explains it"}
+]

@@ -1,0 +1,36 @@
+{
+  "name": "lifeandlogic-bbs",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "imports": {
+    "#hub-core/*": "./hub-core/*.ts"
+  },
+  "scripts": {
+    "check": "node hub-core/check/run.mjs",
+    "card": "node hub-core/check/cards.mjs workers/bbs workers/seal workers/stand-in workers/telemetry",
+    "types": "tsc --noEmit && tsc --noEmit -p workers/bbs/app",
+    "pages": "node workers/bbs/build.mjs --without \"a check, and no release\"",
+    "test": "npm run pages && vitest run && node --test test/looks/sheets.test.mjs",
+    "bites": "npm run pages && node hub-core/check/bites.ts vitest",
+    "build": "npm run pages && wrangler deploy --dry-run --config workers/seal/wrangler.jsonc --outdir dist/seal && wrangler deploy --dry-run --config workers/stand-in/wrangler.jsonc --outdir dist/stand-in && wrangler deploy --dry-run --config workers/telemetry/wrangler.jsonc --outdir dist/telemetry && wrangler deploy --dry-run --config workers/bbs/wrangler.jsonc --outdir dist/bbs",
+    "start": "node tools/practice.mjs",
+    "scan": "node tools/scan.mjs --open",
+    "scan:test": "node --test test/docs/scan.test.mjs && node tools/scan/bites.mjs",
+    "load": "node tools/load/run.mjs",
+    "deploy": "node publish.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.13.2",
+    "@cloudflare/workers-types": "5.20261217.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3",
+    "undici": "8.13.1",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0",
+    "ws": "8.23.1"
+  }
+}

@@ -1,0 +1,7 @@
+# where | kind | what it is | who reads it | how long | what an erase does with it
+Counts.doors | row | one door of doors.txt in one minute, quarter of an hour or day: how many requests, how many errors, how many in each step of time | the operator, in the page « Requests » | a minute 2 hours, a quarter 2 days, a day 90 days | stays: it names nobody
+Counts.objects | row | one class of objects in one minute, quarter of an hour or day: how many calls, how many rows read and written | the operator, in the page « Objects » | a minute 2 hours, a quarter 2 days, a day 90 days | stays: it names nobody
+Counts.nights | row | the census of one night: how many objects and rows of each class, how many files and bytes of each purpose and type | the operator, in the pages « Objects » and « Files » | 90 days | stays: totals, with no name of a member, of a file or of a letter
+Counts.versions | row | one release of the board, by its tag, with the first and the last time it answered | the operator, as the marks on the graph | 180 days after its last answer | stays: it names nobody
+Counts.once | mark | the id of a sum that is already added, made by the listener | the object itself, so that a sum sent twice counts once | 1 hour | stays: it names nobody
+Counts.since | state | when the count began | the operator: a column before it is empty | no end | stays: it names nobody

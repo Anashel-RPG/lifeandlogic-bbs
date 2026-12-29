@@ -1,0 +1,6251 @@
+{
+ "measured": {
+  "Directory": {
+   "began": "2026-12-25 21:28"
+  },
+  "Board": {
+   "began": "2026-12-25 21:26"
+  },
+  "Lobby": {
+   "began": "2026-12-25 21:26"
+  },
+  "Conference": {
+   "began": "2026-12-25 21:49"
+  },
+  "Visitors": {
+   "began": "2026-12-25 21:27"
+  },
+  "Person": {
+   "began": "2026-12-25 21:15",
+   "copy": {
+    "began": "2026-12-25 21:47",
+    "library": "0af49ad"
+   }
+  },
+  "Room": {
+   "began": "2026-12-25 21:15"
+  },
+  "Page": {
+   "began": "2026-12-25 21:49",
+   "closing": {
+    "began": "2026-12-25 21:15"
+   }
+  },
+  "Readers": {
+   "began": "2026-12-25 21:21"
+  },
+  "Index": {
+   "began": "2026-12-25 21:18"
+  }
+ },
+ "figures": [
+  {
+   "store": "Person",
+   "ask": "the session, at each request",
+   "read": 8,
+   "written": 0,
+   "bytes": 231,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT id, device, signedIn, seen, ends FROM sessions WHERE ends > ? AND older < 2 AND id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the whole Desktop",
+   "read": 2095,
+   "written": 0,
+   "bytes": 43440,
+   "rows": 1,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM marks ORDER BY id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the first page of the MailBox",
+   "read": 90,
+   "written": 0,
+   "bytes": 10178,
+   "rows": 50,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT n, id, way, from_id, who, subject, at, size, unread, file_count, priority, box, gone, who_key, subject_key FROM letters WHERE box = ? ORDER BY at DESC, id DESC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT SUM(state = 'files') AS files, MIN(CASE state WHEN 'later' THEN due END) AS due FROM copies WHERE letter = ?",
+     "runs": 18,
+     "read": 36,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a page after the 4,000th",
+   "read": 91,
+   "written": 0,
+   "bytes": 10186,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT n, id, way, from_id, who, subject, at, size, unread, file_count, priority, box, gone, who_key, subject_key FROM letters WHERE box = ? AND (at, id) < (?, ?) ORDER BY at DESC, id DESC LIMIT ?",
+     "runs": 1,
+     "read": 52,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "SELECT SUM(state = 'files') AS files, MIN(CASE state WHEN 'later' THEN due END) AS due FROM copies WHERE letter = ?",
+     "runs": 18,
+     "read": 36,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a folder of 5,000 letters, sorted by name",
+   "read": 288,
+   "written": 0,
+   "bytes": 11788,
+   "rows": 50,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT n, id, way, from_id, who, subject, at, size, unread, file_count, priority, box, gone, who_key, subject_key FROM letters WHERE box = ? ORDER BY who_key ASC, at ASC, id ASC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT SUM(state = 'files') AS files, MIN(CASE state WHEN 'later' THEN due END) AS due FROM copies WHERE letter = ?",
+     "runs": 17,
+     "read": 34,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a folder of 5,000 letters, sorted by subject",
+   "read": 296,
+   "written": 0,
+   "bytes": 11778,
+   "rows": 50,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT n, id, way, from_id, who, subject, at, size, unread, file_count, priority, box, gone, who_key, subject_key FROM letters WHERE box = ? ORDER BY subject_key ASC, at ASC, id ASC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "SELECT SUM(state = 'files') AS files, MIN(CASE state WHEN 'later' THEN due END) AS due FROM copies WHERE letter = ?",
+     "runs": 21,
+     "read": 42,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a folder of 5,000 letters, sorted by size",
+   "read": 298,
+   "written": 0,
+   "bytes": 11730,
+   "rows": 50,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT n, id, way, from_id, who, subject, at, size, unread, file_count, priority, box, gone, who_key, subject_key FROM letters WHERE box = ? ORDER BY size ASC, at ASC, id ASC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT SUM(state = 'files') AS files, MIN(CASE state WHEN 'later' THEN due END) AS due FROM copies WHERE letter = ?",
+     "runs": 22,
+     "read": 44,
+     "written": 0,
+     "ms": 2
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a folder of 5,000 letters, sorted by date",
+   "read": 288,
+   "written": 0,
+   "bytes": 11776,
+   "rows": 50,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT n, id, way, from_id, who, subject, at, size, unread, file_count, priority, box, gone, who_key, subject_key FROM letters WHERE box = ? ORDER BY at ASC, id ASC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT SUM(state = 'files') AS files, MIN(CASE state WHEN 'later' THEN due END) AS due FROM copies WHERE letter = ?",
+     "runs": 17,
+     "read": 34,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the list of the folders, with their counts",
+   "read": 51703,
+   "written": 0,
+   "bytes": 13219,
+   "rows": 101,
+   "ms": 25,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters GROUP BY box",
+     "runs": 1,
+     "read": 50000,
+     "written": 0,
+     "ms": 2,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_at"
+     ]
+    },
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "one letter",
+   "read": 5,
+   "written": 0,
+   "bytes": 655,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT * FROM letters WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "it is marked as read",
+   "read": 1710,
+   "written": 2,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1499,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "UPDATE letters SET unread = ? WHERE n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a search: a rare word",
+   "read": 225,
+   "written": 0,
+   "bytes": 1906,
+   "rows": 5,
+   "ms": 8,
+   "most": [
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT l.id, l.at FROM letter_words w JOIN letters l ON l.n = w.rowid WHERE letter_words MATCH ? AND l.box NOT IN (SELECT value FROM json_each(?)) ORDER BY w.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 17,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM letters WHERE id = ?",
+     "runs": 5,
+     "read": 5,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a search: a word of one letter in 3",
+   "read": 3362,
+   "written": 0,
+   "bytes": 15793,
+   "rows": 41,
+   "ms": 20,
+   "most": [
+    {
+     "sql": "SELECT l.id, l.at FROM letter_words w JOIN letters l ON l.n = w.rowid WHERE letter_words MATCH ? AND l.box NOT IN (SELECT value FROM json_each(?)) ORDER BY w.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 3118,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN w VIRTUAL TABLE INDEX 192:M3",
+      "SEARCH l USING INTEGER PRIMARY KEY (rowid=?)",
+      "LIST SUBQUERY 1",
+      "SCAN json_each VIRTUAL TABLE INDEX 1:",
+      "CREATE BLOOM FILTER"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM letters WHERE id = ?",
+     "runs": 41,
+     "read": 41,
+     "written": 0,
+     "ms": 2
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a search: a word of almost every letter",
+   "read": 3368,
+   "written": 0,
+   "bytes": 15776,
+   "rows": 41,
+   "ms": 17,
+   "most": [
+    {
+     "sql": "SELECT l.id, l.at FROM letter_words w JOIN letters l ON l.n = w.rowid WHERE letter_words MATCH ? AND l.box NOT IN (SELECT value FROM json_each(?)) ORDER BY w.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 3124,
+     "written": 0,
+     "ms": 2,
+     "plan": [
+      "SCAN w VIRTUAL TABLE INDEX 192:M3",
+      "SEARCH l USING INTEGER PRIMARY KEY (rowid=?)",
+      "LIST SUBQUERY 1",
+      "SCAN json_each VIRTUAL TABLE INDEX 1:",
+      "CREATE BLOOM FILTER"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM letters WHERE id = ?",
+     "runs": 41,
+     "read": 41,
+     "written": 0,
+     "ms": 3
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a new letter arrives",
+   "read": 1718,
+   "written": 22,
+   "bytes": 6,
+   "rows": 1,
+   "ms": 7,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT OR IGNORE INTO mail_history (letter, act, who_id, who_name, at, note, once) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING 1",
+     "runs": 2,
+     "read": 2,
+     "written": 8,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the names it proposes, at each letter typed",
+   "read": 4004,
+   "written": 0,
+   "bytes": 377,
+   "rows": 8,
+   "ms": 16,
+   "most": [
+    {
+     "sql": "SELECT who AS id, name FROM correspondents ORDER BY at DESC",
+     "runs": 1,
+     "read": 4000,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN correspondents",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a draft is saved for the first time",
+   "read": 1711,
+   "written": 17,
+   "bytes": 9,
+   "rows": 1,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO letters (id, way, from_id, from_name, people, who, who_key, subject, subject_key, body, files, file_count, size, at, unread, priority, parent, invitation, box, was, board, held, awaits, staff) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ",
+     "runs": 1,
+     "read": 0,
+     "written": 6,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "it is saved again, three seconds later",
+   "read": 1723,
+   "written": 14,
+   "bytes": 9,
+   "rows": 1,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "DELETE FROM named WHERE letter = ? AND who NOT IN (SELECT value FROM json_each(?))",
+     "runs": 1,
+     "read": 8,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "it is sent",
+   "read": 1736,
+   "written": 39,
+   "bytes": 81,
+   "rows": 1,
+   "ms": 14,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT OR IGNORE INTO mail_history (letter, act, who_id, who_name, at, note, once) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING 1",
+     "runs": 2,
+     "read": 2,
+     "written": 8,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "50 letters move to a folder",
+   "read": 2207,
+   "written": 250,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 29,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 3,
+     "read": 600,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN folders",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "UPDATE letters SET box = ?, was = ?, gone = NULL WHERE n = ?",
+     "runs": 50,
+     "read": 50,
+     "written": 250,
+     "ms": 19
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a folder of 5,000 letters: how many are inside",
+   "read": 6614,
+   "written": 0,
+   "bytes": 28,
+   "rows": 1,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM letters WHERE box IN (SELECT value FROM json_each(?))",
+     "runs": 1,
+     "read": 6409,
+     "written": 0,
+     "ms": 3,
+     "plan": [
+      "SEARCH letters USING COVERING INDEX letters_size (box=?)",
+      "LIST SUBQUERY 1",
+      "SCAN json_each VIRTUAL TABLE INDEX 1:"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM folders WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "it goes to the trash",
+   "read": 8321,
+   "written": 2,
+   "bytes": 27,
+   "rows": 1,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM letters WHERE box IN (SELECT value FROM json_each(?))",
+     "runs": 1,
+     "read": 6409,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SEARCH letters USING COVERING INDEX letters_size (box=?)",
+      "LIST SUBQUERY 1",
+      "SCAN json_each VIRTUAL TABLE INDEX 1:"
+     ]
+    },
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 2,
+     "read": 400,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "it comes back",
+   "read": 1708,
+   "written": 1,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1500,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "UPDATE folders SET gone = NULL WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "50 posts are read",
+   "read": 59,
+   "written": 51,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "INSERT OR IGNORE INTO first_reads (mark, n, at) SELECT ?, value, ? FROM json_each(?)",
+     "runs": 1,
+     "read": 50,
+     "written": 50,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO marks (conference, upto, ahead, back) VALUES (?, ?, ?, ?) ON CONFLICT (conference) DO UPDATE SET upto = excluded.upto, ahead = excluded.ahead, back = excluded.back RETURNING id",
+     "runs": 1,
+     "read": 2,
+     "written": 1,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM marks WHERE conference = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a year of posts is marked as read",
+   "read": 9,
+   "written": 1,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 0,
+   "most": [
+    {
+     "sql": "INSERT INTO marks (conference, upto, ahead, back) VALUES (?, ?, ?, ?) ON CONFLICT (conference) DO UPDATE SET upto = excluded.upto, ahead = excluded.ahead, back = excluded.back RETURNING id",
+     "runs": 1,
+     "read": 2,
+     "written": 1,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM marks WHERE conference = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "a window moves",
+   "read": 11,
+   "written": 1,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT key, layout FROM layouts",
+     "runs": 1,
+     "read": 4,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT layout FROM layouts WHERE key = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "INSERT INTO layouts (key, layout) VALUES (?, ?) ON CONFLICT DO UPDATE SET layout = excluded.layout",
+     "runs": 1,
+     "read": 0,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the trash of the night: one turn of 200 letters",
+   "read": 4393,
+   "written": 1517,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 467,
+   "most": [
+    {
+     "sql": "DELETE FROM mail_history WHERE letter = ?",
+     "runs": 200,
+     "read": 858,
+     "written": 658,
+     "ms": 104,
+     "plan": [
+      "SEARCH mail_history USING INDEX mail_history_letter (letter=?)"
+     ]
+    },
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 1,
+     "read": 1494,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "DELETE FROM named WHERE letter = ?",
+     "runs": 200,
+     "read": 600,
+     "written": 400,
+     "ms": 80,
+     "plan": [
+      "SEARCH named USING COVERING INDEX named_letter (letter=?)"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "somebody they wrote with leaves the board",
+   "read": 6550,
+   "written": 361,
+   "bytes": 24,
+   "rows": 1,
+   "ms": 38,
+   "most": [
+    {
+     "sql": "SELECT box, COUNT(*) AS n FROM letters WHERE unread = 1 AND box NOT IN ('trash', 'shut') GROUP BY box",
+     "runs": 3,
+     "read": 4482,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN letters USING COVERING INDEX letters_unread"
+     ]
+    },
+    {
+     "sql": "UPDATE mail_history SET who_id = NULL, who_name = ?, once = NULL WHERE letter = ? AND who_id = ?",
+     "runs": 25,
+     "read": 1267,
+     "written": 243,
+     "ms": 11,
+     "plan": [
+      "SEARCH mail_history USING INDEX mail_history_who (who_id=?)"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM folders ORDER BY name, id",
+     "runs": 3,
+     "read": 600,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN folders",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "what waits to leave",
+   "read": 10,
+   "written": 0,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT MIN(due) AS next FROM copies WHERE state = 'later'",
+     "runs": 1,
+     "read": 2,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT id FROM letters WHERE awaits IS NOT NULL AND way = 'out'",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM copies WHERE state = 'later' AND due <= ? ORDER BY due LIMIT 200",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the first page of the copy of the account: letters",
+   "read": 283,
+   "written": 0,
+   "bytes": 78310,
+   "rows": 100,
+   "ms": 9,
+   "most": [
+    {
+     "sql": "SELECT * FROM letters WHERE n > ? AND way <> 'draft' AND box <> 'shut' ORDER BY n LIMIT ?",
+     "runs": 1,
+     "read": 101,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT SUM(state = 'files') AS files, MIN(CASE state WHEN 'later' THEN due END) AS due FROM copies WHERE letter = ?",
+     "runs": 41,
+     "read": 82,
+     "written": 0,
+     "ms": 2
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the copy of the night",
+   "read": 986735,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 5003,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"mail_history\"",
+     "runs": 1,
+     "read": 169347,
+     "written": 0,
+     "ms": 20,
+     "plan": [
+      "SCAN mail_history USING COVERING INDEX mail_history_who"
+     ]
+    },
+    {
+     "sql": "SELECT \"rowid\", \"n\", \"letter\", \"act\", \"who_id\", \"who_name\", \"at\", \"note\", \"once\" FROM \"mail_history\" NOT INDEXED",
+     "runs": 1,
+     "read": 169347,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN mail_history"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"first_reads\"",
+     "runs": 1,
+     "read": 100050,
+     "written": 0,
+     "ms": 4,
+     "plan": [
+      "SCAN first_reads"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Person",
+   "ask": "the copy of the night, with 100 ms for each page",
+   "read": 986735,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 12039,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"mail_history\"",
+     "runs": 1,
+     "read": 169347,
+     "written": 0,
+     "ms": 16,
+     "plan": [
+      "SCAN mail_history USING COVERING INDEX mail_history_who"
+     ]
+    },
+    {
+     "sql": "SELECT \"rowid\", \"n\", \"letter\", \"act\", \"who_id\", \"who_name\", \"at\", \"note\", \"once\" FROM \"mail_history\" NOT INDEXED",
+     "runs": 1,
+     "read": 169347,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN mail_history"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"first_reads\"",
+     "runs": 1,
+     "read": 100050,
+     "written": 0,
+     "ms": 4,
+     "plan": [
+      "SCAN first_reads"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "the copy of the night",
+   "read": 400087,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 2615,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"lines\"",
+     "runs": 1,
+     "read": 200000,
+     "written": 0,
+     "ms": 7,
+     "plan": [
+      "SCAN lines USING COVERING INDEX lines_at"
+     ]
+    },
+    {
+     "sql": "SELECT \"rowid\", \"n\", \"id\", \"who\", \"name\", \"text\", \"at\", \"kind\", \"shut\" FROM \"lines\" NOT INDEXED",
+     "runs": 1,
+     "read": 200000,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN lines"
+     ]
+    },
+    {
+     "sql": "SELECT m.name, m.sql AS made, l.type, l.wr FROM sqlite_master AS m JOIN pragma_table_list AS l ON l.name = m.name AND l.schema = 'main' WHERE m.type = 'table' AND substr(m.name, 1, 4) <> '_cf_' AND substr(m.name, 1, 7) <> 'sqlite_' ORDER BY",
+     "runs": 1,
+     "read": 37,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "the copy of the night, with 100 ms for each page",
+   "read": 400087,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 7088,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"lines\"",
+     "runs": 1,
+     "read": 200000,
+     "written": 0,
+     "ms": 9,
+     "plan": [
+      "SCAN lines USING COVERING INDEX lines_at"
+     ]
+    },
+    {
+     "sql": "SELECT \"rowid\", \"n\", \"id\", \"who\", \"name\", \"text\", \"at\", \"kind\", \"shut\" FROM \"lines\" NOT INDEXED",
+     "runs": 1,
+     "read": 200000,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN lines"
+     ]
+    },
+    {
+     "sql": "SELECT m.name, m.sql AS made, l.type, l.wr FROM sqlite_master AS m JOIN pragma_table_list AS l ON l.name = m.name AND l.schema = 'main' WHERE m.type = 'table' AND substr(m.name, 1, 4) <> '_cf_' AND substr(m.name, 1, 7) <> 'sqlite_' ORDER BY",
+     "runs": 1,
+     "read": 37,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "the room opens: its last 100 lines, and who is there",
+   "read": 1106,
+   "written": 0,
+   "bytes": 42970,
+   "rows": 1,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT who, name FROM here WHERE waits = 0 ORDER BY since, who",
+     "runs": 1,
+     "read": 998,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN here",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT n, id, who, name, text, at, kind, shut FROM lines WHERE n < ? ORDER BY n DESC LIMIT ?",
+     "runs": 1,
+     "read": 101,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT 1 FROM here WHERE who = ? AND waits = 0",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "the 100 lines before the 500,000th",
+   "read": 1105,
+   "written": 1,
+   "bytes": 43142,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT who, name FROM here WHERE waits = 0 ORDER BY since, who",
+     "runs": 1,
+     "read": 998,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN here",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT n, id, who, name, text, at, kind, shut FROM lines WHERE n < ? ORDER BY n DESC LIMIT ?",
+     "runs": 1,
+     "read": 101,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT 1 FROM here WHERE who = ? AND waits = 0",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "what a page missed: 200 lines",
+   "read": 1204,
+   "written": 1,
+   "bytes": 62561,
+   "rows": 1,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT who, name FROM here WHERE waits = 0 ORDER BY since, who",
+     "runs": 1,
+     "read": 998,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN here",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT n, id, who, name, text, at, kind, shut FROM lines WHERE n > ? ORDER BY n ASC LIMIT ?",
+     "runs": 1,
+     "read": 200,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT 1 FROM here WHERE who = ? AND waits = 0",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "whether somebody may read it",
+   "read": 4,
+   "written": 1,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 0,
+   "most": []
+  },
+  {
+   "store": "Room",
+   "ask": "a line of talk",
+   "read": 11,
+   "written": 5,
+   "bytes": 22,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "INSERT INTO lines (n, id, who, name, text, at, kind, shut) VALUES (?, ?, ?, ?, ?, ?, ?, NULL)",
+     "runs": 1,
+     "read": 1,
+     "written": 3,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT 1 FROM here WHERE who = ? AND waits = 0",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "a line that somebody reports, with those around it",
+   "read": 1900008,
+   "written": 1,
+   "bytes": 958,
+   "rows": 1,
+   "ms": 1664,
+   "most": [
+    {
+     "sql": "SELECT n, id, who, name, text, at, kind, shut FROM lines WHERE n < ? AND kind = 'said' AND shut IS NULL ORDER BY abs(n - ?) LIMIT 5",
+     "runs": 1,
+     "read": 950001,
+     "written": 0,
+     "ms": 847,
+     "plan": [
+      "SEARCH lines USING INTEGER PRIMARY KEY (rowid<?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT n, id, who, name, text, at, kind, shut FROM lines WHERE n > ? AND kind = 'said' AND shut IS NULL ORDER BY abs(n - ?) LIMIT 5",
+     "runs": 1,
+     "read": 950000,
+     "written": 0,
+     "ms": 815,
+     "plan": [
+      "SEARCH lines USING INTEGER PRIMARY KEY (rowid>?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT n, id, who, name, text, at, kind, shut FROM lines WHERE n = ? AND kind = 'said'",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "the copy of an account: the lines of one person, first page",
+   "read": 20390,
+   "written": 0,
+   "bytes": 77789,
+   "rows": 500,
+   "ms": 801,
+   "most": [
+    {
+     "sql": "SELECT n, id, who, name, text, at, kind, shut FROM lines WHERE who = ? AND n > ? AND kind = 'said' AND shut IS NOT 'seal' ORDER BY n LIMIT ?",
+     "runs": 1,
+     "read": 20388,
+     "written": 0,
+     "ms": 797,
+     "plan": [
+      "SEARCH lines USING INDEX lines_once (who=?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "somebody who said 10,000 lines leaves the board: the first page",
+   "read": 2011,
+   "written": 1003,
+   "bytes": 24,
+   "rows": 1,
+   "ms": 413,
+   "most": [
+    {
+     "sql": "UPDATE lines SET id = '', who = NULL, name = '', text = '', kind = 'gone', shut = NULL WHERE n = ?",
+     "runs": 500,
+     "read": 500,
+     "written": 1000,
+     "ms": 380
+    },
+    {
+     "sql": "SELECT who, name FROM here WHERE waits = 0 ORDER BY since, who",
+     "runs": 1,
+     "read": 996,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN here",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT n FROM lines WHERE who = ? LIMIT ?",
+     "runs": 1,
+     "read": 500,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "all the others",
+   "read": 39587,
+   "written": 19406,
+   "bytes": 45,
+   "rows": 1,
+   "ms": 2017,
+   "most": [
+    {
+     "sql": "UPDATE lines SET id = '', who = NULL, name = '', text = '', kind = 'gone', shut = NULL WHERE n = ?",
+     "runs": 9703,
+     "read": 9703,
+     "written": 19406,
+     "ms": 1877,
+     "plan": [
+      "SEARCH lines USING INTEGER PRIMARY KEY (rowid=?)"
+     ]
+    },
+    {
+     "sql": "SELECT who, name FROM here WHERE waits = 0 ORDER BY since, who",
+     "runs": 20,
+     "read": 19920,
+     "written": 0,
+     "ms": 6,
+     "plan": [
+      "SCAN here",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT n FROM lines WHERE who = ? LIMIT ?",
+     "runs": 20,
+     "read": 9704,
+     "written": 0,
+     "ms": 3,
+     "plan": [
+      "SEARCH lines USING COVERING INDEX lines_once (who=?)"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "the lines of 30 days ago leave: one turn of 500",
+   "read": 683,
+   "written": 169,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 10,
+   "most": [
+    {
+     "sql": "DELETE FROM lines WHERE n IN (SELECT n FROM lines WHERE at <= ? ORDER BY at LIMIT ?)",
+     "runs": 1,
+     "read": 677,
+     "written": 169,
+     "ms": 9,
+     "plan": [
+      "SEARCH lines USING INTEGER PRIMARY KEY (rowid=?)",
+      "LIST SUBQUERY 1",
+      "SEARCH lines USING COVERING INDEX lines_at (at<?)"
+     ]
+    },
+    {
+     "sql": "SELECT MIN(at) AS first FROM (SELECT MIN(at) AS at FROM lines UNION ALL SELECT MIN(at) FROM asks)",
+     "runs": 1,
+     "read": 2,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "DELETE FROM asks WHERE at <= ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Room",
+   "ask": "the count of the night",
+   "read": 1000368,
+   "written": 2,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 43,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"lines\"",
+     "runs": 1,
+     "read": 999832,
+     "written": 0,
+     "ms": 36,
+     "plan": [
+      "SCAN lines USING COVERING INDEX lines_at"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"here\"",
+     "runs": 1,
+     "read": 498,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT m.name, m.sql AS made, l.type, l.wr FROM sqlite_master AS m JOIN pragma_table_list AS l ON l.name = m.name AND l.schema = 'main' WHERE m.type = 'table' AND substr(m.name, 1, 4) <> '_cf_' AND substr(m.name, 1, 7) <> 'sqlite_' ORDER BY",
+     "runs": 1,
+     "read": 37,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "its face",
+   "read": 6,
+   "written": 1,
+   "bytes": 125,
+   "rows": 1,
+   "ms": 0,
+   "most": [
+    {
+     "sql": "SELECT id, text, at FROM notices ORDER BY at DESC, id DESC LIMIT 1",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "its tree, after a change",
+   "read": 2085,
+   "written": 1,
+   "bytes": 217082,
+   "rows": 1,
+   "ms": 9,
+   "most": [
+    {
+     "sql": "SELECT * FROM branches ORDER BY place, name, id",
+     "runs": 1,
+     "read": 2000,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN branches",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT id, name, about, here FROM rooms ORDER BY id <> 'r-main', name, id",
+     "runs": 1,
+     "read": 80,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "its tree, asked again",
+   "read": 4,
+   "written": 1,
+   "bytes": 217082,
+   "rows": 1,
+   "ms": 1,
+   "most": []
+  },
+  {
+   "store": "Board",
+   "ask": "a post arrived in a conference",
+   "read": 9,
+   "written": 4,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "UPDATE branches SET last = ?, at = ? WHERE id = ? AND (last <> ? OR at <> ?)",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT 1 FROM branches WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "the same number again",
+   "read": 9,
+   "written": 4,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "UPDATE branches SET last = ?, at = ? WHERE id = ? AND (last <> ? OR at <> ?)",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT 1 FROM branches WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "a conference is made",
+   "read": 7,
+   "written": 4,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "INSERT OR REPLACE INTO branches (id, name, parent, about, icon, kind, open, last, at, place) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "somebody enters a room",
+   "read": 8,
+   "written": 4,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT name, about, here FROM rooms WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "INSERT OR REPLACE INTO rooms (id, name, about, here) VALUES (?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "a notice for everybody",
+   "read": 10,
+   "written": 4,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "DELETE FROM notices WHERE id NOT IN (SELECT id FROM notices ORDER BY at DESC, id DESC LIMIT ?)",
+     "runs": 1,
+     "read": 3,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT OR IGNORE INTO notices (id, text, at) VALUES (?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 2,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO news (kind, id, mark) VALUES (?1, ?2, (SELECT COALESCE(MAX(mark), 0) + 1 FROM news)) ON CONFLICT (kind, id) DO UPDATE SET mark = excluded.mark",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "a post and a notice, until every line has heard",
+   "read": 53,
+   "written": 11,
+   "bytes": 0,
+   "rows": 0,
+   "ms": 1365,
+   "most": [
+    {
+     "sql": "SELECT kind, id, mark FROM news ORDER BY mark LIMIT 1000",
+     "runs": 4,
+     "read": 8,
+     "written": 0,
+     "ms": 2
+    },
+    {
+     "sql": "DELETE FROM notices WHERE id NOT IN (SELECT id FROM notices ORDER BY at DESC, id DESC LIMIT ?)",
+     "runs": 1,
+     "read": 5,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "UPDATE branches SET last = ?, at = ? WHERE id = ? AND (last <> ? OR at <> ?)",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "the count of the night",
+   "read": 1077,
+   "written": 1,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"branches\"",
+     "runs": 1,
+     "read": 1001,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN branches"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"rooms\"",
+     "runs": 1,
+     "read": 40,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT m.name, m.sql AS made, l.type, l.wr FROM sqlite_master AS m JOIN pragma_table_list AS l ON l.name = m.name AND l.schema = 'main' WHERE m.type = 'table' AND substr(m.name, 1, 4) <> '_cf_' AND substr(m.name, 1, 7) <> 'sqlite_' ORDER BY",
+     "runs": 1,
+     "read": 34,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Board",
+   "ask": "the copy of the night",
+   "read": 2165,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 14,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"branches\"",
+     "runs": 1,
+     "read": 1001,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN branches"
+     ]
+    },
+    {
+     "sql": "SELECT \"id\", \"name\", \"parent\", \"about\", \"icon\", \"kind\", \"open\", \"last\", \"at\", \"place\" FROM \"branches\" NOT INDEXED",
+     "runs": 1,
+     "read": 1001,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN branches"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"rooms\"",
+     "runs": 1,
+     "read": 40,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Lobby",
+   "ask": "one word to 1,000 lines, asleep a moment before",
+   "read": 1,
+   "written": 0,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 34,
+   "most": []
+  },
+  {
+   "store": "Lobby",
+   "ask": "one word to 8,000 lines, asleep a moment before",
+   "read": 1,
+   "written": 0,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 318,
+   "most": []
+  },
+  {
+   "store": "Directory",
+   "ask": "the first page of everybody",
+   "read": 52,
+   "written": 1,
+   "bytes": 5183,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "a page after the 90,000th",
+   "read": 53,
+   "written": 1,
+   "bytes": 5171,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 52,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« Élodie », with its accent: 3,000 people",
+   "read": 52,
+   "written": 1,
+   "bytes": 5378,
+   "rows": 50,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) AND sort < ? ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« elodie », without it",
+   "read": 52,
+   "written": 1,
+   "bytes": 5378,
+   "rows": 50,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) AND sort < ? ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« elodie », page 21",
+   "read": 53,
+   "written": 0,
+   "bytes": 5379,
+   "rows": 50,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) AND sort < ? ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 52,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« tremblay », a family name of 2,000 people",
+   "read": 2121,
+   "written": 1,
+   "bytes": 5531,
+   "rows": 50,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT p.* FROM (SELECT DISTINCT w.sort, w.num FROM words w WHERE w.word >= ? AND w.word < ? AND (w.sort, w.num) > (?, ?) AND NOT (w.sort >= ? AND w.sort < ?) ORDER BY w.sort, w.num LIMIT ?) f JOIN people p ON p.num = f.num ORDER BY f.sort,",
+     "runs": 1,
+     "read": 2119,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "CO-ROUTINE f",
+      "SEARCH w USING PRIMARY KEY (word>? AND word<?)",
+      "USE TEMP B-TREE FOR DISTINCT",
+      "SCAN f",
+      "SEARCH p USING PRIMARY KEY (num=?)"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) AND sort < ? ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« elodie tremblay », two parts",
+   "read": 8821,
+   "written": 0,
+   "bytes": 5744,
+   "rows": 50,
+   "ms": 45,
+   "most": [
+    {
+     "sql": "SELECT p.* FROM (SELECT DISTINCT w.sort, w.num FROM words w WHERE w.word >= ? AND w.word < ? AND (w.sort, w.num) > (?, ?) AND EXISTS (SELECT 1 FROM words o WHERE o.num = w.num AND o.word >= ? AND o.word < ?) ORDER BY w.sort, w.num LIMIT ?) ",
+     "runs": 1,
+     "read": 6820,
+     "written": 0,
+     "ms": 43,
+     "plan": [
+      "CO-ROUTINE f",
+      "SEARCH w USING PRIMARY KEY (word>? AND word<?)",
+      "SEARCH o EXISTS USING COVERING INDEX words_num (num=? AND word>? AND word<?)",
+      "USE TEMP B-TREE FOR DISTINCT",
+      "SCAN f",
+      "SEARCH p USING PRIMARY KEY (num=?)"
+     ]
+    },
+    {
+     "sql": "SELECT count(*) AS n FROM (SELECT 1 FROM words WHERE word >= ? AND word < ? LIMIT 1000)",
+     "runs": 2,
+     "read": 2000,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "CO-ROUTINE (subquery-1)",
+      "SEARCH words USING PRIMARY KEY (word>? AND word<?)",
+      "SCAN (subquery-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« e t », two letters",
+   "read": 8821,
+   "written": 0,
+   "bytes": 5363,
+   "rows": 50,
+   "ms": 286,
+   "most": [
+    {
+     "sql": "SELECT p.* FROM (SELECT DISTINCT w.sort, w.num FROM words w WHERE w.word >= ? AND w.word < ? AND (w.sort, w.num) > (?, ?) AND EXISTS (SELECT 1 FROM words o WHERE o.num = w.num AND o.word >= ? AND o.word < ?) ORDER BY w.sort, w.num LIMIT ?) ",
+     "runs": 1,
+     "read": 6820,
+     "written": 0,
+     "ms": 284,
+     "plan": [
+      "CO-ROUTINE f",
+      "SEARCH w USING PRIMARY KEY (word>? AND word<?)",
+      "SEARCH o EXISTS USING COVERING INDEX words_num (num=? AND word>? AND word<?)",
+      "USE TEMP B-TREE FOR DISTINCT",
+      "SCAN f",
+      "SEARCH p USING PRIMARY KEY (num=?)"
+     ]
+    },
+    {
+     "sql": "SELECT count(*) AS n FROM (SELECT 1 FROM words WHERE word >= ? AND word < ? LIMIT 1000)",
+     "runs": 2,
+     "read": 2000,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "CO-ROUTINE (subquery-1)",
+      "SEARCH words USING PRIMARY KEY (word>? AND word<?)",
+      "SCAN (subquery-1)"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« m », one letter",
+   "read": 52,
+   "written": 0,
+   "bytes": 5172,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) AND sort < ? ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« ma », two letters",
+   "read": 52,
+   "written": 0,
+   "bytes": 5172,
+   "rows": 50,
+   "ms": 22,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) AND sort < ? ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "« zzzz », nobody",
+   "read": 4,
+   "written": 0,
+   "bytes": 23,
+   "rows": 0,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT p.* FROM (SELECT DISTINCT w.sort, w.num FROM words w WHERE w.word >= ? AND w.word < ? AND (w.sort, w.num) > (?, ?) AND NOT (w.sort >= ? AND w.sort < ?) ORDER BY w.sort, w.num LIMIT ?) f JOIN people p ON p.num = f.num ORDER BY f.sort,",
+     "runs": 1,
+     "read": 2,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "SELECT * FROM people WHERE (sort, num) > (?, ?) AND sort < ? ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "who is online",
+   "read": 52,
+   "written": 0,
+   "bytes": 5182,
+   "rows": 50,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT * FROM people WHERE online = 1 AND (sort, num) > (?, ?) ORDER BY sort, num LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "the list of the operators",
+   "read": 116694,
+   "written": 0,
+   "bytes": 1296,
+   "rows": 25,
+   "ms": 130,
+   "most": [
+    {
+     "sql": "SELECT (SELECT count(*) FROM names WHERE until IS NULL) AS members, (SELECT count(*) FROM people WHERE online = 1) AS online",
+     "runs": 1,
+     "read": 116667,
+     "written": 0,
+     "ms": 129,
+     "plan": [
+      "SCAN CONSTANT ROW",
+      "SCALAR SUBQUERY 1",
+      "SCAN names USING INDEX names_sort",
+      "SCALAR SUBQUERY 2",
+      "SCAN people USING COVERING INDEX people_online"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM names WHERE (sort, key) > (?, ?) AND sort < ? AND until IS NULL ORDER BY sort, key LIMIT ?",
+     "runs": 1,
+     "read": 26,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "a new name is claimed",
+   "read": 13,
+   "written": 5,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 11,
+   "most": [
+    {
+     "sql": "DELETE FROM names WHERE key IN (SELECT key FROM names WHERE num = ? AND until IS NOT NULL ORDER BY until DESC, key LIMIT -1 OFFSET ?)",
+     "runs": 1,
+     "read": 4,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT OR REPLACE INTO names (key, num, name, until, sort) VALUES (?, ?, ?, NULL, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "and listed",
+   "read": 5,
+   "written": 7,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "INSERT INTO words (word, sort, num) VALUES (?, ?, ?)",
+     "runs": 2,
+     "read": 0,
+     "written": 4,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT OR REPLACE INTO people (num, sort, name, location, chat, online) VALUES (?, ?, ?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "a name that is taken",
+   "read": 4,
+   "written": 0,
+   "bytes": 35,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT * FROM names WHERE key = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "a change of name",
+   "read": 13,
+   "written": 5,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "DELETE FROM names WHERE key IN (SELECT key FROM names WHERE num = ? AND until IS NOT NULL ORDER BY until DESC, key LIMIT -1 OFFSET ?)",
+     "runs": 1,
+     "read": 5,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "UPDATE names SET until = ? WHERE num = ? AND until IS NULL",
+     "runs": 1,
+     "read": 1,
+     "written": 2,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT OR REPLACE INTO names (key, num, name, until, sort) VALUES (?, ?, ?, NULL, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "and its line",
+   "read": 8,
+   "written": 9,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "DELETE FROM words WHERE num = ?",
+     "runs": 1,
+     "read": 2,
+     "written": 2,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO words (word, sort, num) VALUES (?, ?, ?)",
+     "runs": 2,
+     "read": 0,
+     "written": 4,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT OR REPLACE INTO people (num, sort, name, location, chat, online) VALUES (?, ?, ?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "somebody comes online",
+   "read": 7,
+   "written": 2,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "UPDATE people SET online = ? WHERE num = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 2,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT 1 FROM people WHERE num = ? AND online = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "a departure",
+   "read": 19,
+   "written": 6,
+   "bytes": 23,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "DELETE FROM words WHERE num = ? RETURNING 1",
+     "runs": 1,
+     "read": 6,
+     "written": 2,
+     "ms": 0
+    },
+    {
+     "sql": "DELETE FROM names WHERE num = ? RETURNING 1",
+     "runs": 1,
+     "read": 6,
+     "written": 2,
+     "ms": 0
+    },
+    {
+     "sql": "DELETE FROM people WHERE num = ? RETURNING 1",
+     "runs": 1,
+     "read": 2,
+     "written": 1,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "the names that are free again",
+   "read": 1672,
+   "written": 1667,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 85,
+   "most": [
+    {
+     "sql": "DELETE FROM names WHERE until <= ?",
+     "runs": 1,
+     "read": 1668,
+     "written": 1667,
+     "ms": 83,
+     "plan": [
+      "SEARCH names USING INDEX names_until (until<?)"
+     ]
+    },
+    {
+     "sql": "SELECT 1 FROM names WHERE until <= ? LIMIT 1",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT min(until) AS next FROM names WHERE until IS NOT NULL",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "the count of the night",
+   "read": 414271,
+   "written": 1,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 76,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"words\"",
+     "runs": 1,
+     "read": 210904,
+     "written": 0,
+     "ms": 52,
+     "plan": [
+      "SCAN words"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"names\"",
+     "runs": 1,
+     "read": 103333,
+     "written": 0,
+     "ms": 8,
+     "plan": [
+      "SCAN names USING COVERING INDEX names_num"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"people\"",
+     "runs": 1,
+     "read": 100000,
+     "written": 0,
+     "ms": 9,
+     "plan": [
+      "SCAN people USING COVERING INDEX people_sort"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "the copy of the night",
+   "read": 828550,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 2891,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"words\"",
+     "runs": 1,
+     "read": 210904,
+     "written": 0,
+     "ms": 53,
+     "plan": [
+      "SCAN words"
+     ]
+    },
+    {
+     "sql": "SELECT \"word\", \"sort\", \"num\" FROM \"words\" NOT INDEXED",
+     "runs": 1,
+     "read": 210904,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN words USING COVERING INDEX words_num"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"names\"",
+     "runs": 1,
+     "read": 103333,
+     "written": 0,
+     "ms": 11,
+     "plan": [
+      "SCAN names USING COVERING INDEX names_num"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Directory",
+   "ask": "the copy of the night, with 100 ms for each page",
+   "read": 828550,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 6364,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"words\"",
+     "runs": 1,
+     "read": 210904,
+     "written": 0,
+     "ms": 60,
+     "plan": [
+      "SCAN words"
+     ]
+    },
+    {
+     "sql": "SELECT \"word\", \"sort\", \"num\" FROM \"words\" NOT INDEXED",
+     "runs": 1,
+     "read": 210904,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN words USING COVERING INDEX words_num"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"names\"",
+     "runs": 1,
+     "read": 103333,
+     "written": 0,
+     "ms": 8,
+     "plan": [
+      "SCAN names USING COVERING INDEX names_num"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a rare word, in 1,000 conferences",
+   "read": 11,
+   "written": 1,
+   "bytes": 294,
+   "rows": 5,
+   "ms": 770,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 10,
+     "written": 0,
+     "ms": 657
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 200, in 1,000 conferences",
+   "read": 40,
+   "written": 0,
+   "bytes": 1192,
+   "rows": 20,
+   "ms": 201,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 192
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 20, in 1,000 conferences",
+   "read": 40,
+   "written": 1,
+   "bytes": 1197,
+   "rows": 20,
+   "ms": 188,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 180
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 3, in 1,000 conferences",
+   "read": 40,
+   "written": 0,
+   "bytes": 1208,
+   "rows": 20,
+   "ms": 257,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 247
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of almost every post, in 1,000 conferences",
+   "read": 40,
+   "written": 0,
+   "bytes": 1198,
+   "rows": 20,
+   "ms": 212,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 205
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "two words, a common one and a rare one, in 1,000 conferences",
+   "read": 11,
+   "written": 1,
+   "bytes": 294,
+   "rows": 5,
+   "ms": 331,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 10,
+     "written": 0,
+     "ms": 223
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "two common words, in 1,000 conferences",
+   "read": 40,
+   "written": 1,
+   "bytes": 1194,
+   "rows": 20,
+   "ms": 278,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 267
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a rare word, in 50",
+   "read": 3,
+   "written": 0,
+   "bytes": 61,
+   "rows": 1,
+   "ms": 41,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 2,
+     "written": 0,
+     "ms": 23
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 200, in 50",
+   "read": 40,
+   "written": 0,
+   "bytes": 1211,
+   "rows": 20,
+   "ms": 25,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 23
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 20, in 50",
+   "read": 40,
+   "written": 0,
+   "bytes": 1215,
+   "rows": 20,
+   "ms": 43,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 41
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 3, in 50",
+   "read": 40,
+   "written": 0,
+   "bytes": 1212,
+   "rows": 20,
+   "ms": 41,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 40
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of almost every post, in 50",
+   "read": 40,
+   "written": 1,
+   "bytes": 1210,
+   "rows": 20,
+   "ms": 81,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 80
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "two words, a common one and a rare one, in 50",
+   "read": 3,
+   "written": 1,
+   "bytes": 61,
+   "rows": 1,
+   "ms": 37,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 2,
+     "written": 0,
+     "ms": 23
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "two common words, in 50",
+   "read": 40,
+   "written": 1,
+   "bytes": 1212,
+   "rows": 20,
+   "ms": 24,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 23
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a rare word, in the largest",
+   "read": 1,
+   "written": 1,
+   "bytes": 2,
+   "rows": 0,
+   "ms": 10,
+   "most": []
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 200, in the largest",
+   "read": 40,
+   "written": 1,
+   "bytes": 1221,
+   "rows": 20,
+   "ms": 21,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 13
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 20, in the largest",
+   "read": 40,
+   "written": 1,
+   "bytes": 1221,
+   "rows": 20,
+   "ms": 15,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 14
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 3, in the largest",
+   "read": 40,
+   "written": 0,
+   "bytes": 1221,
+   "rows": 20,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 2
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of almost every post, in the largest",
+   "read": 40,
+   "written": 1,
+   "bytes": 1221,
+   "rows": 20,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 2
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "two words, a common one and a rare one, in the largest",
+   "read": 1,
+   "written": 0,
+   "bytes": 2,
+   "rows": 0,
+   "ms": 16,
+   "most": []
+  },
+  {
+   "store": "Index",
+   "ask": "two common words, in the largest",
+   "read": 40,
+   "written": 1,
+   "bytes": 1221,
+   "rows": 20,
+   "ms": 18,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 17
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a rare word, in the smallest",
+   "read": 1,
+   "written": 0,
+   "bytes": 2,
+   "rows": 0,
+   "ms": 8,
+   "most": []
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 200, in the smallest",
+   "read": 5,
+   "written": 1,
+   "bytes": 117,
+   "rows": 2,
+   "ms": 22,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 4,
+     "written": 0,
+     "ms": 20
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 20, in the smallest",
+   "read": 13,
+   "written": 0,
+   "bytes": 348,
+   "rows": 6,
+   "ms": 24,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 12,
+     "written": 0,
+     "ms": 14
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of one post in 3, in the smallest",
+   "read": 40,
+   "written": 1,
+   "bytes": 1161,
+   "rows": 20,
+   "ms": 16,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 7
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word of almost every post, in the smallest",
+   "read": 40,
+   "written": 0,
+   "bytes": 1161,
+   "rows": 20,
+   "ms": 19,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 3
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "two words, a common one and a rare one, in the smallest",
+   "read": 1,
+   "written": 1,
+   "bytes": 2,
+   "rows": 0,
+   "ms": 15,
+   "most": []
+  },
+  {
+   "store": "Index",
+   "ask": "two common words, in the smallest",
+   "read": 5,
+   "written": 0,
+   "bytes": 117,
+   "rows": 2,
+   "ms": 20,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 4,
+     "written": 0,
+     "ms": 17
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "the first page of a common word",
+   "read": 40,
+   "written": 0,
+   "bytes": 1208,
+   "rows": 20,
+   "ms": 172,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 166
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "its next page",
+   "read": 60,
+   "written": 0,
+   "bytes": 1203,
+   "rows": 20,
+   "ms": 180,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 59,
+     "written": 0,
+     "ms": 169
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "two letters",
+   "read": 40,
+   "written": 0,
+   "bytes": 1198,
+   "rows": 20,
+   "ms": 172,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 165
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "three letters",
+   "read": 40,
+   "written": 0,
+   "bytes": 1199,
+   "rows": 20,
+   "ms": 152,
+   "most": [
+    {
+     "sql": "SELECT p.id, p.conference, p.n FROM words CROSS JOIN places AS p ON p.id = words.rowid WHERE words MATCH ? AND words.rowid < ? ORDER BY words.rowid DESC LIMIT ?",
+     "runs": 1,
+     "read": 39,
+     "written": 0,
+     "ms": 146
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a word that nobody wrote",
+   "read": 1,
+   "written": 0,
+   "bytes": 2,
+   "rows": 0,
+   "ms": 188,
+   "most": []
+  },
+  {
+   "store": "Index",
+   "ask": "a new post",
+   "read": 9,
+   "written": 5,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "INSERT INTO places (id, conference, n, who) VALUES (?, ?, ?, ?)",
+     "runs": 1,
+     "read": 1,
+     "written": 3,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM sources WHERE conference = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT MAX(id) AS id FROM places WHERE id >= ? AND id < ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "the same post again",
+   "read": 13,
+   "written": 7,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "INSERT INTO places (id, conference, n, who) VALUES (?, ?, ?, ?)",
+     "runs": 1,
+     "read": 1,
+     "written": 3,
+     "ms": 0
+    },
+    {
+     "sql": "DELETE FROM places WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM sources WHERE conference = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a post is removed",
+   "read": 7,
+   "written": 2,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "DELETE FROM places WHERE id = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT id FROM places WHERE conference = ? AND n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "DELETE FROM words WHERE rowid = ?",
+     "runs": 1,
+     "read": 0,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "an author of 2,000 posts leaves: one page",
+   "read": 1011,
+   "written": 1002,
+   "bytes": 24,
+   "rows": 1,
+   "ms": 1016,
+   "most": [
+    {
+     "sql": "DELETE FROM places WHERE id = ?",
+     "runs": 500,
+     "read": 500,
+     "written": 500,
+     "ms": 928
+    },
+    {
+     "sql": "SELECT id FROM places WHERE who = ? LIMIT ?",
+     "runs": 1,
+     "read": 501,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SEARCH places USING COVERING INDEX places_who (who=?)"
+     ]
+    },
+    {
+     "sql": "DELETE FROM words WHERE rowid = ?",
+     "runs": 500,
+     "read": 0,
+     "written": 500,
+     "ms": 80
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a conference ends",
+   "read": 7,
+   "written": 2,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "UPDATE sources SET after = NULL, sweep = 1, tries = 0, next = 0 WHERE conference = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 1,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "a page of what it held leaves",
+   "read": 4005,
+   "written": 2000,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 585,
+   "most": [
+    {
+     "sql": "DELETE FROM places WHERE id = ?",
+     "runs": 1000,
+     "read": 1000,
+     "written": 1000,
+     "ms": 502,
+     "plan": [
+      "SEARCH places USING INTEGER PRIMARY KEY (rowid=?)"
+     ]
+    },
+    {
+     "sql": "SELECT * FROM sources WHERE (sweep = 1 OR after IS NOT NULL) AND next <= ? ORDER BY sweep DESC, next LIMIT 1",
+     "runs": 1,
+     "read": 1001,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN sources",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT id FROM places WHERE conference = ? LIMIT ?",
+     "runs": 1,
+     "read": 1000,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SEARCH places USING COVERING INDEX places_post (conference=?)"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "the words removed leave the pages: one turn",
+   "read": 1,
+   "written": 34,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 5028,
+   "most": [
+    {
+     "sql": "INSERT INTO words (words, rank) VALUES ('merge', ?)",
+     "runs": 33,
+     "read": 0,
+     "written": 33,
+     "ms": 5024
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "the count of the night",
+   "read": 1700713,
+   "written": 1,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 3491,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"places\"",
+     "runs": 1,
+     "read": 498500,
+     "written": 0,
+     "ms": 81,
+     "plan": [
+      "SCAN places USING COVERING INDEX places_post"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"words\"",
+     "runs": 1,
+     "read": 498500,
+     "written": 0,
+     "ms": 140,
+     "plan": [
+      "SCAN words VIRTUAL TABLE INDEX 0:"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"words_docsize\"",
+     "runs": 1,
+     "read": 498500,
+     "written": 0,
+     "ms": 29,
+     "plan": [
+      "SCAN words_docsize"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Index",
+   "ask": "the copy of the night",
+   "read": 499591,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 134,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"places\"",
+     "runs": 1,
+     "read": 497500,
+     "written": 0,
+     "ms": 70,
+     "plan": [
+      "SCAN places USING COVERING INDEX places_post"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"sources\"",
+     "runs": 1,
+     "read": 1000,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN sources"
+     ]
+    },
+    {
+     "sql": "SELECT \"conference\", \"after\", \"sweep\", \"tries\", \"next\" FROM \"sources\" NOT INDEXED",
+     "runs": 1,
+     "read": 1000,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN sources"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "its face, after a change",
+   "read": 546,
+   "written": 1,
+   "bytes": 6210,
+   "rows": 1,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT who FROM rights LIMIT ?",
+     "runs": 1,
+     "read": 501,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN rights USING COVERING INDEX rights_role"
+     ]
+    },
+    {
+     "sql": "SELECT DISTINCT who FROM posts INDEXED BY posts_aside WHERE kept = 1 AND state IN ('pending', 'refused', 'removed', 'folded') AND who > '' LIMIT ?",
+     "runs": 1,
+     "read": 40,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "its face, asked again",
+   "read": 2,
+   "written": 1,
+   "bytes": 6210,
+   "rows": 1,
+   "ms": 0,
+   "most": []
+  },
+  {
+   "store": "Conference",
+   "ask": "what it is, for a member",
+   "read": 5,
+   "written": 1,
+   "bytes": 486,
+   "rows": 1,
+   "ms": 0,
+   "most": []
+  },
+  {
+   "store": "Conference",
+   "ask": "its newest number, for a Desktop",
+   "read": 5,
+   "written": 1,
+   "bytes": 34,
+   "rows": 1,
+   "ms": 6,
+   "most": []
+  },
+  {
+   "store": "Conference",
+   "ask": "the first page",
+   "read": 561,
+   "written": 0,
+   "bytes": 10032,
+   "rows": 50,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT n FROM posts WHERE n >= ? AND state IN ('live', 'pending')",
+     "runs": 1,
+     "read": 504,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SEARCH posts USING COVERING INDEX posts_state (state=? AND n>?)"
+     ]
+    },
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) ORDER BY n DESC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the first page, for a member with a post of their own that waits",
+   "read": 561,
+   "written": 0,
+   "bytes": 10032,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT n FROM posts WHERE n >= ? AND state IN ('live', 'pending')",
+     "runs": 1,
+     "read": 504,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SEARCH posts USING COVERING INDEX posts_state (state=? AND n>?)"
+     ]
+    },
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) ORDER BY n DESC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the first page, for its controller",
+   "read": 563,
+   "written": 0,
+   "bytes": 10032,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT n FROM posts WHERE n >= ? AND state IN ('live', 'pending')",
+     "runs": 1,
+     "read": 504,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SEARCH posts USING COVERING INDEX posts_state (state=? AND n>?)"
+     ]
+    },
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (state = 'removed' AND kept = 1) OR (who = ? AND kept = 1)) ORDER BY n DESC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT role, giver FROM rights WHERE who = ?",
+     "runs": 2,
+     "read": 2,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "a page before the 1,000th",
+   "read": 56,
+   "written": 0,
+   "bytes": 9607,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND n < ? ORDER BY n DESC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "what came after the 199,900th",
+   "read": 56,
+   "written": 0,
+   "bytes": 10027,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND n > ? ORDER BY n ASC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by name",
+   "read": 56,
+   "written": 1,
+   "bytes": 10014,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) ORDER BY fold ASC, n ASC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by name, from the middle",
+   "read": 2482,
+   "written": 1,
+   "bytes": 10115,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND (fold, n) > (?, ?) ORDER BY fold ASC, n ASC LIMIT ?",
+     "runs": 1,
+     "read": 2476,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SEARCH posts USING INDEX posts_fold (fold>?)"
+     ]
+    },
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand, 0 AS apart FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by size",
+   "read": 107,
+   "written": 1,
+   "bytes": 10131,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND NOT (state IN ('folded', 'removed', 'pending', 'refused') AND NOT ((who",
+     "runs": 1,
+     "read": 102,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by size, from the middle",
+   "read": 325,
+   "written": 1,
+   "bytes": 9906,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND NOT (state IN ('folded', 'removed', 'pending', 'refused') AND NOT ((who",
+     "runs": 1,
+     "read": 318,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand, (state IN ('folded', 'removed', 'pending', 'refused') AND NOT ((who IS ? AND kept = 1))) AS apart FROM posts WHERE (shown = 1 OR ",
+     "runs": 1,
+     "read": 2,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by subject",
+   "read": 111,
+   "written": 1,
+   "bytes": 9415,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts INDEXED BY posts_state WHERE (shown = 1 OR (who = ? AND kept = 1)) AND (state IN ('folded', 'removed') AND NOT ((who IS",
+     "runs": 1,
+     "read": 106,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by subject, from the middle",
+   "read": 58,
+   "written": 0,
+   "bytes": 9934,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND NOT (state IN ('folded', 'removed') AND NOT ((who IS ? AND kept = 1))) ",
+     "runs": 1,
+     "read": 52,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand, (state IN ('folded', 'removed') AND NOT ((who IS ? AND kept = 1))) AS apart FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by date",
+   "read": 56,
+   "written": 1,
+   "bytes": 9413,
+   "rows": 50,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) ORDER BY at ASC, n ASC LIMIT ?",
+     "runs": 1,
+     "read": 51,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "sorted by date, from the middle",
+   "read": 58,
+   "written": 0,
+   "bytes": 10071,
+   "rows": 50,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND (at, n) > (?, ?) ORDER BY at ASC, n ASC LIMIT ?",
+     "runs": 1,
+     "read": 52,
+     "written": 0,
+     "ms": 1
+    },
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand, 0 AS apart FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "a discussion of 2,000 answers",
+   "read": 206,
+   "written": 1,
+   "bytes": 40067,
+   "rows": 200,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND thread = ? ORDER BY n ASC LIMIT ?",
+     "runs": 1,
+     "read": 201,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "its next page",
+   "read": 206,
+   "written": 0,
+   "bytes": 40073,
+   "rows": 200,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND thread = ? AND n > ? ORDER BY n ASC LIMIT ?",
+     "runs": 1,
+     "read": 201,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "its last page",
+   "read": 106,
+   "written": 1,
+   "bytes": 20044,
+   "rows": 100,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND thread = ? AND n > ? ORDER BY n ASC LIMIT ?",
+     "runs": 1,
+     "read": 101,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the same discussion sorted by name",
+   "read": 4008,
+   "written": 0,
+   "bytes": 10049,
+   "rows": 50,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND thread = ? ORDER BY fold ASC, n ASC LIMIT ?",
+     "runs": 1,
+     "read": 4003,
+     "written": 0,
+     "ms": 3,
+     "plan": [
+      "SEARCH posts USING INDEX posts_thread (thread=?)",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "a discussion of 10, sorted by name",
+   "read": 26,
+   "written": 1,
+   "bytes": 1946,
+   "rows": 10,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT n, who, name, fold, subject, key, at, size, held, state, shown, kept, was, thread, parent, depth, hand FROM posts WHERE (shown = 1 OR (who = ? AND kept = 1)) AND thread = ? ORDER BY fold ASC, n ASC LIMIT ?",
+     "runs": 1,
+     "read": 21,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "one post",
+   "read": 5,
+   "written": 0,
+   "bytes": 633,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT * FROM posts WHERE n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "what was done with it",
+   "read": 7,
+   "written": 1,
+   "bytes": 111,
+   "rows": 1,
+   "ms": 2,
+   "most": [
+    {
+     "sql": "SELECT * FROM acts WHERE n = ? ORDER BY at, rowid LIMIT 500",
+     "runs": 1,
+     "read": 2,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT * FROM posts WHERE n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the files, first page",
+   "read": 50,
+   "written": 0,
+   "bytes": 29363,
+   "rows": 50,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "SELECT * FROM posts WHERE held > 0 AND +state IN ('live', 'pending') AND n < ? ORDER BY n DESC LIMIT ?",
+     "runs": 1,
+     "read": 50,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the list of the 500 readers",
+   "read": 1006,
+   "written": 0,
+   "bytes": 45056,
+   "rows": 500,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "SELECT * FROM rights WHERE at < ? OR (at = ? AND who > ?) ORDER BY at DESC, who LIMIT ?",
+     "runs": 1,
+     "read": 1002,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN rights",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "SELECT role, giver FROM rights WHERE who = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "a new post",
+   "read": 27,
+   "written": 19,
+   "bytes": 27,
+   "rows": 1,
+   "ms": 14,
+   "most": [
+    {
+     "sql": "INSERT INTO posts (n, draft, who, name, fold, subject, key, at, size, files, held, state, shown, kept, was, thread, parent, depth, about, why, hand, ends, body) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, NULL, ?, ?, ?, ?, '', NULL, N",
+     "runs": 1,
+     "read": 1,
+     "written": 9,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO owed (kind, target, ref, mark, since, tries, next) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (kind, target) DO UPDATE SET ref = excluded.ref, mark = excluded.mark, next = CASE WHEN tries = 0 OR waiting = 'refused' THEN excluded.n",
+     "runs": 2,
+     "read": 0,
+     "written": 4,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO acts (n, act, who, name, at, note) VALUES (?, ?, ?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "an answer",
+   "read": 27,
+   "written": 19,
+   "bytes": 27,
+   "rows": 1,
+   "ms": 4,
+   "most": [
+    {
+     "sql": "INSERT INTO posts (n, draft, who, name, fold, subject, key, at, size, files, held, state, shown, kept, was, thread, parent, depth, about, why, hand, ends, body) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 1, NULL, ?, ?, ?, ?, '', NULL, N",
+     "runs": 1,
+     "read": 1,
+     "written": 10,
+     "ms": 1
+    },
+    {
+     "sql": "INSERT INTO owed (kind, target, ref, mark, since, tries, next) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (kind, target) DO UPDATE SET ref = excluded.ref, mark = excluded.mark, next = CASE WHEN tries = 0 OR waiting = 'refused' THEN excluded.n",
+     "runs": 2,
+     "read": 0,
+     "written": 4,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO acts (n, act, who, name, at, note) VALUES (?, ?, ?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 2
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "a page of 200 posts for the search",
+   "read": 203,
+   "written": 0,
+   "bytes": 84838,
+   "rows": 200,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT * FROM posts WHERE state = 'live' AND n > ? ORDER BY n LIMIT ?",
+     "runs": 1,
+     "read": 201,
+     "written": 0,
+     "ms": 1
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "its author removes a post",
+   "read": 23,
+   "written": 16,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "UPDATE posts SET state = ?, was = ?, hand = ?, why = ?, ends = ? WHERE n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 4,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO owed (kind, target, ref, mark, since, tries, next) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (kind, target) DO UPDATE SET ref = excluded.ref, mark = excluded.mark, next = CASE WHEN tries = 0 OR waiting = 'refused' THEN excluded.n",
+     "runs": 2,
+     "read": 0,
+     "written": 4,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO acts (n, act, who, name, at, note) VALUES (?, ?, ?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "and brings it back",
+   "read": 32,
+   "written": 13,
+   "bytes": 4,
+   "rows": 1,
+   "ms": 3,
+   "most": [
+    {
+     "sql": "INSERT INTO owed (kind, target, ref, mark, since, tries, next) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (kind, target) DO UPDATE SET ref = excluded.ref, mark = excluded.mark, next = CASE WHEN tries = 0 OR waiting = 'refused' THEN excluded.n",
+     "runs": 2,
+     "read": 0,
+     "written": 4,
+     "ms": 1
+    },
+    {
+     "sql": "UPDATE posts SET state = ?, was = ?, hand = ?, why = ?, ends = ? WHERE n = ?",
+     "runs": 1,
+     "read": 1,
+     "written": 2,
+     "ms": 0
+    },
+    {
+     "sql": "INSERT INTO acts (n, act, who, name, at, note) VALUES (?, ?, ?, ?, ?, ?)",
+     "runs": 1,
+     "read": 0,
+     "written": 3,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "a role is given",
+   "read": 1030,
+   "written": 6,
+   "bytes": 45055,
+   "rows": 500,
+   "ms": 5,
+   "most": [
+    {
+     "sql": "SELECT * FROM rights WHERE at < ? OR (at = ? AND who > ?) ORDER BY at DESC, who LIMIT ?",
+     "runs": 1,
+     "read": 1004,
+     "written": 0,
+     "ms": 1,
+     "plan": [
+      "SCAN rights",
+      "USE TEMP B-TREE FOR ORDER BY"
+     ]
+    },
+    {
+     "sql": "INSERT INTO owed (kind, target, ref, mark, since, tries, next) VALUES (?, ?, ?, ?, ?, 0, ?) ON CONFLICT (kind, target) DO UPDATE SET ref = excluded.ref, mark = excluded.mark, next = CASE WHEN tries = 0 OR waiting = 'refused' THEN excluded.n",
+     "runs": 2,
+     "read": 0,
+     "written": 4,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT role, giver FROM rights WHERE who = ?",
+     "runs": 3,
+     "read": 2,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "what leaves after 30 days",
+   "read": 3,
+   "written": 0,
+   "bytes": 13,
+   "rows": 1,
+   "ms": 1,
+   "most": [
+    {
+     "sql": "SELECT * FROM posts WHERE ends <= ? ORDER BY ends LIMIT ?",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    },
+    {
+     "sql": "SELECT MIN(ends) AS next FROM posts WHERE ends IS NOT NULL",
+     "runs": 1,
+     "read": 1,
+     "written": 0,
+     "ms": 0
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the count of the night",
+   "read": 400584,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 22,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"acts\"",
+     "runs": 1,
+     "read": 200004,
+     "written": 0,
+     "ms": 8,
+     "plan": [
+      "SCAN acts USING COVERING INDEX acts_n"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"posts\"",
+     "runs": 1,
+     "read": 200002,
+     "written": 0,
+     "ms": 10,
+     "plan": [
+      "SCAN posts USING COVERING INDEX posts_thread"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"rights\"",
+     "runs": 1,
+     "read": 502,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN rights USING COVERING INDEX rights_role"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "an author of 5,000 posts leaves: the first page",
+   "read": 17508,
+   "written": 11523,
+   "bytes": 24,
+   "rows": 1,
+   "ms": 557,
+   "most": [
+    {
+     "sql": "UPDATE acts SET who = NULL, name = ? WHERE who = ?",
+     "runs": 1,
+     "read": 13960,
+     "written": 9306,
+     "ms": 257,
+     "plan": [
+      "SEARCH acts USING INDEX acts_who (who=?)"
+     ]
+    },
+    {
+     "sql": "UPDATE posts SET state = 'removed', was = NULL, hand = CASE WHEN hand = 'seal' THEN hand ELSE 'author' END, who = NULL, draft = NULL, name = ?, fold = ? WHERE n = ?",
+     "runs": 200,
+     "read": 200,
+     "written": 1200,
+     "ms": 37
+    },
+    {
+     "sql": "DELETE FROM acts WHERE n = ?",
+     "runs": 200,
+     "read": 400,
+     "written": 200,
+     "ms": 15
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the second page",
+   "read": 3549,
+   "written": 2216,
+   "bytes": 24,
+   "rows": 1,
+   "ms": 264,
+   "most": [
+    {
+     "sql": "UPDATE posts SET state = 'removed', was = NULL, hand = CASE WHEN hand = 'seal' THEN hand ELSE 'author' END, who = NULL, draft = NULL, name = ?, fold = ? WHERE n = ?",
+     "runs": 200,
+     "read": 200,
+     "written": 1200,
+     "ms": 60
+    },
+    {
+     "sql": "DELETE FROM acts WHERE n = ?",
+     "runs": 200,
+     "read": 400,
+     "written": 200,
+     "ms": 19
+    },
+    {
+     "sql": "UPDATE rights SET giver = NULL WHERE giver = ?",
+     "runs": 1,
+     "read": 502,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN rights"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "all the others",
+   "read": 82206,
+   "written": 49369,
+   "bytes": 44,
+   "rows": 1,
+   "ms": 6267,
+   "most": [
+    {
+     "sql": "UPDATE posts SET state = 'removed', was = NULL, hand = CASE WHEN hand = 'seal' THEN hand ELSE 'author' END, who = NULL, draft = NULL, name = ?, fold = ? WHERE n = ?",
+     "runs": 4453,
+     "read": 4453,
+     "written": 26718,
+     "ms": 1169,
+     "plan": [
+      "SEARCH posts USING INTEGER PRIMARY KEY (rowid=?)"
+     ]
+    },
+    {
+     "sql": "DELETE FROM acts WHERE n = ?",
+     "runs": 4453,
+     "read": 8906,
+     "written": 4453,
+     "ms": 402,
+     "plan": [
+      "SEARCH acts USING INDEX acts_n (n=?)"
+     ]
+    },
+    {
+     "sql": "UPDATE rights SET giver = NULL WHERE giver = ?",
+     "runs": 23,
+     "read": 11546,
+     "written": 0,
+     "ms": 4,
+     "plan": [
+      "SCAN rights"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "what is owed after the erase leaves",
+   "read": 382055,
+   "written": 15097,
+   "bytes": 2,
+   "rows": 1,
+   "ms": 30522,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS count, MIN(since) AS since, COUNT(waiting) AS waiting FROM owed",
+     "runs": 441,
+     "read": 218011,
+     "written": 0,
+     "ms": 40,
+     "plan": [
+      "SCAN owed"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM owed",
+     "runs": 400,
+     "read": 120074,
+     "written": 0,
+     "ms": 3,
+     "plan": [
+      "SCAN owed USING COVERING INDEX owed_next"
+     ]
+    },
+    {
+     "sql": "UPDATE owed SET tries = ?, next = ? WHERE kind = ? AND target = ?",
+     "runs": 5004,
+     "read": 5004,
+     "written": 10008,
+     "ms": 260,
+     "plan": [
+      "SEARCH owed USING PRIMARY KEY (kind=? AND target=?)"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the copy of the night",
+   "read": 781779,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 11447,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"acts\"",
+     "runs": 1,
+     "read": 195151,
+     "written": 0,
+     "ms": 11,
+     "plan": [
+      "SCAN acts USING COVERING INDEX acts_n"
+     ]
+    },
+    {
+     "sql": "SELECT \"rowid\", \"n\", \"act\", \"who\", \"name\", \"at\", \"note\" FROM \"acts\" NOT INDEXED",
+     "runs": 1,
+     "read": 195151,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN acts"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"posts\"",
+     "runs": 1,
+     "read": 195149,
+     "written": 0,
+     "ms": 9,
+     "plan": [
+      "SCAN posts USING COVERING INDEX posts_thread"
+     ]
+    }
+   ]
+  },
+  {
+   "store": "Conference",
+   "ask": "the copy of the night, with 100 ms for each page",
+   "read": 781779,
+   "written": 1,
+   "bytes": 4,
+   "rows": 0,
+   "ms": 18873,
+   "most": [
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"acts\"",
+     "runs": 1,
+     "read": 195151,
+     "written": 0,
+     "ms": 9,
+     "plan": [
+      "SCAN acts USING COVERING INDEX acts_n"
+     ]
+    },
+    {
+     "sql": "SELECT \"rowid\", \"n\", \"act\", \"who\", \"name\", \"at\", \"note\" FROM \"acts\" NOT INDEXED",
+     "runs": 1,
+     "read": 195151,
+     "written": 0,
+     "ms": 0,
+     "plan": [
+      "SCAN acts"
+     ]
+    },
+    {
+     "sql": "SELECT COUNT(*) AS n FROM \"posts\"",
+     "runs": 1,
+     "read": 195149,
+     "written": 0,
+     "ms": 8,
+     "plan": [
+      "SCAN posts USING COVERING INDEX posts_thread"
+     ]
+    }
+   ]
+  }
+ ],
+ "stores": [
+  {
+   "store": "Person",
+   "before": 175878144,
+   "rows": 610820,
+   "bytes": 175849472
+  },
+  {
+   "store": "Person",
+   "before": 175849472,
+   "rows": 607585,
+   "bytes": 175849472
+  },
+  {
+   "store": "Room",
+   "before": 44134400,
+   "rows": 200000,
+   "bytes": 44134400
+  },
+  {
+   "store": "Room",
+   "before": 221634560,
+   "rows": 1000499,
+   "bytes": 221007872
+  },
+  {
+   "store": "Board",
+   "before": 180224,
+   "rows": 1040,
+   "bytes": 180224
+  },
+  {
+   "store": "Board",
+   "before": 180224,
+   "rows": 1043,
+   "bytes": 180224
+  },
+  {
+   "store": "Lobby",
+   "before": 45056,
+   "rows": 0,
+   "bytes": 45056
+  },
+  {
+   "store": "Lobby",
+   "before": 45056,
+   "rows": 0,
+   "bytes": 45056
+  },
+  {
+   "store": "Directory",
+   "before": 45514752,
+   "rows": 415904,
+   "bytes": 45473792
+  },
+  {
+   "store": "Directory",
+   "before": 45473792,
+   "rows": 414237,
+   "bytes": 45473792
+  },
+  {
+   "store": "Index",
+   "before": 777302016,
+   "rows": 1699067,
+   "bytes": 777076736
+  },
+  {
+   "store": "Index",
+   "before": 779481088,
+   "rows": 1702375,
+   "bytes": 779481088
+  },
+  {
+   "store": "Conference",
+   "before": 152825856,
+   "rows": 400501,
+   "bytes": 153079808
+  },
+  {
+   "store": "Conference",
+   "before": 153079808,
+   "rows": 395812,
+   "bytes": 152244224
+  },
+  {
+   "store": "Conference",
+   "before": 152244224,
+   "rows": 390803,
+   "bytes": 152244224
+  }
+ ],
+ "facts": [
+  {
+   "store": "Person",
+   "what": "a member who has just joined",
+   "bytes": 299008
+  },
+  {
+   "store": "Person",
+   "what": "the whole Desktop, as the door gives it",
+   "bytes": 42380,
+   "closed": 30,
+   "calls": 30
+  },
+  {
+   "store": "Person",
+   "what": "letters that hold each word",
+   "common": 48493,
+   "usual": 18922,
+   "rare": 5
+  },
+  {
+   "store": "Person",
+   "what": "the copy of the night",
+   "puts": 82,
+   "gets": 81,
+   "size": 80282967,
+   "held": 4124,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Person",
+   "what": "the copy of the night, with 100 ms for each page",
+   "puts": 82,
+   "gets": 81,
+   "size": 80282967,
+   "held": 10897,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Room",
+   "what": "the copy of the night",
+   "puts": 34,
+   "gets": 33,
+   "size": 32168043,
+   "held": 2288,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Room",
+   "what": "the copy of the night, with 100 ms for each page",
+   "puts": 34,
+   "gets": 33,
+   "size": 32168043,
+   "held": 6665,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 1,
+   "within": "at once",
+   "known": false,
+   "ms": 72,
+   "served": 1,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 100,
+   "within": "at once",
+   "known": false,
+   "ms": 620,
+   "served": 100,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 2,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 2000,
+   "within": "at once",
+   "known": false,
+   "ms": 5929,
+   "served": 2000,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 2,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 1,
+   "within": "at once",
+   "known": true,
+   "ms": 14,
+   "served": 1,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 100,
+   "within": "at once",
+   "known": true,
+   "ms": 252,
+   "served": 100,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 2000,
+   "within": "at once",
+   "known": true,
+   "ms": 4808,
+   "served": 2000,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 2,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 1,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 2542,
+   "served": 1,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 100,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 3416,
+   "served": 100,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 100,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 2000,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 17084,
+   "served": 2000,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 1975,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 1,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 2654,
+   "served": 1,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 100,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 2972,
+   "served": 100,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 3,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the first page of a conference, after a new post",
+   "readers": 2000,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 6855,
+   "served": 2000,
+   "bytes": 9303,
+   "calls": {
+    "conference: its face": 7,
+    "conference: a page": 1,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 1,
+   "within": "at once",
+   "known": false,
+   "ms": 164,
+   "served": 1,
+   "bytes": 506,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 100,
+   "within": "at once",
+   "known": false,
+   "ms": 280,
+   "served": 100,
+   "bytes": 506,
+   "calls": {
+    "conference: its face": 2,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 2000,
+   "within": "at once",
+   "known": false,
+   "ms": 4914,
+   "served": 2000,
+   "bytes": 506,
+   "calls": {
+    "conference: its face": 2,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 1,
+   "within": "at once",
+   "known": true,
+   "ms": 39,
+   "served": 1,
+   "bytes": 506,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 100,
+   "within": "at once",
+   "known": true,
+   "ms": 188,
+   "served": 100,
+   "bytes": 505,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 2000,
+   "within": "at once",
+   "known": true,
+   "ms": 4388,
+   "served": 2000,
+   "bytes": 504,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 1,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 2081,
+   "served": 1,
+   "bytes": 507,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 100,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 2897,
+   "served": 100,
+   "bytes": 505,
+   "calls": {
+    "conference: its face": 98,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 2000,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 11699,
+   "served": 2000,
+   "bytes": 505,
+   "calls": {
+    "conference: its face": 1987,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 1,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 758,
+   "served": 1,
+   "bytes": 505,
+   "calls": {
+    "conference: its face": 1,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 100,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 3009,
+   "served": 100,
+   "bytes": 505,
+   "calls": {
+    "conference: its face": 3,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the new post itself",
+   "readers": 2000,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 6013,
+   "served": 2000,
+   "bytes": 504,
+   "calls": {
+    "conference: its face": 6,
+    "conference: a page": 0,
+    "conference: a post": 1,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 1,
+   "within": "at once",
+   "known": false,
+   "ms": 39,
+   "served": 1,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 100,
+   "within": "at once",
+   "known": false,
+   "ms": 194,
+   "served": 100,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 2000,
+   "within": "at once",
+   "known": false,
+   "ms": 3798,
+   "served": 2000,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 0,
+    "board: the tree": 0,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 1,
+   "within": "at once",
+   "known": true,
+   "ms": 37,
+   "served": 1,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 100,
+   "within": "at once",
+   "known": true,
+   "ms": 744,
+   "served": 100,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 2000,
+   "within": "at once",
+   "known": true,
+   "ms": 34129,
+   "served": 1977,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 1,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 6310,
+   "served": 1,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 100,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 3005,
+   "served": 100,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 2000,
+   "within": "in 3 seconds",
+   "known": false,
+   "ms": 8066,
+   "served": 2000,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 3,
+    "board: the tree": 1,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 1,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 2021,
+   "served": 1,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 1
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 100,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 3108,
+   "served": 100,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 1,
+    "board: the tree": 1,
+    "person: the session": 100
+   }
+  },
+  {
+   "store": "Readers",
+   "what": "the tree, after a change",
+   "readers": 2000,
+   "within": "in 3 seconds",
+   "known": true,
+   "ms": 7243,
+   "served": 2000,
+   "bytes": 2202,
+   "calls": {
+    "conference: its face": 0,
+    "conference: a page": 0,
+    "conference: a post": 0,
+    "board: its face": 3,
+    "board: the tree": 1,
+    "person: the session": 2000
+   }
+  },
+  {
+   "store": "Board",
+   "what": "the whole tree, which a page downloads when it opens",
+   "conferences": 1000,
+   "bytes": 217082,
+   "zipped": 57046
+  },
+  {
+   "store": "Board",
+   "what": "a post and a notice, told to the open lines",
+   "lobbies": 16,
+   "lines": 800,
+   "calls": 16,
+   "words": 1600,
+   "bytes": 124000
+  },
+  {
+   "store": "Board",
+   "what": "the copy of the night",
+   "puts": 2,
+   "gets": 1,
+   "size": 146261,
+   "held": 0,
+   "holds": false,
+   "error": null
+  },
+  {
+   "store": "Lobby",
+   "what": "one word, awake",
+   "lines": 1000,
+   "ms": 42
+  },
+  {
+   "store": "Lobby",
+   "what": "one word, awake",
+   "lines": 8000,
+   "ms": 462
+  },
+  {
+   "store": "Visitors",
+   "what": "a message, as a page",
+   "reads": 10200,
+   "ms": 8010,
+   "second": 1273,
+   "best": 1900,
+   "bytes": 2884,
+   "calls": {
+    "board: its face": 2,
+    "board: the tree": 0,
+    "conference: its face": 0,
+    "conference: what it is": 0,
+    "conference: a page": 0,
+    "conference: a post": 1
+   }
+  },
+  {
+   "store": "Visitors",
+   "what": "a conference, as a page",
+   "reads": 6950,
+   "ms": 8006,
+   "second": 868,
+   "best": 1350,
+   "bytes": 10955,
+   "calls": {
+    "board: its face": 3,
+    "board: the tree": 0,
+    "conference: its face": 0,
+    "conference: what it is": 1,
+    "conference: a page": 1,
+    "conference: a post": 0
+   }
+  },
+  {
+   "store": "Visitors",
+   "what": "the list of 1,000 conferences, as a page",
+   "reads": 2550,
+   "ms": 8179,
+   "second": 312,
+   "best": 450,
+   "bytes": 129971,
+   "calls": {
+    "board: its face": 1,
+    "board: the tree": 0,
+    "conference: its face": 0,
+    "conference: what it is": 0,
+    "conference: a page": 0,
+    "conference: a post": 0
+   }
+  },
+  {
+   "store": "Visitors",
+   "what": "the tree, for the page of the app",
+   "reads": 10050,
+   "ms": 8002,
+   "second": 1256,
+   "best": 2250,
+   "bytes": 208243,
+   "calls": {
+    "board: its face": 3,
+    "board: the tree": 0,
+    "conference: its face": 0,
+    "conference: what it is": 0,
+    "conference: a page": 0,
+    "conference: a post": 0
+   }
+  },
+  {
+   "store": "Visitors",
+   "what": "the first list of a conference, for the page of the app",
+   "reads": 3550,
+   "ms": 8006,
+   "second": 443,
+   "best": 500,
+   "bytes": 9303,
+   "calls": {
+    "board: its face": 0,
+    "board: the tree": 0,
+    "conference: its face": 132,
+    "conference: what it is": 0,
+    "conference: a page": 0,
+    "conference: a post": 0
+   }
+  },
+  {
+   "store": "Visitors",
+   "what": "the same list, with the version that a line said",
+   "reads": 7950,
+   "ms": 8014,
+   "second": 992,
+   "best": 1200,
+   "bytes": 9303,
+   "calls": {
+    "board: its face": 0,
+    "board: the tree": 0,
+    "conference: its face": 7,
+    "conference: what it is": 0,
+    "conference: a page": 0,
+    "conference: a post": 0
+   }
+  },
+  {
+   "store": "Directory",
+   "what": "the copy of the night",
+   "puts": 26,
+   "gets": 25,
+   "size": 24545995,
+   "held": 2579,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Directory",
+   "what": "the copy of the night, with 100 ms for each page",
+   "puts": 26,
+   "gets": 25,
+   "size": 24545995,
+   "held": 5961,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Index",
+   "what": "posts that hold each word",
+   "often": 484409,
+   "usual": 188252,
+   "some": 26581,
+   "few": 3064,
+   "rare": 5
+  },
+  {
+   "store": "Index",
+   "what": "posts of the largest and of the smallest conference",
+   "largest": 50479,
+   "smallest": 67
+  },
+  {
+   "store": "Index",
+   "what": "the copy of the night",
+   "puts": 2,
+   "gets": 1,
+   "size": 29921,
+   "held": 130,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Conference",
+   "what": "calls to the search and to the board after the erase",
+   "learn": 2,
+   "unlearn": 4853,
+   "moved": 1
+  },
+  {
+   "store": "Conference",
+   "what": "the copy of the night",
+   "puts": 108,
+   "gets": 107,
+   "size": 106814528,
+   "held": 10062,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Conference",
+   "what": "the copy of the night, with 100 ms for each page",
+   "puts": 108,
+   "gets": 107,
+   "size": 106814528,
+   "held": 17486,
+   "holds": true,
+   "error": null
+  },
+  {
+   "store": "Page",
+   "what": "the page opens: the Desktop",
+   "seconds": 13,
+   "doors": {
+    "GET /": 1,
+    "GET /first.js": 1,
+    "GET /favicon.ico": 1,
+    "GET /api/hello": 1,
+    "GET /release.json": 1,
+    "GET /api/invitations": 1,
+    "GET /api/desk": 2,
+    "GET /api/desk/board": 2,
+    "GET /api/line": 1,
+    "GET /api/lobby": 1,
+    "GET /api/conferences/:id/posts": 1,
+    "PUT /api/desk/layout": 1
+   },
+   "calls": {
+    "Person.readSession": 10,
+    "Board.face": 1,
+    "Person.me": 1,
+    "Person.invitations": 1,
+    "Person.desk": 2,
+    "Board.tree": 1,
+    "Person.fetch": 1,
+    "Person.places": 1,
+    "Lobby.fetch": 1,
+    "Conference.face": 1,
+    "Person.arrange": 1
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {
+    "Person > COPIES.list": 1,
+    "Person > Directory.online": 1,
+    "Person > Directory.list": 1,
+    "Person > Directory.claim": 1
+   },
+   "alarms": {
+    "Person": 2
+   },
+   "rows": {
+    "Person": {
+     "read": 228,
+     "written": 26
+    },
+    "Directory": {
+     "read": 25,
+     "written": 4
+    },
+    "Board": {
+     "read": 41,
+     "written": 0
+    },
+    "Conference": {
+     "read": 13,
+     "written": 0
+    },
+    "Lobby": {
+     "read": 11,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 12,
+    "bytes": 1835
+   }
+  },
+  {
+   "store": "Page",
+   "what": "it opens Conferences, then a conference",
+   "seconds": 8,
+   "doors": {
+    "GET /api/conferences/:id": 2,
+    "GET /api/conferences/:id/posts": 1,
+    "GET /api/conferences/:id/line": 1,
+    "PUT /api/desk/layout": 1
+   },
+   "calls": {
+    "Person.readSession": 5,
+    "Conference.face": 3,
+    "Conference.view": 2,
+    "Conference.posts": 1,
+    "Conference.fetch": 1,
+    "Person.arrange": 1
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {},
+   "alarms": {},
+   "rows": {
+    "Person": {
+     "read": 53,
+     "written": 1
+    },
+    "Conference": {
+     "read": 64,
+     "written": 2
+    }
+   },
+   "log": {
+    "lines": 5,
+    "bytes": 686
+   }
+  },
+  {
+   "store": "Page",
+   "what": "it reads three posts",
+   "seconds": 16,
+   "doors": {
+    "GET /api/conferences/:id/posts/:id": 9,
+    "PUT /api/desk/layout": 3,
+    "POST /api/desk/marks": 3,
+    "GET /api/desk": 6,
+    "GET /api/hello": 3
+   },
+   "calls": {
+    "Person.readSession": 24,
+    "Conference.face": 9,
+    "Conference.read": 9,
+    "Person.arrange": 3,
+    "Board.face": 3,
+    "Person.mark": 3,
+    "Person.desk": 6,
+    "Person.me": 3
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {},
+   "alarms": {
+    "Tries": 3
+   },
+   "rows": {
+    "Person": {
+     "read": 394,
+     "written": 10
+    },
+    "Conference": {
+     "read": 92,
+     "written": 0
+    },
+    "Board": {
+     "read": 18,
+     "written": 0
+    },
+    "Tries": {
+     "read": 3,
+     "written": 6
+    }
+   },
+   "log": {
+    "lines": 24,
+    "bytes": 3697
+   }
+  },
+  {
+   "store": "Page",
+   "what": "it answers one",
+   "seconds": 41,
+   "doors": {
+    "POST /api/drafts/answer": 1,
+    "PUT /api/desk/layout": 2,
+    "PUT /api/drafts/:id": 4,
+    "POST /api/drafts/:id/send": 1,
+    "GET /api/conferences/:id/posts/:id": 2,
+    "GET /api/conferences/:id": 2,
+    "GET /api/conferences/:id/posts": 2
+   },
+   "calls": {
+    "Person.readSession": 14,
+    "Conference.read": 3,
+    "Conference.view": 4,
+    "Person.answerDraft": 1,
+    "Person.arrange": 2,
+    "Person.saveDraft": 4,
+    "Tries.count": 1,
+    "Person.sending": 1,
+    "Person.send": 1,
+    "Conference.face": 6,
+    "Conference.posts": 2
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {
+    "Person > COPIES.list": 1,
+    "Person > Conference.post": 1,
+    "Conference > COPIES.list": 1,
+    "Conference > Index.learn": 1,
+    "Conference > Board.moved": 1,
+    "Board > COPIES.list": 1,
+    "Board > Lobby.hear": 16
+   },
+   "alarms": {
+    "Person": 1,
+    "Conference": 1,
+    "Board": 1
+   },
+   "rows": {
+    "Person": {
+     "read": 319,
+     "written": 130
+    },
+    "Conference": {
+     "read": 143,
+     "written": 31
+    },
+    "Index": {
+     "read": 16,
+     "written": 4
+    },
+    "Board": {
+     "read": 44,
+     "written": 11
+    },
+    "Tries": {
+     "read": 1,
+     "written": 2
+    },
+    "Lobby": {
+     "read": 144,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 17,
+    "bytes": 2633
+   }
+  },
+  {
+   "store": "Page",
+   "what": "it enters a room and says three lines",
+   "seconds": 32,
+   "doors": {
+    "GET /api/rooms": 1,
+    "GET /api/rooms/:id": 2,
+    "GET /api/rooms/:id/line": 2,
+    "POST /api/rooms/:id/lines": 3,
+    "PUT /api/desk/layout": 1
+   },
+   "calls": {
+    "Person.readSession": 9,
+    "Person.chats": 1,
+    "Room.view": 2,
+    "Room.may": 2,
+    "Person.enters": 2,
+    "Room.fetch": 2,
+    "Person.speaks": 2,
+    "Tries.count": 3,
+    "Person.talks": 3,
+    "Room.say": 3,
+    "Person.arrange": 1
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {
+    "Room > COPIES.list": 2,
+    "Room > Board.room": 2,
+    "Board > COPIES.list": 1,
+    "Board > Lobby.hear": 16
+   },
+   "alarms": {
+    "Room": 2,
+    "Board": 1
+   },
+   "rows": {
+    "Person": {
+     "read": 143,
+     "written": 4
+    },
+    "Room": {
+     "read": 151,
+     "written": 47
+    },
+    "Board": {
+     "read": 43,
+     "written": 14
+    },
+    "Tries": {
+     "read": 3,
+     "written": 4
+    },
+    "Lobby": {
+     "read": 144,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 12,
+    "bytes": 2024
+   }
+  },
+  {
+   "store": "Page",
+   "what": "it stays open for a minute, and nobody does anything",
+   "seconds": 60,
+   "doors": {},
+   "calls": {},
+   "others": {},
+   "theirs": {},
+   "objects": {
+    "Room > COPIES.list": 4
+   },
+   "alarms": {
+    "Room": 4
+   },
+   "rows": {
+    "Room": {
+     "read": 64,
+     "written": 20
+    },
+    "Board": {
+     "read": 8,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 4,
+    "bytes": 452
+   }
+  },
+  {
+   "store": "Page",
+   "what": "somebody speaks in the room",
+   "seconds": 7,
+   "doors": {},
+   "calls": {},
+   "others": {
+    "POST /api/rooms/:id/lines": 1
+   },
+   "theirs": {
+    "Person.readSession": 1,
+    "Tries.count": 1,
+    "Person.talks": 1,
+    "Room.say": 1
+   },
+   "objects": {},
+   "alarms": {},
+   "rows": {
+    "Person": {
+     "read": 20,
+     "written": 1
+    },
+    "Room": {
+     "read": 11,
+     "written": 4
+    },
+    "Tries": {
+     "read": 1,
+     "written": 2
+    }
+   },
+   "log": {
+    "lines": 1,
+    "bytes": 191
+   }
+  },
+  {
+   "store": "Page",
+   "what": "every line of the page falls at once",
+   "seconds": 20,
+   "doors": {
+    "HEAD /release.json": 1,
+    "GET /api/rooms/:id/line": 2,
+    "GET /api/rooms/:id": 2,
+    "GET /api/lobby": 1,
+    "GET /api/desk/board": 1,
+    "GET /api/line": 1,
+    "GET /api/hello": 1,
+    "GET /api/desk": 1,
+    "GET /api/conferences/:id/posts/:id": 2,
+    "GET /api/invitations": 1,
+    "GET /api/conferences/:id/line": 1,
+    "GET /api/conferences/:id": 2,
+    "GET /api/conferences/:id/posts": 1
+   },
+   "calls": {
+    "Person.readSession": 16,
+    "Room.may": 2,
+    "Person.enters": 2,
+    "Room.fetch": 2,
+    "Person.speaks": 2,
+    "Room.view": 2,
+    "Person.places": 1,
+    "Lobby.fetch": 1,
+    "Board.face": 1,
+    "Board.tree": 1,
+    "Person.fetch": 1,
+    "Person.me": 1,
+    "Person.desk": 1,
+    "Conference.face": 5,
+    "Conference.read": 2,
+    "Person.invitations": 1,
+    "Conference.fetch": 1,
+    "Conference.view": 2,
+    "Conference.posts": 1
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {
+    "Person > COPIES.list": 1,
+    "Person > Directory.online": 1,
+    "Person > Directory.list": 1,
+    "Person > Directory.claim": 1,
+    "Room > COPIES.list": 2
+   },
+   "alarms": {
+    "Person": 2,
+    "Room": 2
+   },
+   "rows": {
+    "Person": {
+     "read": 283,
+     "written": 26
+    },
+    "Room": {
+     "read": 114,
+     "written": 22
+    },
+    "Directory": {
+     "read": 25,
+     "written": 4
+    },
+    "Board": {
+     "read": 41,
+     "written": 0
+    },
+    "Conference": {
+     "read": 62,
+     "written": 0
+    },
+    "Lobby": {
+     "read": 11,
+     "written": 0
+    }
+   },
+   "fell": 5,
+   "log": {
+    "lines": 20,
+    "bytes": 2955
+   }
+  },
+  {
+   "store": "Page",
+   "what": "somebody posts in the conference that is open on the screen",
+   "seconds": 15,
+   "doors": {
+    "GET /api/conferences/:id/posts/:id": 1,
+    "GET /api/conferences/:id": 1,
+    "GET /api/conferences/:id/posts": 1
+   },
+   "calls": {
+    "Person.readSession": 3,
+    "Conference.face": 1,
+    "Conference.read": 1,
+    "Conference.view": 1,
+    "Conference.posts": 1
+   },
+   "others": {
+    "PUT /api/drafts/:id": 1,
+    "POST /api/drafts/:id/send": 1
+   },
+   "theirs": {
+    "Person.readSession": 2,
+    "Person.saveDraft": 1,
+    "Tries.count": 1,
+    "Person.sending": 1,
+    "Conference.view": 1,
+    "Person.send": 1
+   },
+   "objects": {
+    "Person > COPIES.list": 1,
+    "Person > Conference.post": 1,
+    "Conference > Board.settings": 1,
+    "Conference > COPIES.list": 1,
+    "Conference > Index.learn": 1,
+    "Conference > Board.moved": 1,
+    "Board > COPIES.list": 1,
+    "Board > Lobby.hear": 16
+   },
+   "alarms": {
+    "Person": 1,
+    "Conference": 1,
+    "Board": 1
+   },
+   "rows": {
+    "Person": {
+     "read": 142,
+     "written": 72
+    },
+    "Conference": {
+     "read": 92,
+     "written": 30
+    },
+    "Index": {
+     "read": 16,
+     "written": 4
+    },
+    "Board": {
+     "read": 38,
+     "written": 11
+    },
+    "Tries": {
+     "read": 1,
+     "written": 2
+    },
+    "Lobby": {
+     "read": 144,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 8,
+    "bytes": 1133
+   }
+  },
+  {
+   "store": "Page",
+   "what": "somebody posts in another conference",
+   "seconds": 15,
+   "doors": {},
+   "calls": {},
+   "others": {
+    "PUT /api/drafts/:id": 1,
+    "POST /api/drafts/:id/send": 1
+   },
+   "theirs": {
+    "Person.readSession": 2,
+    "Person.saveDraft": 1,
+    "Tries.count": 1,
+    "Person.sending": 1,
+    "Conference.view": 1,
+    "Person.send": 1
+   },
+   "objects": {
+    "Person > COPIES.list": 1,
+    "Person > Conference.post": 1,
+    "Conference > Board.settings": 1,
+    "Conference > COPIES.list": 1,
+    "Conference > Index.learn": 1,
+    "Conference > Board.moved": 1,
+    "Board > COPIES.list": 1,
+    "Board > Lobby.hear": 16
+   },
+   "alarms": {
+    "Person": 1,
+    "Conference": 1,
+    "Board": 1
+   },
+   "rows": {
+    "Person": {
+     "read": 113,
+     "written": 73
+    },
+    "Conference": {
+     "read": 64,
+     "written": 33
+    },
+    "Index": {
+     "read": 15,
+     "written": 5
+    },
+    "Board": {
+     "read": 38,
+     "written": 11
+    },
+    "Tries": {
+     "read": 1,
+     "written": 2
+    },
+    "Lobby": {
+     "read": 144,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 5,
+    "bytes": 751
+   }
+  },
+  {
+   "store": "Page",
+   "what": "a letter arrives",
+   "seconds": 17,
+   "doors": {
+    "GET /api/mail": 1
+   },
+   "calls": {
+    "Person.readSession": 1,
+    "Person.mail": 1
+   },
+   "others": {
+    "PUT /api/drafts/:id": 1,
+    "POST /api/drafts/:id/send": 1
+   },
+   "theirs": {
+    "Person.readSession": 2,
+    "Person.saveDraft": 1,
+    "Tries.count": 1,
+    "Person.sending": 1,
+    "Person.profile": 1,
+    "Person.send": 1
+   },
+   "objects": {
+    "Person > COPIES.list": 2,
+    "Person > Person.met": 2,
+    "Person > Person.receive": 1,
+    "Room > COPIES.list": 1
+   },
+   "alarms": {
+    "Person": 3,
+    "Room": 1
+   },
+   "rows": {
+    "Person": {
+     "read": 224,
+     "written": 119
+    },
+    "Room": {
+     "read": 16,
+     "written": 5
+    },
+    "Tries": {
+     "read": 1,
+     "written": 2
+    },
+    "Board": {
+     "read": 8,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 7,
+    "bytes": 1079
+   }
+  },
+  {
+   "store": "Page",
+   "what": "a notice for everybody",
+   "seconds": 15,
+   "doors": {
+    "GET /api/hello": 1
+   },
+   "calls": {
+    "Person.readSession": 1,
+    "Board.face": 1,
+    "Person.me": 1
+   },
+   "others": {
+    "POST /api/ops/notices": 1
+   },
+   "theirs": {
+    "Person.readSession": 1,
+    "Access.read": 2,
+    "Desk.notice": 1
+   },
+   "objects": {
+    "Desk > Board.notice": 2,
+    "Desk > COPIES.list": 1,
+    "Board > COPIES.list": 1,
+    "Board > Lobby.hear": 16
+   },
+   "alarms": {
+    "Desk": 1,
+    "Board": 1
+   },
+   "rows": {
+    "Person": {
+     "read": 32,
+     "written": 0
+    },
+    "Access": {
+     "read": 8,
+     "written": 0
+    },
+    "Desk": {
+     "read": 36,
+     "written": 15
+    },
+    "Board": {
+     "read": 47,
+     "written": 12
+    },
+    "Lobby": {
+     "read": 144,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 4,
+    "bytes": 511
+   }
+  },
+  {
+   "store": "Page",
+   "what": "it asks for the tree again",
+   "seconds": 8,
+   "doors": {
+    "GET /api/desk/board": 1
+   },
+   "calls": {
+    "Person.readSession": 1,
+    "Board.face": 1,
+    "Board.tree": 1
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {
+    "Room > COPIES.list": 1
+   },
+   "alarms": {
+    "Room": 1
+   },
+   "rows": {
+    "Person": {
+     "read": 13,
+     "written": 0
+    },
+    "Board": {
+     "read": 33,
+     "written": 0
+    },
+    "Room": {
+     "read": 16,
+     "written": 5
+    }
+   },
+   "log": {
+    "lines": 2,
+    "bytes": 224
+   }
+  },
+  {
+   "store": "Page",
+   "what": "a search for one word",
+   "seconds": 7,
+   "doors": {
+    "GET /api/search": 1
+   },
+   "calls": {
+    "Tries.count": 2,
+    "Person.readSession": 1,
+    "Person.places": 1,
+    "Board.face": 1,
+    "Index.find": 1,
+    "Person.search": 1,
+    "Conference.read": 11
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {},
+   "alarms": {},
+   "rows": {
+    "Person": {
+     "read": 35,
+     "written": 0
+    },
+    "Board": {
+     "read": 6,
+     "written": 0
+    },
+    "Index": {
+     "read": 31,
+     "written": 0
+    },
+    "Conference": {
+     "read": 89,
+     "written": 0
+    },
+    "Tries": {
+     "read": 2,
+     "written": 4
+    }
+   },
+   "log": {
+    "lines": 1,
+    "bytes": 115
+   }
+  },
+  {
+   "store": "Page",
+   "what": "three letters of a name are typed",
+   "seconds": 7,
+   "doors": {
+    "GET /api/address": 3
+   },
+   "calls": {
+    "Person.readSession": 3,
+    "Tries.count": 3,
+    "Directory.find": 3,
+    "Person.correspondents": 3,
+    "Person.places": 3,
+    "Board.face": 1,
+    "Conference.may": 2
+   },
+   "others": {},
+   "theirs": {},
+   "objects": {},
+   "alarms": {},
+   "rows": {
+    "Person": {
+     "read": 68,
+     "written": 0
+    },
+    "Directory": {
+     "read": 26,
+     "written": 0
+    },
+    "Board": {
+     "read": 6,
+     "written": 0
+    },
+    "Conference": {
+     "read": 18,
+     "written": 2
+    },
+    "Tries": {
+     "read": 3,
+     "written": 4
+    }
+   },
+   "log": {
+    "lines": 3,
+    "bytes": 547
+   }
+  },
+  {
+   "store": "Page",
+   "what": "the page closes",
+   "seconds": 12,
+   "doors": {},
+   "calls": {},
+   "others": {},
+   "theirs": {},
+   "objects": {
+    "Room > COPIES.list": 1,
+    "Person > COPIES.list": 1,
+    "Person > Directory.online": 1
+   },
+   "alarms": {
+    "Room": 1,
+    "Person": 1
+   },
+   "rows": {
+    "Room": {
+     "read": 21,
+     "written": 8
+    },
+    "Person": {
+     "read": 40,
+     "written": 13
+    },
+    "Directory": {
+     "read": 15,
+     "written": 1
+    },
+    "Conference": {
+     "read": 6,
+     "written": 0
+    },
+    "Lobby": {
+     "read": 8,
+     "written": 0
+    },
+    "Board": {
+     "read": 8,
+     "written": 0
+    }
+   },
+   "log": {
+    "lines": 1,
+    "bytes": 105
+   }
+  }
+ ]
+}

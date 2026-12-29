@@ -1,0 +1,38 @@
+/* follows: simple, edge */
+#w-guide .guide-reader{display:flex;flex-direction:column;height:100%;min-height:0;background:#aaa;overflow:hidden}
+#w-guide .guide-tools{display:flex;align-items:center;gap:7px;padding:6px 9px;background:var(--sheet);border-bottom:1px solid #111;flex:none}
+#w-guide .guide-tools button{min-width:30px;min-height:25px;padding:3px 8px}
+#w-guide .guide-tools select{min-width:0;flex:1;min-height:25px;font:13px Geneva,Tahoma,Arial,sans-serif}
+#w-guide .guide-tools a{color:var(--ink);padding:4px;white-space:nowrap;font:13px Geneva,Tahoma,Arial,sans-serif}
+#w-guide .guide-tools span{font:13px Geneva,Tahoma,Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+#w-guide .guide-viewport{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+#w-guide .guide-leaf{position:relative;margin:12px auto;outline:1px solid #444;box-shadow:2px 2px #666;overflow:hidden;background:white}
+#w-guide .manual{position:relative;transform-origin:top left;user-select:text;--head:Helvetica,Arial,sans-serif}
+#w-guide .manual .page{box-shadow:none;cursor:auto}
+#w-guide .manual p{margin:0;line-height:inherit}
+#w-guide .manual p+p{margin-top:8px}
+#w-guide .manual .cut{box-shadow:none;min-width:0;min-height:0;border-radius:0;white-space:normal}
+#w-guide .manual .cut:active{background:#fff}
+#w-guide .manual a:hover{text-decoration:underline}
+#w-guide .manual .illustration{height:auto}
+#w-guide .manual .introcover{background:white}
+#w-guide .guide-picture:not([hidden]){display:flex;flex:1;flex-direction:column;min-height:0}
+#w-guide .magnified>:is(.guide-viewport,.guide-tools){display:none}
+#w-guide .guide-zoom{flex:1;overflow:auto;min-height:0;background:white;display:flex}
+#w-guide .guide-zoom img{cursor:zoom-in;max-width:100%;max-height:100%;margin:auto;object-fit:contain;flex:none}
+#w-guide .guide-zoom .actual{cursor:zoom-out;max-width:none;max-height:none}
+@container (max-width:680px){
+  #w-guide .guide-tools{padding:6px;gap:5px}
+  #w-guide .guide-tools button{padding:3px 6px}
+  #w-guide .guide-tools :is(button,select){min-height:32px}
+  #w-guide .guide-viewport{scrollbar-gutter:auto}
+  #w-guide .guide-leaf:has(.reading){margin:0 auto}
+}
+@container (max-width:520px){
+  #w-guide .guide-tools button[aria-label="Index"]{display:none}
+  #w-guide .guide-tools a{font-size:0}
+  #w-guide .guide-tools a:after{content:"PDF";font:13px Helvetica,Arial,sans-serif;text-decoration:underline}
+}
+@container (max-width:320px){
+  #w-guide .guide-tools button[aria-label="Table of contents"]{display:none}
+}

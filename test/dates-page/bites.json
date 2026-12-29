@@ -1,0 +1,93 @@
+[
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "(new Date(noon(day)).getUTCDay() + 6) % 7",
+  "to": "new Date(noon(day)).getUTCDay()",
+  "why": "a week begins on Sunday",
+  "test": "begins a week on Monday, on a Sunday too"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "row.day ?? dayAt(row.starts, zone)",
+  "to": "dayAt(row.starts, zone)",
+  "why": "a whole day moves to another day in another zone",
+  "test": "keeps a whole day on its day in every zone"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "dayAt(Math.max(row.starts, row.ends - 1), zone)",
+  "to": "dayAt(row.ends, zone)",
+  "why": "a date that ends at midnight shows on the next day too",
+  "test": "goes on after midnight, and stops there when it ends at midnight"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "before.span = Math.max(before.span, end - before.hour)",
+  "to": "before.span = end - before.hour",
+  "why": "a short date inside a long one shortens its cell",
+  "test": "puts in one cell the dates that touch the same hours"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "return to < from ? { wrong: 'ends' } : {",
+  "to": "return {",
+  "why": "an end before the start leaves for the board",
+  "test": "names the field that is wrong"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "Math.min(d, last)",
+  "to": "d",
+  "why": "a month after the 31st of January is a day that does not exist",
+  "test": "moves by a day, a week or a month, and keeps to the end of a short month"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "minutesAt(at, a) === minutesAt(at, b)",
+  "to": "true",
+  "why": "the hour of an author in another zone is not told",
+  "test": "knows when two clocks read the same hour"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "high + hour > room",
+  "to": "high > room",
+  "why": "the window cuts the last hour of a long week in two",
+  "test": "cuts no hour of a long week, whatever its room"
+ },
+ {
+  "file": "workers/bbs/app/dates/plan.ts",
+  "from": "if (each >= need) return each;",
+  "to": "return each;",
+  "why": "a busy week pushes the last week of the month under the edge of the window",
+  "test": "gives each week of a month its part, and no less than its events need"
+ },
+ {
+  "file": "workers/bbs/app/dates/guests.ts",
+  "from": "if (guests.length <= 6) return",
+  "to": "return",
+  "why": "the names of fifty guests push the form out of sight",
+  "test": "are one line: each guest by name, or how many gave each answer when the list is long"
+ },
+ {
+  "file": "workers/bbs/app/dates/guests.ts",
+  "from": "kind === 'person' && id !== author.id",
+  "to": "id !== author.id",
+  "why": "a conference is proposed as a guest, and the board refuses the event",
+  "test": "proposes people, and neither a conference nor the author"
+ },
+ {
+  "file": "workers/bbs/app/dates/guests.ts",
+  "from": "('one' in meant(typed, [mine]) ? W.yourself : W.nobody(typed))",
+  "to": "W.nobody(typed)",
+  "why": "the author reads that nobody has their name",
+  "test": "says that nobody has a name, and tells the author that their own needs no invitation"
+ },
+ {
+  "file": "workers/bbs/app/dates/calendar.ts",
+  "from": "if (to) { show('day', to); return; }",
+  "to": "if (to) { show('day', day); return; }",
+  "why": "a day that is pressed in the month opens the day that was there before",
+  "test": "a day of the month opens the calendar at that day"
+ }
+]

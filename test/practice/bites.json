@@ -1,0 +1,10 @@
+[
+  {"file":"workers/stand-in/src/rules.ts","from":"return { keep: !held, wait,","to":"return { keep: true, wait,","why":"the same key sends a second letter","test":"the same key gives the first letter again and sends nothing"},
+  {"file":"workers/stand-in/src/rules.ts","from":"if (held && held.print !== print)","to":"if (false)","why":"a key used for another letter passes in silence","test":"the same key with another letter is refused"},
+  {"file":"workers/stand-in/src/rules.ts","from":"(!manner.times || left > 0)","to":"true","why":"a fault asked for one call lasts for ever","test":"a manner given for a number of calls ends after them"},
+  {"file":"workers/stand-in/src/rules.ts","from":"...(manner.quota ? { 'x-resend-daily-quota': String(sent) } : {})","to":"'x-resend-daily-quota': String(sent)","why":"every answer looks like the free plan","test":"the header of the free plan is there only when a test asks for it"},
+  {"file":"workers/stand-in/src/index.ts","from":"if (!(await isOurs(env, request.headers.get('authorization'))))","to":"if (!request.headers.get('authorization'))","why":"any key sends a letter","test":"no key, a wrong key, a key of another vault and a missing SEED are refused, and nothing is kept"},
+  {"file":"workers/stand-in/src/index.ts","from":"throw new Refused('CLOSED')","to":"return","why":"the letters are open when the SEED is missing","test":"only the hand reads the letters, and nobody does without a SEED"},
+  {"file":"workers/stand-in/src/index.ts","from":"{ hand: { may: ['read', 'calls', 'behave', 'portal'] } }","to":"{ hand: { may: ['read', 'calls', 'behave', 'portal'] }, 'll-bbs': { may: ['read'] } }","why":"the board reads the letters of its own members","test":"only the hand reads the letters, and nobody does without a SEED"},
+  {"file":"tools/practice/search.mjs","from":"look(`${name} · the name of an entry`, key); ","to":"","why":"a person who stays in the name of an entry is not seen","test":"finds a person who stays only in the name of an entry"}
+]

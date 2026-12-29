@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2024", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2024", "DOM", "DOM.Iterable"], "types": [],
+    "strict": true, "noUncheckedIndexedAccess": true, "noImplicitOverride": true, "noEmit": true, "skipLibCheck": true, "resolveJsonModule": true,
+    "verbatimModuleSyntax": true, "erasableSyntaxOnly": true, "allowImportingTsExtensions": true
+  },
+  "include": [
+    ".", "../src/shapes", "../../../test/*-page", "../../../test/kit", "../../../test/shell", "../../../test/looks", "../../../test/tongues",
+    "../../../test/people/picks.test.ts", "../../../test/search/trail.test.ts"
+  ],
+  "exclude": ["../../../test/kit/words.test.ts"]
+}

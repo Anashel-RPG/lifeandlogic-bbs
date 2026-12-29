@@ -1,0 +1,258 @@
+/* follows: simple
+   The three folders that show what the portal has: the files, the chosen one, its vote, and the room of the projector. Only `.ballot` holds these names. */
+.seal{display:inline-block;width:32px;height:32px;flex:none}
+.seal img{display:block;width:100%;height:100%}
+.ballot{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr)}
+.rack{display:flex;flex-direction:column;min-width:0;min-height:0}
+.rack .order{flex-wrap:wrap;gap:6px 9px;height:auto;justify-content:flex-start}
+.rack .order>*{flex:none;white-space:nowrap}
+.rack .order .filter{flex:1 1 150px;min-width:0;justify-content:flex-end}
+.rack .query-box{flex:0 1 214px;min-width:0}
+.rack .query{width:100%}
+.agent-here{display:none}
+.link-agent{font-weight:bold;text-decoration:underline;cursor:pointer}
+.link-words{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;line-height:1.45}
+.link-words .glyph{width:56px;height:56px}
+.link-words p{margin:0 0 8px}
+.link-words small{font-size:12px}
+.rack-list{flex:1;min-height:0;overflow:auto;background:white}
+.my-vote{display:inline-flex;align-items:center;gap:6px}
+.my-vote .seal{width:18px;height:18px}
+.ballot .shots{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;padding:14px;align-content:start}
+.ballot .shots>*{display:block;width:auto;height:auto;min-height:0;padding:6px;text-align:left}
+.ballot .shots>*>.glyph{display:none}
+.ballot .shots>*>span{display:block;max-width:none;padding:0;background:none;white-space:normal}
+.shot{position:relative;display:block}
+.shot>img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;outline:1px solid var(--ink)}
+.shot>.seal{position:absolute;right:5px;top:5px;width:38px;height:38px;transform:rotate(-8deg)}
+.shot b,.shot small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot b{margin-top:6px;font-size:13px;font-weight:bold}
+.shot b{white-space:normal;line-height:1.25}
+.shot small{font-size:12px}
+.ballot .shots>.selected{background:var(--accent);color:white}
+.dossier{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;border-left:1px solid var(--ink);background:white}
+.dossier>.to-rack{display:none}
+.leaf-scroll{grid-row:2;overflow:auto;overscroll-behavior:contain}
+.film{position:relative;height:246px;background:#0a0f0c}
+.film>img{display:block;width:100%;height:100%;object-fit:cover}
+.film .watch{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;min-height:34px}
+.film .watch .glyph{width:24px;height:24px}
+.film-stamp{position:absolute;right:14px;top:12px}
+.film-stamp .seal{width:84px;height:84px;transform:rotate(-9deg)}
+.film-stamp.fresh .seal{animation:stamp .18s ease-out}
+@keyframes stamp{from{transform:rotate(-9deg) scale(1.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.film-stamp.fresh .seal{animation:none}}
+.film-strip{display:flex;gap:6px;padding:8px 14px;border-bottom:1px solid #aaa;background:var(--sheet)}
+.film-strip button{flex:0 1 45px;min-width:0;padding:0;border:1px solid var(--ink);cursor:pointer}
+.film-strip button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+.film-strip img{display:block;width:100%;height:32px;object-fit:cover}
+.leaf-text{padding:14px 18px 18px;line-height:1.5}
+.leaf-text h2{margin:0;font:400 20px/1.25 "Harbour System",Geneva,sans-serif}
+.leaf-text h3{margin:16px 0 3px;font-size:13px}
+.leaf-text p{margin:0}
+.leaf-text .where+p{margin-top:10px}
+.leaf-text .where{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin-top:2px}
+.leaf-text ul{margin:0;padding-left:18px}
+.leaf-text details{margin-top:14px}
+.leaf-text summary{font-size:13px;font-weight:bold;cursor:pointer}
+.leaf-text .foot{margin-top:12px;font-style:italic}
+.leaf-text a{color:var(--accent);overflow-wrap:anywhere}
+.slip{grid-row:3;display:grid;grid-template-columns:46px minmax(0,1fr);align-items:center;gap:8px 12px;padding:11px 16px 12px;border-top:1px solid var(--ink);background:var(--sheet)}
+.slip>:is(.glyph,.seal){width:46px;height:46px}
+.slip b,.slip small{display:block}
+.slip b{font-size:15px;font-weight:bold}
+.slip small{font-size:13px}
+.slip-acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.slip-acts button{display:inline-flex;align-items:center;gap:7px;min-height:30px}
+.slip-acts .seal{width:22px;height:22px}
+.slip.bare::before{content:none}
+/* In the reading panel the vote is two buttons in the corner, over the text. The count stands beside the place where the list does not already give it. */
+.ballot:not([data-view=room]) .leaf-scroll{display:flex;flex-direction:column}
+.ballot:not([data-view=room]) .leaf-scroll>*{flex:none}
+.ballot:not([data-view=room]) .leaf-text{flex:1 0 auto}
+.leaf-scroll:has(>.slip) .leaf-text{padding-bottom:58px}
+.slip.bare{--high:46px;position:sticky;bottom:0;z-index:1;display:flex;justify-content:flex-end;gap:8px;box-sizing:border-box;align-self:stretch;height:var(--high);margin-top:calc(var(--high)*-1);padding:7px 10px;border-top:1px solid #aaa;background:white}
+.slip.bare .slip-acts{display:contents}
+.film .slip.bare{position:absolute;right:12px;bottom:12px;height:auto;margin:0;padding:0;background:none}
+.whole .film{height:auto;aspect-ratio:3/2}
+@media (min-width:700px){:is([data-view=list],[data-view=pictures]) .tallied{display:none}}
+@media (max-width:699.98px){
+  .ballot{grid-template-columns:minmax(0,1fr)}
+  .ballot:not(.one-file)>.dossier,.ballot.one-file>.rack{display:none}
+  .dossier{border-left:0}
+  .dossier>.to-rack{display:block;min-height:44px;padding:0 14px;text-align:left;font-weight:bold;border-bottom:1px solid var(--ink);background:var(--surface)}
+  .rack .order{padding-block:6px}
+  .ballot:not([data-view=room]) .order>:is(.joined,.choice,.filter){display:flex}
+  .rack .order .filter{order:3;flex:1 1 100%}
+  .rack .order .filter>label{display:block}
+  .rack .query-box{flex:1}
+  .rack .order>:is(.sorts,.choice){order:2}
+  .rack .order .choice{align-items:center}
+  .rack .order .choice input{flex:none;width:24px;height:24px;min-height:0}
+  .rack .order button{min-height:36px}
+  .rack .order .agent-here{display:block;min-height:44px;margin-left:auto;padding:0 6px;order:1}
+  .ballot .shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}
+  .film{height:210px}
+  .whole .film{height:auto}
+  .slip.bare{--high:56px}
+  .slip-acts button,.film .watch{min-height:44px}
+  .slip:not(.bare) .slip-acts button{flex:1;justify-content:center}
+}
+/* The projection room: the wall, the file beside it, the slides under it. */
+.ballot[data-view=room]{--lamp:#8dfbb0;--dark:#07120c;--tray:101px;--edge:52cqw;position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;background:#000;color:#d9f7e2}
+.projection{grid-area:1/1;position:relative;overflow:hidden;min-height:0;background:#000}
+.projection .light{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s}
+.projection .light:is(.lit,.unlit){opacity:1}
+.projection .unlit{inset:0 auto 0 3cqw;width:calc(var(--edge) - 5cqw);height:auto;margin:auto 0}
+.screening .ballot[data-view=room]{--edge:62cqw}
+.sayings{display:none}
+[data-view=room]>.dossier{position:relative;z-index:1;grid-area:1/1;justify-self:end;width:calc(100cqw - var(--edge) - 4px);grid-template-rows:auto minmax(0,1fr) auto;border:0;background:none}
+.ballot[data-view=room]{container-type:size}
+.marquee{grid-row:1;padding:20px 26px 12px 16px}
+.marquee .where{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 14px;margin:0;color:var(--lamp);font-size:14px}
+.marquee .tallied{color:#fff}
+.screening .tallied{display:none}
+.marquee h2{margin:2px 0 0;font:400 28px/1.15 "Harbour System",Geneva,sans-serif;color:#fff}
+/* Watch at the left, the vote at the right, on one row and at one height. */
+.deck{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:9px;margin-top:14px}
+[data-view=room] :is(.watch,.program .bar button,.slip-acts button){display:inline-flex;align-items:center;gap:9px;min-height:34px;padding:3px 16px;border:2px solid var(--lamp);border-radius:0;outline:0;background:#0a2a16;color:#c9ffda;box-shadow:none;font:400 14px/1.2 "Harbour System",Geneva,sans-serif;cursor:pointer}
+[data-view=room] :is(.watch,.program .bar button,.slip-acts button):is(:hover,:focus-visible){background:var(--lamp);color:#04160b}
+[data-view=room] :is(.watch,.program button,.slip-acts button):focus-visible{outline:2px solid #fff;outline-offset:2px}
+[data-view=room] .watch{min-height:44px;font-size:17px}
+[data-view=room] .watch .glyph{width:32px;height:32px}
+[data-view=room] .leaf-scroll{scrollbar-color:#3f8a5d #0000;margin-right:10px}
+[data-view=room] .leaf-text{padding:2px 16px 16px;font-size:14px;color:#d9f7e2}
+[data-view=room] .leaf-text h3{color:var(--lamp)}
+[data-view=room] .leaf-text :is(a,time,small,summary){color:inherit}
+[data-view=room] .slip{margin:0 24px 14px 16px;padding:11px 14px;border:1px solid #3f8a5d;background:var(--dark)}
+[data-view=room] .slip-acts .seal{width:24px;height:24px}
+[data-view=room] .slip.bare{position:static;height:auto;margin:0 0 0 auto;padding:0;border:0;background:none}
+[data-view=room] .deck button{box-sizing:border-box;height:44px;min-height:44px}
+[data-view=room] .slip.bare .slip-acts button{padding-inline:13px}
+@container (max-width:960px){[data-view=room] .deck .watch{padding-inline:9px}[data-view=room] .slip.bare .slip-acts button{gap:6px;padding-inline:7px}}
+[data-view=room]>.rack{grid-row:2;box-sizing:border-box;height:var(--tray);display:grid;grid-template-columns:auto minmax(0,1fr);border-top:1px solid #2d6a44;background:#0b1a11}
+[data-view=room] .order{display:grid;place-items:center;height:auto;padding:8px 10px;border:0;background:none;color:inherit}
+[data-view=room] :is(.sorts,.order .choice,.order .filter){display:none}
+[data-view=room] .views{display:grid;width:92px}
+[data-view=room] .rack-list{overflow:auto hidden;background:none;scrollbar-width:thin;scrollbar-color:#3f8a5d #0000}
+.tray{display:flex;gap:5px;width:max-content;min-width:100%;padding:14px 10px 10px 4px;background:none}
+.tray>*{flex:0 0 89px;display:block;width:89px;height:auto;min-height:0;padding:0;text-align:center}
+:is(.tray,.stories,.map-pins)>*>.glyph{display:none}
+:is(.tray,.stories,.map-pins)>*>span{display:block;max-width:none;padding:0;background:none;color:inherit;white-space:normal}
+.slide{position:relative;display:block;padding:8px 8px 5px!important;border:1px solid #000;border-radius:4px;background:#ddd6c2!important;color:#1d1b16!important;transition:transform .12s}
+.slide>img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;outline:2px solid #1d1b16}
+.slide b{display:block;margin-top:5px;overflow:hidden;font:400 11.5px/1.2 Geneva,Arial,sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.slide>.seal{position:absolute;right:2px;top:2px;width:30px;height:30px;transform:rotate(-8deg)}
+.tray>:hover .slide{transform:translateY(-2px)}
+.tray>.selected{background:none}
+.tray>.selected .slide{transform:translateY(-6px);background:#fff!important;box-shadow:0 0 0 3px var(--lamp)}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+.program{display:none}
+/* Watch: the room takes the whole page. */
+.window.screening{position:fixed!important;inset:0!important;z-index:60;width:auto!important;height:auto!important;max-width:none;max-height:none;border:0;padding:0;box-shadow:none;outline:0;background:#000}
+.window.screening>:not(.content){display:none!important}
+.window.screening>.content{position:absolute;inset:0;border:0;margin:0;box-shadow:none}
+.screening .ballot[data-view=room]{--tray:0px}
+.screening .ballot[data-view=room]>.rack,.screening .ballot .marquee .watch,.screening .dossier .leaf-scroll,.screening .dossier:not(.asked) .slip{display:none}
+.screening .dossier{align-content:center;grid-template-rows:auto auto auto}
+.screening .marquee h2{font-size:clamp(28px,3vw,46px)}
+.screening .program{display:block;grid-row:2;padding:10px 40px 18px 16px;max-width:520px}
+.program ol{margin:0 0 18px;padding:0;list-style:none}
+.program .part{display:grid;grid-template-columns:1fr auto;width:100%;min-height:46px;align-items:center;padding:4px 2px;background:linear-gradient(var(--lamp),var(--lamp)) bottom left/calc(var(--done,0)*100%) 4px no-repeat,linear-gradient(#24553a,#24553a) bottom left/100% 4px no-repeat;color:#d9f7e2;text-align:left;font-size:16px;cursor:pointer}
+.program .part[aria-current=true] b{color:var(--lamp)}
+.program .part b{font:400 17px/1.2 "Harbour System",Geneva,sans-serif}
+.program .bar{display:flex;justify-content:flex-start;gap:10px;height:auto;padding:0;border:0;background:none}
+.showing{min-height:66px;margin-top:18px;font-size:13px;line-height:1.5}
+.showing p{margin:0 0 4px}
+.showing a{color:inherit;overflow-wrap:anywhere}
+.screening .slip{grid-row:3;max-width:480px}
+.screening .slip>:is(.glyph,.seal){width:64px;height:64px}
+.screening .slip{grid-template-columns:64px minmax(0,1fr)}
+.screening .slip b{font:400 20px/1.2 "Harbour System",Geneva,sans-serif;color:#fff}
+.ballot :is(.rack-list,.leaf-scroll),:is(.stories,.tray)>*{position:relative}
+/* The list: a picture, the first words, the vote. */
+.stories{display:block;padding:0;background:none}
+.stories>*{display:block;width:100%;height:auto;min-height:0;padding:0;border-bottom:1px solid #c5cfc6;text-align:left}
+.stories>:hover{background:#eef3ee}
+.stories>.selected{background:var(--accent);color:white}
+.story{display:grid!important;grid-template-columns:112px minmax(0,1fr) 84px;align-items:center;gap:14px;padding:9px 12px 9px 9px!important}
+.story>img{display:block;width:112px;height:75px;object-fit:cover;outline:1px solid var(--ink)}
+.story b,.story small,.story em{display:block;font-style:normal}
+.story>span:not(.vote-box)>b{font:400 15px/1.25 "Harbour System",Geneva,sans-serif}
+.story>span:not(.vote-box)>small{margin-top:1px;font-size:12px}
+.story em{display:-webkit-box;margin-top:4px;overflow:hidden;font-size:12.5px;line-height:1.35;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.vote-box{width:76px;justify-self:end;display:grid!important;justify-items:center;gap:1px;text-align:center}
+.vote-box small{font-size:12px}
+.vote-box.up{min-height:62px;align-content:center;border:1px solid #6d7f71;background:#f4f7f4;color:#10271a;cursor:pointer}
+.vote-box.up:hover{background:#fff;border-color:#0e3a22}
+.vote-box.up b{font:400 17px/1.1 "Harbour System",Geneva,sans-serif}
+.vote-box.up i{border:8px solid transparent;border-bottom:10px solid #0e3a22;border-top:0}
+.vote-box.up.on{background:#0e3a22;border-color:#8dfbb0;color:#fff}
+.vote-box.up.on i{border-bottom-color:#8dfbb0}
+.nothing{margin:0;padding:16px}
+.nothing:empty{display:none}
+/* The map. */
+[data-view=map] .rack-list{background:#07120c;color:#d9f7e2}
+.world{position:relative;flex:none;overflow:clip;overflow-clip-margin:12px;margin:14px 12px 8px}
+.world canvas{display:block;width:100%;height:100%}
+.map-pins{position:absolute;inset:0;display:block;padding:0;background:none}
+.map-pins>*{position:absolute;width:0;height:0;min-height:0;padding:0;overflow:visible}
+.map-pin{position:absolute;left:-8px;top:-8px;display:block!important}
+.map-pin::before{content:"";display:block;box-sizing:border-box;width:16px;height:16px;border:2px solid #04110a;background:#f3efdc;box-shadow:0 0 0 1px #f3efdc}
+.map-pin::after{content:"";position:absolute;inset:-5px}
+.map-pin .seal{position:absolute;left:-4px;top:-4px;width:24px;height:24px}
+.map-pin b{opacity:0;pointer-events:none;position:absolute;left:28px;top:-7px;z-index:3;padding:5px 10px;border:1px solid #8dfbb0;background:#04110a;color:#fff;font:400 13px/1.2 "Harbour System",Geneva,sans-serif;white-space:nowrap}
+.far-side .map-pin b{left:auto;right:28px}
+.map-pins>.selected{background:none;z-index:2}
+.map-pins>:is(.selected,:hover,:focus-visible) .map-pin b{opacity:1}
+.map-pins>:hover{z-index:4}
+.map-pins>.selected .map-pin::before{background:#8dfbb0;outline:3px solid #8dfbb0;outline-offset:3px}
+.lands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 18px;padding:8px 20px 18px;border-top:1px solid #2d6a44}
+.lands button{display:flex;justify-content:space-between;min-height:28px;align-items:center;padding:2px 8px;color:inherit;cursor:pointer}
+.lands button:hover{background:#123a24}
+.lands button[aria-pressed=true]{background:#8dfbb0;color:#04160b}
+.film .film-stamp{pointer-events:none}
+.ballot .film{overflow:hidden}
+@media (max-width:699.98px){
+  .ballot[data-view=room]{container-type:inline-size;display:flex;flex-direction:column;overflow:auto;background:#07120c}
+  .ballot[data-view=room]>.projection{order:1;flex:none}
+  .ballot[data-view=room]>.dossier{display:contents}
+  .ballot[data-view=room]>.dossier>.to-rack{display:none}
+  .marquee{order:3}
+  .program{order:4}
+  .ballot[data-view=room]>.rack{order:2;display:block;flex:none;height:auto}
+  [data-view=room] .leaf-scroll{order:6;flex:none;margin:0;overflow:visible}
+  .ballot[data-view=room] .slip:not(.bare){order:5;position:static;flex:none;margin:0 16px 14px}
+  .ballot[data-view=room] .slip.bare{width:100%}
+  .slip.bare .slip-acts button{flex:1;justify-content:center;padding-inline:8px}
+  [data-view=room] .views{display:flex;width:auto}
+  [data-view=room] .order{display:flex;align-items:center;padding:8px 10px 0}
+  .marquee{padding:12px 16px}
+  .marquee h2{font-size:23px}
+  .marquee .watch{width:100%;justify-content:center}
+  .window.screening .ballot{height:100%}
+  .screening .ballot[data-view=room]>.rack{display:none}
+  .projection .light{position:relative;display:block;height:auto;aspect-ratio:1.42}
+  .screening .sayings{display:block;min-height:92px;box-sizing:border-box;margin:0;padding:10px 16px;font-size:16px;line-height:1.4;color:#fff}
+  .screening .program{padding:4px 16px 14px}
+  .screening .marquee{padding-bottom:4px}
+  .screening .program .bar button{flex:1;justify-content:center;min-height:44px}
+  .tray>*{flex-basis:104px;width:104px}
+  .story{grid-template-columns:84px minmax(0,1fr) 72px;gap:8px;padding:8px 12px 8px 8px!important}
+  .vote-box{width:72px}
+  .map-pins>* .map-pin b{display:none}
+  .projection .unlit{inset:auto;width:100%;margin:0}
+  .story>img{width:84px;height:62px}
+  .story em{display:none}
+  .lands button{min-height:40px}
+}
+/* A folder with no file yet, and a file without its picture. */
+.no-file{grid-column:1/-1;margin:auto;padding:24px;text-align:center}
+.no-file .glyph{width:96px;height:96px}
+.no-file h2{margin:14px 0 6px}
+.ballot:has(>.no-file){display:grid;background:#fff}
+.blank{display:grid;place-items:center;width:100%;background:#0f2a1b}
+.film .blank{height:100%}
+.film .blank .glyph{width:96px;height:96px}
+.shot>.blank,.story>.blank{aspect-ratio:3/2;outline:1px solid var(--ink)}
+.shot>.blank .glyph,.story>.blank .glyph{width:44px;height:44px}

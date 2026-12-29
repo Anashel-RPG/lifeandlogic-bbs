@@ -1,0 +1,320 @@
+{
+  "worker": "ll-bbs",
+  "alias": "the board",
+  "company": "life-and-logic",
+  "live": false,
+  "purpose": "A message board on the web that anybody can join with an email address.",
+  "reason": "It is a public door of its own, open to strangers.",
+  "leak": "The rows of every person, and the secret that signs their sessions.",
+  "first": "Split a conference that passes half of its ceiling, as docs/architecture.md says.",
+  "patterns": {
+    "new-worker": {
+      "state": "partly",
+      "at": "../../package.json:22",
+      "words": "\"deploy\": \"node publish.mjs\"",
+      "note": "The library has no version tag, so the folder was made by hand from the template.",
+      "move": "small"
+    },
+    "one-check": {
+      "state": "follows",
+      "at": "../../package.json:11",
+      "words": "\"check\": \"node hub-core/check/run.mjs\""
+    },
+    "worker-card": {
+      "state": "follows",
+      "at": "../../package.json:12",
+      "words": "\"card\": \"node hub-core/check/cards.mjs"
+    },
+    "library-version": {
+      "state": "partly",
+      "at": "../../package.json:8",
+      "words": "\"#hub-core/*\": \"./hub-core/*.ts\"",
+      "note": "Its files come from one commit of the library, each one with its print. No tag exists.",
+      "move": "small"
+    },
+    "one-gate": {
+      "state": "partly",
+      "at": "../../publish.mjs:2",
+      "words": "const checks = ['npm', 'run', 'check']",
+      "note": "One command of its own ships. The library's gate needs a tag.",
+      "move": "medium"
+    },
+    "runtime-tests": {
+      "state": "follows",
+      "at": "../../package.json:16",
+      "words": "node hub-core/check/bites.ts"
+    },
+    "door-list": {
+      "state": "follows",
+      "at": "src/index.ts:48",
+      "words": "export const door = doors<Env>(TABLE, {"
+    },
+    "same-site": {
+      "state": "follows",
+      "at": "src/conf/doors.ts:162",
+      "words": "fromOurPage(request"
+    },
+    "counted-door": {
+      "state": "follows",
+      "at": "src/index.ts:44",
+      "words": "const counted = counter<Env>({ tries: (env) => env.TRIES"
+    },
+    "private-door": {
+      "state": "follows",
+      "at": "src/sign/letter.ts:41",
+      "words": "await ask(async () => env.SEAL.send("
+    },
+    "checked-input": {
+      "state": "follows",
+      "at": "src/desk/settings.ts:28",
+      "words": "const fields = new Fields(raw)"
+    },
+    "quiet-errors": {
+      "state": "follows",
+      "at": "src/sign/person.ts:169",
+      "words": "if (!this.#ways.box(KIND)) return refuse('NOT_FOUND')"
+    },
+    "access-list": {
+      "state": "follows",
+      "at": "src/ops/access.ts:9",
+      "words": "export class Access extends AccessList {"
+    },
+    "person-session": {
+      "state": "follows",
+      "at": "src/sign/person.ts:63",
+      "words": "protected readonly sessions = new Sessions(this.ctx, lifeOf(90)"
+    },
+    "sign-in-link": {
+      "state": "partly",
+      "at": "src/sign/person.ts:209",
+      "words": "const asked = this.#links.spend(print);",
+      "note": "A mail robot is let in when its browser asked for the link itself. The library refuses every robot.",
+      "move": "small"
+    },
+    "sealed-person": {
+      "state": "follows",
+      "at": "src/sign/enter.ts:71",
+      "words": "await findPerson(await ask(async () => env.SEAL.prints("
+    },
+    "own-secret": {
+      "state": "follows",
+      "at": "src/gates.ts:12",
+      "words": "secretRing('ll-bbs', { 1: env.SESSION_SECRET_1 }, 1)"
+    },
+    "one-owner-one-object": {
+      "state": "follows",
+      "at": "src/ask.ts:11",
+      "words": "export const personAt = (env: Env, num: string) => env.PEOPLE.getByName(nameOf(num))"
+    },
+    "object-base": {
+      "state": "follows",
+      "at": "src/ops/watch.ts:22",
+      "words": "static override readonly STEPS: readonly Step[] = [ONCE, ALERTS]"
+    },
+    "numbered-steps": {
+      "state": "follows",
+      "at": "src/sign/person.ts:61",
+      "words": "static override readonly STEPS: readonly Step[] = [...Kept.STEPS, SESSIONS"
+    },
+    "change-between-waits": {
+      "state": "follows",
+      "at": "src/kept.ts:27",
+      "words": "return this.ctx.storage.transactionSync(work)"
+    },
+    "lines-that-sleep": {
+      "state": "follows",
+      "at": "src/sign/doors.ts:35",
+      "words": "return openLine(personAt(env, held.person), request"
+    },
+    "split-before-full": {
+      "state": "follows",
+      "at": "src/board/hall.ts:22",
+      "words": "protected readonly gauge = new Gauge(this.ctx, 'Board', this.env.CEILINGS)"
+    },
+    "work-owed": {
+      "state": "follows",
+      "at": "src/kept.ts:32",
+      "words": "addOwed(this.sql, kind, target, ref)"
+    },
+    "copy-and-restore": {
+      "state": "follows",
+      "at": "src/kept.ts:9",
+      "words": "export abstract class Kept extends CopiedObject {"
+    },
+    "what-is-kept": {
+      "state": "follows",
+      "at": "src/leave/person.ts:147",
+      "words": "beginErase("
+    },
+    "judge-once": {
+      "state": "follows",
+      "at": "src/ops/watch.ts:80",
+      "words": "forgetOnce(storage.sql, now - 30 * DAY)"
+    },
+    "alerts": {
+      "state": "follows",
+      "at": "src/ops/watch.ts:39",
+      "words": "const when = raise(this.ctx.storage, PROJECT, alert)"
+    },
+    "log-lines": {
+      "state": "follows",
+      "at": "src/ops/signs.ts:28",
+      "words": "failed('NEIGHBOUR_SILENT', e, { kind: code })"
+    },
+    "heavy-file": {
+      "state": "follows",
+      "at": "src/files/parts.ts:77",
+      "words": "const file = await checkStored(env.FILES, key"
+    },
+    "version-and-check": {
+      "state": "follows",
+      "at": "src/index.ts:42",
+      "words": "health(env, 'll-bbs')"
+    },
+    "page-files": {
+      "state": "follows",
+      "at": "src/index.ts:77",
+      "words": "servePage(request, env.ASSETS"
+    },
+    "page-headers": {
+      "state": "partly",
+      "at": "src/index.ts:77",
+      "words": "return held(dress(await servePage(",
+      "note": "Our policy is stricter than the library’s: no style written in the page, and no text ever becomes markup.",
+      "move": "small"
+    },
+    "live-line": {
+      "state": "follows",
+      "at": "app/kit/lines.ts:53",
+      "words": "one.line = liveLine({"
+    },
+    "one-view-screen": {
+      "state": "follows",
+      "at": "app/kit/api.ts:29",
+      "words": "const ask = asker({ get release()"
+    },
+    "practice-place": {
+      "state": "partly",
+      "at": "../../tools/release/settings.ts:84",
+      "words": "...practiceOf(live, own)",
+      "note": "publish.mjs makes the practice settings, and tools/practice plays the same place on a computer.",
+      "move": "small"
+    }
+  },
+  "classes": {
+    "Person": {
+      "kind": "entity"
+    },
+    "Conference": {
+      "kind": "shared entity",
+      "ceiling": {
+        "rows": 2000000,
+        "bytes": 5000000000,
+        "calls": 1000,
+        "lines": 10000,
+        "past": "The conference opens more slowly, and a message says to come back.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Room": {
+      "kind": "shared entity",
+      "ceiling": {
+        "rows": 1000000,
+        "bytes": 1000000000,
+        "calls": 1000,
+        "lines": 500,
+        "past": "A room takes no more people, and says so.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Board": {
+      "kind": "view",
+      "ceiling": {
+        "rows": 100000,
+        "bytes": 1000000000,
+        "calls": 1000,
+        "lines": 8000,
+        "past": "New posts appear on the Desktop some seconds later.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Directory": {
+      "kind": "registry",
+      "ceiling": {
+        "rows": 2000000,
+        "bytes": 5000000000,
+        "calls": 1000,
+        "lines": 1,
+        "past": "A search in the Directory answers more slowly.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Index": {
+      "kind": "view",
+      "ceiling": {
+        "rows": 6000000,
+        "bytes": 5000000000,
+        "calls": 100,
+        "lines": 1,
+        "past": "A new post is found some minutes later.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Desk": {
+      "kind": "registry",
+      "ceiling": {
+        "rows": 1000000,
+        "bytes": 1000000000,
+        "calls": 200,
+        "lines": 50,
+        "past": "A report waits in the object of the person who made it, and is sent again.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Access": {
+      "kind": "registry",
+      "ceiling": {
+        "rows": 1000,
+        "calls": 200,
+        "past": "An operator waits before the console opens.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Watch": {
+      "kind": "registry",
+      "ceiling": {
+        "rows": 10000,
+        "calls": 100,
+        "past": "An alert reaches the operator later.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "Tries": {
+      "kind": "counter",
+      "ceiling": {
+        "calls": 500,
+        "past": "One network is asked to wait.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    },
+    "PrintIndex": {
+      "kind": "registry",
+      "ceiling": {
+        "rows": 1,
+        "calls": 100,
+        "past": "One address is asked to wait.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    }
+  }
+}

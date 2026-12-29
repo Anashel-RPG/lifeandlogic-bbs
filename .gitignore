@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+.DS_Store
+__pycache__/
+workers/*/public/
+# The settings of a place, written for the time of a release.
+workers/*/wrangler.live.jsonc

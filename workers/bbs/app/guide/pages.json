@@ -1,0 +1,7414 @@
+[
+ {
+  "title": "Life and Logic BBS User Guide",
+  "page": [
+   "section",
+   {
+    "class": "page cover",
+    "id": "manual-p1",
+    "aria-label": "Life and Logic BBS User Guide"
+   },
+   [
+    "div",
+    {
+     "class": "introcover"
+    },
+    [
+     "div",
+     {
+      "class": "coverhead"
+     },
+     [
+      "img",
+      {
+       "src": "/icons/workshop/mark.png",
+       "alt": ""
+      }
+     ],
+     " Life and Logic"
+    ],
+    [
+     "div",
+     {
+      "class": "titling"
+     },
+     [
+      "h1",
+      {},
+      "Life and Logic BBS"
+     ],
+     [
+      "div",
+      {
+       "class": "sub"
+      },
+      [
+       "a",
+       {
+        "href": "#manual-p2"
+       },
+       "User Guide"
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "address"
+      },
+      [
+       "a",
+       {
+        "class": "url",
+        "target": "_blank",
+        "rel": [
+         "noopener"
+        ],
+        "href": "/"
+       },
+       "%host%"
+      ]
+     ]
+    ],
+    [
+     "img",
+     {
+      "class": "illustration",
+      "alt": "A compact computer displaying the BBS Home Screen, with a keyboard and one-button mouse",
+      "src": "compact-mac.jpg"
+     }
+    ],
+    [
+     "div",
+     {
+      "class": "edition"
+     },
+     [
+      "i",
+      {},
+      "For members and guests"
+     ],
+     [
+      "span",
+      {},
+      "Version 3   •   December 27, 2026"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Contents",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p2",
+    "aria-label": "Contents"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head plain"
+     },
+     [
+      "h1",
+      {},
+      "Contents"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "tocrow"
+     },
+     [
+      "strong",
+      {},
+      "Chapter 1"
+     ],
+     [
+      "div",
+      {},
+      [
+       "h2",
+       {},
+       [
+        "a",
+        {
+         "href": "#manual-p3"
+        },
+        "Getting started",
+        [
+         "b",
+         {},
+         "3"
+        ]
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p3"
+       },
+       "Reading as a guest and signing in",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "3"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p4"
+       },
+       "The Home Screen",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "4"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p5"
+       },
+       "Windows, menus and the Desktop",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "5"
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "tocrow"
+     },
+     [
+      "strong",
+      {},
+      "Chapter 2"
+     ],
+     [
+      "div",
+      {},
+      [
+       "h2",
+       {},
+       [
+        "a",
+        {
+         "href": "#manual-p6"
+        },
+        "Reading and writing messages",
+        [
+         "b",
+         {},
+         "6"
+        ]
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p6"
+       },
+       "Reading a board",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "6"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p7"
+       },
+       "Replying to a message or starting a discussion",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "7"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p8"
+       },
+       "Private mail, files and drafts",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "8"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p9"
+       },
+       "Folders, History and Unsend",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "9"
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "tocrow"
+     },
+     [
+      "strong",
+      {},
+      "Chapter 3"
+     ],
+     [
+      "div",
+      {},
+      [
+       "h2",
+       {},
+       [
+        "a",
+        {
+         "href": "#manual-p10"
+        },
+        "People, files and events",
+        [
+         "b",
+         {},
+         "10"
+        ]
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p10"
+       },
+       "Using the Directory and Public Chat",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "10"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p11"
+       },
+       "Find and the File Library",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "11"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p12"
+       },
+       "Calendar events and invitations",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "12"
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "tocrow"
+     },
+     [
+      "strong",
+      {},
+      "Chapter 4"
+     ],
+     [
+      "div",
+      {},
+      [
+       "h2",
+       {},
+       [
+        "a",
+        {
+         "href": "#manual-p13"
+        },
+        "Your own BBS",
+        [
+         "b",
+         {},
+         "13"
+        ]
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p13"
+       },
+       "Creating or joining a BBS",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "13"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p14"
+       },
+       "Members, folders and announcements",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "14"
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "tocrow"
+     },
+     [
+      "strong",
+      {},
+      "Chapter 5"
+     ],
+     [
+      "div",
+      {},
+      [
+       "h2",
+       {},
+       [
+        "a",
+        {
+         "href": "#manual-p15"
+        },
+        "Settings and devices",
+        [
+         "b",
+         {},
+         "15"
+        ]
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p15"
+       },
+       "Appearance, privacy and sign-out",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "15"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p16"
+       },
+       "Reading and replying on a phone",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "16"
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "tocrow"
+     },
+     [
+      "strong",
+      {},
+      "Chapter 6"
+     ],
+     [
+      "div",
+      {},
+      [
+       "h2",
+       {},
+       [
+        "a",
+        {
+         "href": "#manual-p17"
+        },
+        "Help and reference",
+        [
+         "b",
+         {},
+         "17"
+        ]
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p17"
+       },
+       "Working offline",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "17"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p18"
+       },
+       "Solving common problems",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "18"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p19"
+       },
+       "Keyboard shortcuts",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "19"
+       ]
+      ],
+      [
+       "a",
+       {
+        "href": "#manual-p20"
+       },
+       "Index",
+       [
+        "em",
+        {}
+       ],
+       [
+        "b",
+        {},
+        "20"
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "copyright"
+     },
+     "The pictures show the Stripes look and Workshop icons, with sample names and messages. The web edition is at ",
+     [
+      "a",
+      {
+       "target": "_blank",
+       "rel": [
+        "noopener"
+       ],
+       "href": "/user-guide"
+      },
+      "%host%/user-guide"
+     ],
+     ". Click a screen picture there to enlarge it.",
+     [
+      "br",
+      {}
+     ],
+     "Screen artwork and icons © 2026 Life and Logic BBS, ",
+     [
+      "a",
+      {
+       "target": "_blank",
+       "rel": [
+        "noopener"
+       ],
+       "href": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "CC BY 4.0"
+     ],
+     ". Screens have been resized, cropped and reproduced in grayscale."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "2"
+    ],
+    [
+     "span",
+     {},
+     "Life and Logic BBS User Guide"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p1"
+      },
+      "Title page"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Getting started",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p3",
+    "aria-label": "Getting started"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head chapter"
+     },
+     [
+      "span",
+      {
+       "class": "no"
+      },
+      "1"
+     ],
+     [
+      "h1",
+      {},
+      "Getting started"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Life and Logic BBS is a bulletin board where you can read discussions, exchange mail and talk with other members. To begin, open ",
+      [
+       "a",
+       {
+        "class": "url",
+        "target": "_blank",
+        "rel": [
+         "noopener"
+        ],
+        "href": "/"
+       },
+       "%host%"
+      ],
+      " in your web browser."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/guest.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Reading as a guest"
+     ],
+     [
+      "p",
+      {},
+      "Click ",
+      [
+       "b",
+       {},
+       "Enter as a guest"
+      ],
+      " in the welcome window. Double-click ",
+      [
+       "b",
+       {},
+       "Help"
+      ],
+      " and click ",
+      [
+       "b",
+       {},
+       "Support"
+      ],
+      " to read questions about the board. Click ",
+      [
+       "b",
+       {},
+       "Sign In"
+      ],
+      " when you want to write."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Signing in"
+     ],
+     [
+      "p",
+      {},
+      "Use your email address to join or to return to the BBS. You must be at least 16 to join."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Click Connect… in the welcome window."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "394px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge The email sign-in window"
+      },
+      [
+       "img",
+       {
+        "alt": "The email sign-in window",
+        "src": "connect.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "94.2px"
+       }
+      },
+      "Type your email address here.",
+      [
+       "i",
+       {
+        "style": {
+         "width": "82.7px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "237.0px"
+       }
+      },
+      "Click here to request a link.",
+      [
+       "i",
+       {
+        "style": {
+         "width": "39.0px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Type your email address and click Send the link."
+     ],
+     [
+      "p",
+      {},
+      "Open the message in your email program. Follow the link in the same browser if you can. There is no password."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "3"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "On your first visit, choose a nickname."
+     ],
+     [
+      "p",
+      {},
+      "It appears on your messages. Review your Directory and online settings, confirm your age, read and accept the rules, then click ",
+      [
+       "b",
+       {},
+       "Enter"
+      ],
+      "."
+     ]
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "3"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 1"
+     ],
+     "Getting started"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "The Home Screen",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p4",
+    "aria-label": "The Home Screen"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/desktop.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "The Home Screen"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "The Home Screen is the window with the name of the BBS in its title bar. Double-click an icon to open a window. You can open several windows at once."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "518px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge The Home Screen with its toolbar, icons and News list"
+      },
+      [
+       "img",
+       {
+        "alt": "The Home Screen with its toolbar, icons and News list",
+        "src": "home.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "31.7px"
+       }
+      },
+      "Toolbar",
+      [
+       "i",
+       {
+        "style": {
+         "width": "35.3px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "151.7px"
+       }
+      },
+      "Icons",
+      [
+       "i",
+       {
+        "style": {
+         "width": "72.6px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "296.9px"
+       }
+      },
+      "News list",
+      [
+       "i",
+       {
+        "style": {
+         "width": "30.7px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "icrow"
+     },
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/mail.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "MailBox"
+       ],
+       "Read your mail and finish a draft."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/board.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Bulletin Boards"
+       ],
+       "Read a discussion or post a reply."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/network.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Community"
+       ],
+       "Call the BBS of another member."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/news.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "News"
+       ],
+       "Read notices from the operator."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/address.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Directory"
+       ],
+       "Look up a member."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/files.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "File Library"
+       ],
+       "Open a file someone shared."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/chat.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Public Chat"
+       ],
+       "Talk to people in the room."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/calendar.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Calendar"
+       ],
+       "Check a date or add an event."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/search.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Find"
+       ],
+       "Search for a word or a subject."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/time.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Session Status"
+       ],
+       "See how long you have been here."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/telephone.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Support"
+       ],
+       "Ask a question about the board."
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "item"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/help.png",
+        "alt": ""
+       }
+      ],
+      [
+       "div",
+       {},
+       [
+        "b",
+        {},
+        "Help"
+       ],
+       "Look up a command."
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "The Desktop"
+     ],
+     [
+      "p",
+      {},
+      "The area behind the windows is your Desktop. MailBox, Bulletin Boards and Community are down its left side. Choose ",
+      [
+       "b",
+       {},
+       "Home Screen"
+      ],
+      " from the File menu to bring the icons back into view."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "To open this guide"
+     ],
+     "Double-click the ",
+     [
+      "b",
+      {},
+      "User Guide"
+     ],
+     " book on the Desktop or choose ",
+     [
+      "b",
+      {},
+      "User Guide"
+     ],
+     " from the Help menu."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "4"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 1"
+     ],
+     "Getting started"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Working with windows",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p5",
+    "aria-label": "Working with windows"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/desk-layout.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Working with windows"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Click a window to bring it to the front. The menu commands at the top of the screen apply to the active window or to the item you have selected."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "503px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge Title bar, toolbar and message list in the MailBox"
+      },
+      [
+       "img",
+       {
+        "alt": "Title bar, toolbar and message list in the MailBox",
+        "src": "mailbox.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "9.4px"
+       }
+      },
+      "Close box",
+      [
+       "i",
+       {
+        "style": {
+         "width": "31.5px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "34.0px"
+       }
+      },
+      "Toolbar",
+      [
+       "i",
+       {
+        "style": {
+         "width": "37.1px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "63.1px"
+       }
+      },
+      "Column headings",
+      [
+       "i",
+       {
+        "style": {
+         "width": "53.2px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "128.3px"
+       }
+      },
+      "List of messages",
+      [
+       "i",
+       {
+        "style": {
+         "width": "29.5px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Moving and sizing a window"
+     ],
+     [
+      "p",
+      {},
+      "Drag the title bar to move a window. To change its size, drag the lower-right corner. Click the zoom box near the right end of the title bar to enlarge a window. Click it again to restore its size."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/message.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Selecting an item"
+     ],
+     [
+      "p",
+      {},
+      "Click a message once to select it. Double-click to open it. Click a column heading such as ",
+      [
+       "b",
+       {},
+       "Date"
+      ],
+      " to sort the list. Click the heading again to reverse the order."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Putting a board on the Desktop"
+     ],
+     [
+      "p",
+      {},
+      "In ",
+      [
+       "b",
+       {},
+       "Bulletin Boards"
+      ],
+      ", drag the board icon onto the Desktop. You can also select it and choose ",
+      [
+       "b",
+       {},
+       "Add to Desktop"
+      ],
+      " from the Bulletin Boards menu. Double-click the shortcut to return to the board."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "If the windows overlap"
+     ],
+     "Choose ",
+     [
+      "b",
+      {},
+      "Arrange Windows"
+     ],
+     " from the View menu in the Stripes look. To find another open window, choose ",
+     [
+      "b",
+      {},
+      "Next Window"
+     ],
+     "."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "5"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 1"
+     ],
+     "Getting started"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Reading and writing messages",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p6",
+    "aria-label": "Reading and writing messages"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head chapter"
+     },
+     [
+      "span",
+      {
+       "class": "no"
+      },
+      "2"
+     ],
+     [
+      "h1",
+      {},
+      "Reading and writing messages"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "A board is a collection of messages on a subject. Anyone with permission to read the board can read its posts. Use your MailBox to write to one person."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Double-click Bulletin Boards on the Home Screen."
+     ],
+     [
+      "p",
+      {},
+      "Open the board you want to read. ",
+      [
+       "b",
+       {},
+       "Introduce Yourself"
+      ],
+      " is a place to say hello. The example below uses a practice board named Harbour Watch."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut cropped",
+       "style": {
+        "width": "662px",
+        "height": "247px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge Harbour Watch with a discussion selected and a preview on the right"
+      },
+      [
+       "img",
+       {
+        "alt": "Harbour Watch with a discussion selected and a preview on the right",
+        "src": "watch.png"
+       }
+      ]
+     ],
+     [
+      "figcaption",
+      {},
+      [
+       "b",
+       {},
+       "Reading a discussion."
+      ],
+      " The reply appears on the right, above the original message."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Click a subject to read the message."
+     ],
+     [
+      "p",
+      {},
+      "A wide window can show a ",
+      [
+       "b",
+       {},
+       "Preview"
+      ],
+      " alongside the list. If you don’t see the preview, double-click the message to open it in its own window."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "3"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Follow the discussion."
+     ],
+     [
+      "p",
+      {},
+      "With ",
+      [
+       "b",
+       {},
+       "By Thread"
+      ],
+      " selected, replies appear under the first message. Use the small triangle to close or open a discussion. Choose ",
+      [
+       "b",
+       {},
+       "View Entire History"
+      ],
+      " to read older replies."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/flag.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Finding unread messages"
+     ],
+     [
+      "p",
+      {},
+      "A flag marks unread items. Choose ",
+      [
+       "b",
+       {},
+       "Next Unread"
+      ],
+      " from the Bulletin Boards menu. To return to a message later, select it and choose ",
+      [
+       "b",
+       {},
+       "Mark Unread"
+      ],
+      " from the Message menu."
+     ]
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "6"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 2"
+     ],
+     "Reading and writing messages"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Replying on a board",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p7",
+    "aria-label": "Replying on a board"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/reply.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Replying on a board"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Who should receive your reply? Select the original message and open the Message menu. Choose one of the following commands."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "twocol",
+      "style": {
+       "grid-template-columns": "152px 1fr",
+       "gap": "36px"
+      }
+     },
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "figure",
+       {
+        "class": "scr"
+       },
+       [
+        "button",
+        {
+         "class": "cut",
+         "style": {
+          "width": "145px"
+         },
+         "type": "button",
+         "aria-label": "Enlarge The Message menu on a board"
+        },
+        [
+         "img",
+         {
+          "alt": "The Message menu on a board",
+          "src": "postmenu.png"
+         }
+        ]
+       ]
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "div",
+       {
+        "class": "sect"
+       },
+       [
+        "h2",
+        {},
+        "Reply to Board"
+       ],
+       [
+        "p",
+        {},
+        "Your reply joins the discussion. Everyone who can read that board can read the reply."
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "sect"
+       },
+       [
+        "h2",
+        {},
+        "Reply to Sender"
+       ],
+       [
+        "p",
+        {},
+        "The reply goes to the author’s MailBox. Check that only the author’s name appears in ",
+        [
+         "b",
+         {},
+         "To"
+        ],
+        "."
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "sect"
+       },
+       [
+        "h2",
+        {},
+        "Reply to All"
+       ],
+       [
+        "p",
+        {},
+        "Check the people and board listed in the new message before you send it. Remove any recipient you don’t want to include."
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "Important"
+     ],
+     "The ",
+     [
+      "b",
+      {},
+      "Reply"
+     ],
+     " box in a board preview posts to the discussion. The name above the box tells you whose post you are answering. For a private answer, choose ",
+     [
+      "b",
+      {},
+      "Reply to Sender"
+     ],
+     "."
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Starting a new discussion"
+     ],
+     [
+      "p",
+      {},
+      "Open the board or folder where the message belongs."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Choose New Message from the Message menu."
+     ],
+     [
+      "p",
+      {},
+      "Check the name in ",
+      [
+       "b",
+       {},
+       "To"
+      ],
+      ". A new discussion needs its own subject."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Type the subject and your message. Then click Send."
+     ],
+     [
+      "p",
+      {},
+      "Your subject appears in the list. In a moderated board, a person may have to approve the post before others can read it."
+     ]
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "7"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 2"
+     ],
+     "Reading and writing messages"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Writing a private message",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p8",
+    "aria-label": "Writing a private message"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/mail.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Writing a private message"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Your MailBox contains mail you receive, messages you send and unfinished drafts. To read a letter, double-click ",
+      [
+       "b",
+       {},
+       "MailBox"
+      ],
+      " on the Home Screen and double-click its subject."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Choose New Message with your MailBox open."
+     ],
+     [
+      "p",
+      {},
+      "You’ll find it in the Message menu. Enter the member’s nickname in ",
+      [
+       "b",
+       {},
+       "To"
+      ],
+      " and choose the name in the list. You can also use the ",
+      [
+       "b",
+       {},
+       "Directory…"
+      ],
+      " button."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "515px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge A private reply addressed to Mara Chen"
+      },
+      [
+       "img",
+       {
+        "alt": "A private reply addressed to Mara Chen",
+        "src": "compose.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "104.3px"
+       }
+      },
+      "Subject",
+      [
+       "i",
+       {
+        "style": {
+         "width": "37.8px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "133.7px"
+       }
+      },
+      "Recipient",
+      [
+       "i",
+       {
+        "style": {
+         "width": "37.8px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "222.9px"
+       }
+      },
+      "Message",
+      [
+       "i",
+       {
+        "style": {
+         "width": "80.1px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Fill in the subject and write your message."
+     ],
+     [
+      "p",
+      {},
+      "To include a file, click ",
+      [
+       "b",
+       {},
+       "Attach a File…"
+      ],
+      " and select the file. Wait for it to finish uploading. Check the recipients once more and click ",
+      [
+       "b",
+       {},
+       "Send"
+      ],
+      "."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/pencil.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Finishing a draft later"
+     ],
+     [
+      "p",
+      {},
+      "Choose ",
+      [
+       "b",
+       {},
+       "Keep Draft and Close"
+      ],
+      " from the Message menu. To finish the message, open the draft in your MailBox. If you see ",
+      [
+       "b",
+       {},
+       "Kept on this device"
+      ],
+      ", reconnect before switching computers."
+     ]
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "8"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 2"
+     ],
+     "Reading and writing messages"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Organizing your MailBox",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p9",
+    "aria-label": "Organizing your MailBox"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/history.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Organizing your MailBox"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "In your MailBox, the sender’s name identifies incoming mail. A line beginning with ",
+      [
+       "b",
+       {},
+       "To"
+      ],
+      " is a message you sent."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Filing a message"
+     ],
+     [
+      "p",
+      {},
+      "Choose ",
+      [
+       "b",
+       {},
+       "New Folder…"
+      ],
+      " from the File menu. Enter a name, choose where to put the folder under ",
+      [
+       "b",
+       {},
+       "Inside"
+      ],
+      " and click ",
+      [
+       "b",
+       {},
+       "Create"
+      ],
+      "."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Select a message in your MailBox."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Choose Move to Folder… from the Edit menu. Choose a folder and click Move."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "315px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge The Move to Folder dialog with Charts selected"
+      },
+      [
+       "img",
+       {
+        "alt": "The Move to Folder dialog with Charts selected",
+        "src": "move.png"
+       }
+      ]
+     ],
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "8px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/folder.png",
+        "alt": ""
+       }
+      ],
+      "Here the folder is called Charts."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Checking a delivery"
+     ],
+     [
+      "p",
+      {},
+      "Select a sent message and choose ",
+      [
+       "b",
+       {},
+       "History"
+      ],
+      " from the Message menu. ",
+      [
+       "b",
+       {},
+       "Delivered"
+      ],
+      " tells you the message reached the recipient’s MailBox. A separate entry records when the message was read."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "375px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge History of a letter sent by Alex Grant to Mara Chen"
+      },
+      [
+       "img",
+       {
+        "alt": "History of a letter sent by Alex Grant to Mara Chen",
+        "src": "history.png"
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Taking back mail"
+     ],
+     [
+      "p",
+      {},
+      "Select your sent message and choose ",
+      [
+       "b",
+       {},
+       "Unsend"
+      ],
+      " from the Message menu. Check the result for each person. A recipient who has already filed the message in a folder keeps that copy."
+     ]
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "9"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 2"
+     ],
+     "Reading and writing messages"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "People, files and events",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p10",
+    "aria-label": "People, files and events"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head chapter"
+     },
+     [
+      "span",
+      {
+       "class": "no"
+      },
+      "3"
+     ],
+     [
+      "h1",
+      {},
+      "People, files and events"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Use the Directory to look up a member by nickname. From a member’s profile you can write a letter or invite the person to chat."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "twocol",
+      "style": {
+       "grid-template-columns": "285px 1fr",
+       "gap": "23px"
+      }
+     },
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "figure",
+       {
+        "class": "scr"
+       },
+       [
+        "button",
+        {
+         "class": "cut cropped",
+         "style": {
+          "width": "285px",
+          "height": "144px"
+         },
+         "type": "button",
+         "aria-label": "Enlarge A search for Mara in the Directory"
+        },
+        [
+         "img",
+         {
+          "alt": "A search for Mara in the Directory",
+          "src": "directory.png"
+         }
+        ]
+       ]
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "div",
+       {
+        "class": "sect"
+       },
+       [
+        "h2",
+        {},
+        "Looking up a name"
+       ],
+       [
+        "p",
+        {},
+        "Double-click ",
+        [
+         "b",
+         {},
+         "Directory"
+        ],
+        " on the Home Screen. Choose ",
+        [
+         "b",
+         {},
+         "People"
+        ],
+        " and type part of a nickname in the Name box. Double-click the name to open the profile."
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/address.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Writing to a member"
+     ],
+     [
+      "p",
+      {},
+      "Click ",
+      [
+       "b",
+       {},
+       "Write"
+      ],
+      " in the profile. The BBS addresses a new message to that person. If you can’t find a name, the member may have chosen to stay out of the Directory."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Talking in Public Chat"
+     ],
+     [
+      "p",
+      {},
+      "Double-click ",
+      [
+       "b",
+       {},
+       "Public Chat"
+      ],
+      ". The Participants line tells you who is in the room. Type in the box at the bottom of the window and click ",
+      [
+       "b",
+       {},
+       "Send"
+      ],
+      ". Everyone in the room can read your line."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "381px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge Public Chat showing participants, conversation and the comment field"
+      },
+      [
+       "img",
+       {
+        "alt": "Public Chat showing participants, conversation and the comment field",
+        "src": "chat.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "34.0px"
+       }
+      },
+      "People in the room",
+      [
+       "i",
+       {
+        "style": {
+         "width": "35.5px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "198.5px"
+       }
+      },
+      "Type here.",
+      [
+       "i",
+       {
+        "style": {
+         "width": "38.6px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "Private chat"
+     ],
+     "Open the person’s profile and click ",
+     [
+      "b",
+      {},
+      "Invite…"
+     ],
+     ". The member must be online, show their presence and accept chat invitations. You can change these settings on ",
+     [
+      "a",
+      {
+       "href": "#manual-p15"
+      },
+      "page 15"
+     ],
+     "."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "10"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 3"
+     ],
+     "People, files and events"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Finding messages and files",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p11",
+    "aria-label": "Finding messages and files"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/search.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Finding messages and files"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Use Find when you remember a word in a message or the name of a file. Use the File Library when you want to browse the files members have shared."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Double-click Find on the Home Screen."
+     ],
+     [
+      "p",
+      {},
+      "Type a word or phrase in ",
+      [
+       "b",
+       {},
+       "Search for"
+      ],
+      ". If you opened Find inside a board, check the ",
+      [
+       "b",
+       {},
+       "Look in"
+      ],
+      " box before you search."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "388px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge The Find window with beacon as a search term"
+      },
+      [
+       "img",
+       {
+        "alt": "The Find window with beacon as a search term",
+        "src": "find.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "43.4px"
+       }
+      },
+      "Word to find",
+      [
+       "i",
+       {
+        "style": {
+         "width": "36.5px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "73.9px"
+       }
+      },
+      "Where to look",
+      [
+       "i",
+       {
+        "style": {
+         "width": "36.5px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Choose a location and click Search."
+     ],
+     [
+      "p",
+      {},
+      "Choose ",
+      [
+       "b",
+       {},
+       "Everywhere"
+      ],
+      " to look in all the places you can read. Select a result to see a preview. Double-click the result to open it. To narrow the search, add a second word."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/files.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Opening a shared file"
+     ],
+     [
+      "p",
+      {},
+      "Double-click ",
+      [
+       "b",
+       {},
+       "File Library"
+      ],
+      ". Click ",
+      [
+       "b",
+       {},
+       "View"
+      ],
+      " to open a picture, a sound or other supported file. A ZIP file downloads directly."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut cropped",
+       "style": {
+        "width": "518px",
+        "height": "165px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge The File Library with a sound recording and a View button"
+      },
+      [
+       "img",
+       {
+        "alt": "The File Library with a sound recording and a View button",
+        "src": "library.png"
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "To share a file"
+     ],
+     "Click ",
+     [
+      "b",
+      {},
+      "Add a file…"
+     ],
+     " if it’s available. Choose the file, enter a description and follow the prompts. A file may need approval before others can open it."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "11"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 3"
+     ],
+     "People, files and events"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Using the Calendar",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p12",
+    "aria-label": "Using the Calendar"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/calendar.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Using the Calendar"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Double-click ",
+      [
+       "b",
+       {},
+       "Calendar"
+      ],
+      " on the Home Screen. Click ",
+      [
+       "b",
+       {},
+       "Day"
+      ],
+      ", ",
+      [
+       "b",
+       {},
+       "Week"
+      ],
+      " or ",
+      [
+       "b",
+       {},
+       "Month"
+      ],
+      " to change the view. Click an event to see its details. Click ",
+      [
+       "b",
+       {},
+       "Today"
+      ],
+      " to return to today’s date."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "411px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge Day view with the Radio net appointment selected"
+      },
+      [
+       "img",
+       {
+        "alt": "Day view with the Radio net appointment selected",
+        "src": "day.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "74.5px"
+       }
+      },
+      "All-day event",
+      [
+       "i",
+       {
+        "style": {
+         "width": "30.9px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "102.3px"
+       }
+      },
+      "Appointment",
+      [
+       "i",
+       {
+        "style": {
+         "width": "30.9px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "212.2px"
+       }
+      },
+      "Details of the selected event",
+      [
+       "i",
+       {
+        "style": {
+         "width": "32.6px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Making an appointment"
+     ],
+     [
+      "p",
+      {},
+      "Click ",
+      [
+       "b",
+       {},
+       "New Event"
+      ],
+      " in the Calendar window. Check the time zone at the top of the form."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Enter a title, place and date."
+     ],
+     [
+      "p",
+      {},
+      "Set the start and end times. For an untimed event, select ",
+      [
+       "b",
+       {},
+       "All day"
+      ],
+      "."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Choose a calendar."
+     ],
+     [
+      "p",
+      {},
+      "Use ",
+      [
+       "b",
+       {},
+       "My calendar"
+      ],
+      " for your own appointments. An event on a board calendar is visible to everyone who can read that board."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "3"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "To invite someone, type a nickname in Invite."
+     ],
+     [
+      "p",
+      {},
+      "Choose the person from the list or type the full nickname and press Return. Click ",
+      [
+       "b",
+       {},
+       "Save"
+      ],
+      ". Each guest receives a message."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/new-event.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Answering an invitation"
+     ],
+     [
+      "p",
+      {},
+      "Open the invitation in your MailBox. ",
+      [
+       "b",
+       {},
+       "Accept"
+      ],
+      " adds the event to your calendar. ",
+      [
+       "b",
+       {},
+       "Maybe"
+      ],
+      " and ",
+      [
+       "b",
+       {},
+       "Decline"
+      ],
+      " send your answer without adding the event."
+     ]
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "12"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 3"
+     ],
+     "People, files and events"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Your own BBS",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p13",
+    "aria-label": "Your own BBS"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head chapter"
+     },
+     [
+      "span",
+      {
+       "class": "no"
+      },
+      "4"
+     ],
+     [
+      "h1",
+      {},
+      "Your own BBS"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "You can create one BBS. Give it a name and a welcome picture, then decide who can read its messages."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Choose Create My BBS… from the File menu."
+     ],
+     [
+      "p",
+      {},
+      "Type a name and a welcome. Pick an icon, colours and a poster. To use your own picture, click ",
+      [
+       "b",
+       {},
+       "Choose a Picture…"
+      ],
+      "."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "412px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge The Create My BBS window with Members who ask selected"
+      },
+      [
+       "img",
+       {
+        "alt": "The Create My BBS window with Members who ask selected",
+        "src": "create.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "31.5px"
+       }
+      },
+      "Name",
+      [
+       "i",
+       {
+        "style": {
+         "width": "34.7px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "53.0px"
+       }
+      },
+      "Welcome",
+      [
+       "i",
+       {
+        "style": {
+         "width": "34.7px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "187.3px"
+       }
+      },
+      "Who gets in",
+      [
+       "i",
+       {
+        "style": {
+         "width": "34.7px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Choose who gets in and click Create."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "main"
+     },
+     [
+      "table",
+      {
+       "class": "tabular"
+      },
+      [
+       "thead",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "th",
+         {
+          "style": {
+           "width": "36%"
+          }
+         },
+         "Choose"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "64%"
+          }
+         },
+         "What other members can do"
+        ]
+       ]
+      ],
+      [
+       "tbody",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "Every member"
+        ],
+        [
+         "td",
+         {},
+         "Read the posts and click Join to take part."
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "Members who ask"
+        ],
+        [
+         "td",
+         {},
+         "Ask you for permission to join."
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "People you invite"
+        ],
+        [
+         "td",
+         {},
+         "Only members you add can find and open this BBS."
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Joining someone else’s BBS"
+     ],
+     [
+      "p",
+      {},
+      "Open ",
+      [
+       "b",
+       {},
+       "Community"
+      ],
+      " on the Home Screen and double-click the name you want. Click ",
+      [
+       "b",
+       {},
+       "Join"
+      ],
+      " or ",
+      [
+       "b",
+       {},
+       "Ask to Join"
+      ],
+      ". Once you’re a member, use the icon on your Desktop. On a phone, look in Community."
+     ]
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "13"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 4"
+     ],
+     "Your own BBS"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Looking after your BBS",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p14",
+    "aria-label": "Looking after your BBS"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/home.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Looking after your BBS"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Choose ",
+      [
+       "b",
+       {},
+       "Open My BBS"
+      ],
+      " from the File menu to visit your BBS. Choose ",
+      [
+       "b",
+       {},
+       "Customize My BBS…"
+      ],
+      " to change its appearance, make folders or answer requests."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Answering a request"
+     ],
+     [
+      "p",
+      {},
+      "Click ",
+      [
+       "b",
+       {},
+       "Members"
+      ],
+      ". Under Requests, find the person’s nickname and click ",
+      [
+       "b",
+       {},
+       "Let In"
+      ],
+      " or ",
+      [
+       "b",
+       {},
+       "Decline"
+      ],
+      ". Choose ",
+      [
+       "b",
+       {},
+       "Members and Roles…"
+      ],
+      " to add people or change what a member can do."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut cropped",
+       "style": {
+        "width": "518px",
+        "height": "154px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge A request from Jon Bell with Let In and Decline buttons"
+      },
+      [
+       "img",
+       {
+        "alt": "A request from Jon Bell with Let In and Decline buttons",
+        "src": "members.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "58.5px"
+       }
+      },
+      "Admission settings",
+      [
+       "i",
+       {
+        "style": {
+         "width": "36.9px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/new-folder.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Adding a folder"
+     ],
+     [
+      "p",
+      {},
+      "Click ",
+      [
+       "b",
+       {},
+       "Folders"
+      ],
+      ", then ",
+      [
+       "b",
+       {},
+       "New Folder"
+      ],
+      ". Type a name. For a folder at the top level, set ",
+      [
+       "b",
+       {},
+       "Inside"
+      ],
+      " to ",
+      [
+       "b",
+       {},
+       "First window"
+      ],
+      ". Click ",
+      [
+       "b",
+       {},
+       "Add Folder"
+      ],
+      ". Open the folder before starting a discussion there."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "twocol",
+      "style": {
+       "grid-template-columns": "299px 1fr",
+       "gap": "23px"
+      }
+     },
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "figure",
+       {
+        "class": "scr"
+       },
+       [
+        "button",
+        {
+         "class": "cut",
+         "style": {
+          "width": "299px"
+         },
+         "type": "button",
+         "aria-label": "Enlarge New Announcement with the subject and text entered"
+        },
+        [
+         "img",
+         {
+          "alt": "New Announcement with the subject and text entered",
+          "src": "announce.png"
+         }
+        ]
+       ]
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "div",
+       {
+        "class": "sect"
+       },
+       [
+        "h2",
+        {},
+        "Posting an announcement"
+       ],
+       [
+        "p",
+        {},
+        "Return to your BBS window. Choose ",
+        [
+         "b",
+         {},
+         "New Announcement…"
+        ],
+        " from the Bulletin Boards menu. Type a subject and text, then click ",
+        [
+         "b",
+         {},
+         "Post"
+        ],
+        "."
+       ],
+       [
+        "p",
+        {},
+        "Members see the newest announcement in the welcome window. Older ones appear at the bottom of the first window."
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "To change the welcome"
+     ],
+     "Open ",
+     [
+      "b",
+      {},
+      "Customize My BBS…"
+     ],
+     ", click ",
+     [
+      "b",
+      {},
+      "Look"
+     ],
+     ", make your changes and click ",
+     [
+      "b",
+      {},
+      "Save"
+     ],
+     "."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "14"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 4"
+     ],
+     "Your own BBS"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Settings and devices",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p15",
+    "aria-label": "Settings and devices"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head chapter"
+     },
+     [
+      "span",
+      {
+       "class": "no"
+      },
+      "5"
+     ],
+     [
+      "h1",
+      {},
+      "Settings and devices"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Choose ",
+      [
+       "b",
+       {},
+       "Settings"
+      ],
+      " from the Service menu to change the way windows look and decide what other members can see about you."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "twocol",
+      "style": {
+       "grid-template-columns": "328px 1fr",
+       "gap": "23px"
+      }
+     },
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "figure",
+       {
+        "class": "scr"
+       },
+       [
+        "button",
+        {
+         "class": "cut",
+         "style": {
+          "width": "328px"
+         },
+         "type": "button",
+         "aria-label": "Enlarge The Settings window with the Stripes look selected"
+        },
+        [
+         "img",
+         {
+          "alt": "The Settings window with the Stripes look selected",
+          "src": "settings.png"
+         }
+        ]
+       ]
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "stack"
+      },
+      [
+       "div",
+       {
+        "class": "sect"
+       },
+       [
+        "h2",
+        {},
+        "Windows and icons"
+       ],
+       [
+        "p",
+        {},
+        "Use ",
+        [
+         "b",
+         {},
+         "Icons"
+        ],
+        " to change the pictures on the Home Screen. Use ",
+        [
+         "b",
+         {},
+         "Look"
+        ],
+        " to change the windows and menus."
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "sect"
+       },
+       [
+        "h2",
+        {},
+        "Opening with one click"
+       ],
+       [
+        "p",
+        {},
+        "Select ",
+        [
+         "b",
+         {},
+         "Open icons and rows with one click"
+        ],
+        " if you prefer to click once instead of twice."
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Managing your privacy"
+     ],
+     [
+      "p",
+      {},
+      "Click ",
+      [
+       "b",
+       {},
+       "More settings…"
+      ],
+      ". You can adjust the text size and time zone here. The following choices affect what other members see."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "main"
+     },
+     [
+      "table",
+      {
+       "class": "tabular"
+      },
+      [
+       "thead",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "th",
+         {
+          "style": {
+           "width": "42%"
+          }
+         },
+         "Setting"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "58%"
+          }
+         },
+         "What it does"
+        ]
+       ]
+      ],
+      [
+       "tbody",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "List me in the Directory"
+        ],
+        [
+         "td",
+         {},
+         "Other members can find your nickname."
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "Show when I am online"
+        ],
+        [
+         "td",
+         {},
+         "Members can see when you are on the board."
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "Let members invite me to a private chat"
+        ],
+        [
+         "td",
+         {},
+         "Members can send a chat invitation when you also show that you are online."
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Saving your changes"
+     ],
+     [
+      "p",
+      {},
+      "Click ",
+      [
+       "b",
+       {},
+       "Save"
+      ],
+      ". To change your nickname or the description people see when they open your name, choose ",
+      [
+       "b",
+       {},
+       "My Profile"
+      ],
+      " from the Service menu."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "When you finish"
+     ],
+     "Choose ",
+     [
+      "b",
+      {},
+      "Sign Out"
+     ],
+     " from the File menu. To review your other devices, choose ",
+     [
+      "b",
+      {},
+      "Session Status"
+     ],
+     " from the Service menu."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "15"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 5"
+     ],
+     "Settings and devices"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Using the BBS on a phone",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p16",
+    "aria-label": "Using the BBS on a phone"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/board.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Using the BBS on a phone"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Tap an icon or row once to open it. Tap ",
+      [
+       "b",
+       {},
+       "Back"
+      ],
+      " to return to the last window. Tap ",
+      [
+       "b",
+       {},
+       "Menu"
+      ],
+      " to see the commands for this window."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "twocol",
+      "style": {
+       "grid-template-columns": "1fr 1fr 1fr",
+       "gap": "18px"
+      }
+     },
+     [
+      "figure",
+      {
+       "class": "scr"
+      },
+      [
+       "button",
+       {
+        "class": "cut cropped",
+        "style": {
+         "width": "204px",
+         "height": "382px"
+        },
+        "type": "button",
+        "aria-label": "Enlarge The phone Home Screen"
+       },
+       [
+        "img",
+        {
+         "alt": "The phone Home Screen",
+         "src": "mobile.png"
+        }
+       ]
+      ],
+      [
+       "figcaption",
+       {},
+       [
+        "b",
+        {},
+        "1"
+       ],
+       "   Tap Bulletin Boards."
+      ]
+     ],
+     [
+      "figure",
+      {
+       "class": "scr"
+      },
+      [
+       "button",
+       {
+        "class": "cut cropped",
+        "style": {
+         "width": "204px",
+         "height": "382px"
+        },
+        "type": "button",
+        "aria-label": "Enlarge Bulletin Boards on a phone"
+       },
+       [
+        "img",
+        {
+         "alt": "Bulletin Boards on a phone",
+         "src": "phoneconf.png"
+        }
+       ]
+      ],
+      [
+       "figcaption",
+       {},
+       [
+        "b",
+        {},
+        "2"
+       ],
+       "   Open a board."
+      ]
+     ],
+     [
+      "figure",
+      {
+       "class": "scr"
+      },
+      [
+       "button",
+       {
+        "class": "cut cropped",
+        "style": {
+         "width": "204px",
+         "height": "382px"
+        },
+        "type": "button",
+        "aria-label": "Enlarge Reading a message on a phone"
+       },
+       [
+        "img",
+        {
+         "alt": "Reading a message on a phone",
+         "src": "phonepost.png"
+        }
+       ]
+      ],
+      [
+       "figcaption",
+       {},
+       [
+        "b",
+        {},
+        "3"
+       ],
+       "   Open a subject."
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Replying from a phone"
+     ],
+     [
+      "p",
+      {},
+      "With a message open, tap ",
+      [
+       "b",
+       {},
+       "Menu"
+      ],
+      ". Under Message, tap ",
+      [
+       "b",
+       {},
+       "Reply to Board"
+      ],
+      " for a group reply or ",
+      [
+       "b",
+       {},
+       "Reply to Sender"
+      ],
+      " for private mail. Check the name in ",
+      [
+       "b",
+       {},
+       "To"
+      ],
+      ", type your answer and tap ",
+      [
+       "b",
+       {},
+       "Send"
+      ],
+      "."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Finding a BBS you joined"
+     ],
+     [
+      "p",
+      {},
+      "Open ",
+      [
+       "b",
+       {},
+       "Community"
+      ],
+      " on the Home Screen and tap its name. Desktop shortcuts appear only on a computer."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "To create your own BBS"
+     ],
+     "Tap ",
+     [
+      "b",
+      {},
+      "Menu"
+     ],
+     " and choose ",
+     [
+      "b",
+      {},
+      "Create My BBS…"
+     ],
+     " under File. See ",
+     [
+      "a",
+      {
+       "href": "#manual-p13"
+      },
+      "page 13"
+     ],
+     "."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "16"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 5"
+     ],
+     "Settings and devices"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Help and reference",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p17",
+    "aria-label": "Help and reference"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head chapter"
+     },
+     [
+      "span",
+      {
+       "class": "no"
+      },
+      "6"
+     ],
+     [
+      "h1",
+      {},
+      "Help and reference"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "If the connection breaks while you’re writing, open the Offline window to check for mail waiting on this device."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/offline.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "Working offline"
+     ],
+     [
+      "p",
+      {},
+      "Choose ",
+      [
+       "b",
+       {},
+       "Offline"
+      ],
+      " from the Service menu. To disconnect deliberately, click ",
+      [
+       "b",
+       {},
+       "Work Offline"
+      ],
+      ". You can keep reading messages that are already open and write replies."
+     ]
+    ],
+    [
+     "figure",
+     {
+      "class": "scr"
+     },
+     [
+      "button",
+      {
+       "class": "cut",
+       "style": {
+        "width": "418px"
+       },
+       "type": "button",
+       "aria-label": "Enlarge Offline window with a reply waiting to be sent"
+      },
+      [
+       "img",
+       {
+        "alt": "Offline window with a reply waiting to be sent",
+        "src": "queued.png"
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "65.0px"
+       }
+      },
+      "Connection",
+      [
+       "i",
+       {
+        "style": {
+         "width": "39.4px"
+        }
+       }
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "pin",
+       "style": {
+        "top": "163.3px"
+       }
+      },
+      "Reply waiting to be sent",
+      [
+       "i",
+       {
+        "style": {
+         "width": "43.1px"
+        }
+       }
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "1"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "When you’re ready to reconnect, open Offline again."
+     ],
+     [
+      "p",
+      {},
+      "If you chose to work offline, click ",
+      [
+       "b",
+       {},
+       "Connect and send"
+      ],
+      ". If the connection failed, use ",
+      [
+       "b",
+       {},
+       "Try the connection"
+      ],
+      " when it appears."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "step"
+     },
+     [
+      "span",
+      {
+       "class": "n"
+      },
+      "2"
+     ],
+     [
+      "span",
+      {
+       "class": "dir"
+      },
+      "Check the list of waiting messages."
+     ],
+     [
+      "p",
+      {},
+      "If a message comes back, select it and click ",
+      [
+       "b",
+       {},
+       "Open the message"
+      ],
+      ". The draft keeps your text. Correct the problem and send the message again."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Checking that mail arrived"
+     ],
+     [
+      "p",
+      {},
+      "Select the sent message in ",
+      [
+       "b",
+       {},
+       "MailBox"
+      ],
+      ". Choose ",
+      [
+       "b",
+       {},
+       "History"
+      ],
+      " from the Message menu and look for ",
+      [
+       "b",
+       {},
+       "Delivered"
+      ],
+      ". ",
+      [
+       "a",
+       {
+        "href": "#manual-p9"
+       },
+       "See page 9."
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "Before signing out"
+     ],
+     "Send any mail waiting on this device. Signing out deletes unsent messages and drafts saved only on this device."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "17"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 6"
+     ],
+     "Help and reference"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Solving common problems",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p18",
+    "aria-label": "Solving common problems"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/help.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Solving common problems"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/magic-email.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "The sign-in email hasn’t arrived"
+     ],
+     [
+      "p",
+      {},
+      "Check the address in the sign-in window. Look in your spam folder. If the address is wrong, choose ",
+      [
+       "b",
+       {},
+       "Use another address"
+      ],
+      ". You can request a new email from the same window."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "A command is dimmed"
+     ],
+     [
+      "p",
+      {},
+      "Click the window you want to work in, then select an item. Some commands need a message or a folder selected. If you’re reading as a guest, sign in to write. Each board also has its own permissions."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "You can’t find a message"
+     ],
+     [
+      "p",
+      {},
+      "Clear the ",
+      [
+       "b",
+       {},
+       "Filter"
+      ],
+      " box. If the discussion is closed, click its triangle. In ",
+      [
+       "b",
+       {},
+       "Find"
+      ],
+      ", choose ",
+      [
+       "b",
+       {},
+       "Everywhere"
+      ],
+      " and try a word from the subject. If you moved a letter, look in your MailBox folders."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "You sent a letter to the wrong person"
+     ],
+     [
+      "p",
+      {},
+      "Select your sent copy and choose ",
+      [
+       "b",
+       {},
+       "Unsend"
+      ],
+      " from the Message menu. Read the result for each recipient. A filed copy stays with the recipient. ",
+      [
+       "a",
+       {
+        "href": "#manual-p9"
+       },
+       "See page 9."
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "A window is hard to reach"
+     ],
+     [
+      "p",
+      {},
+      "In the Stripes look, choose ",
+      [
+       "b",
+       {},
+       "Arrange Windows"
+      ],
+      " from View. You can also open ",
+      [
+       "b",
+       {},
+       "Settings"
+      ],
+      " from the Service menu and click ",
+      [
+       "b",
+       {},
+       "Restore window positions"
+      ],
+      "."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "aside",
+      {
+       "class": "margin",
+       "style": {
+        "top": "0px"
+       }
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/help.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h2",
+      {},
+      "You need to report a problem"
+     ],
+     [
+      "p",
+      {},
+      "For help using the BBS, choose ",
+      [
+       "b",
+       {},
+       "Support"
+      ],
+      " from the Help menu. Leave personal information out of a public post."
+     ],
+     [
+      "p",
+      {},
+      "To report a particular message, select it and choose ",
+      [
+       "b",
+       {},
+       "Report…"
+      ],
+      " from the Message menu. Choose ",
+      [
+       "b",
+       {},
+       "My Reports"
+      ],
+      " from Service to follow the report."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "To stop contact from a member"
+     ],
+     "Open the member’s profile and click ",
+     [
+      "b",
+      {},
+      "Block"
+     ],
+     ". To review the list, choose ",
+     [
+      "b",
+      {},
+      "Blocked People"
+     ],
+     " from Service."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "18"
+    ],
+    [
+     "span",
+     {},
+     [
+      "strong",
+      {},
+      "Chapter 6"
+     ],
+     "Help and reference"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Keyboard shortcuts",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p19",
+    "aria-label": "Keyboard shortcuts"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "div",
+      {
+       "class": "symbol"
+      },
+      [
+       "img",
+       {
+        "src": "/icons/workshop/book.png",
+        "alt": ""
+       }
+      ]
+     ],
+     [
+      "h1",
+      {},
+      "Keyboard shortcuts"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "intro"
+     },
+     [
+      "p",
+      {},
+      "Press a letter by itself, without Command or Control. If you’re typing in a text box, click outside it first."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "main"
+     },
+     [
+      "h2",
+      {},
+      "Opening windows and menus"
+     ],
+     [
+      "table",
+      {
+       "class": "tabular"
+      },
+      [
+       "thead",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "th",
+         {
+          "style": {
+           "width": "12%"
+          }
+         },
+         "Key"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "38%"
+          }
+         },
+         "Window"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "12%"
+          }
+         },
+         "Key"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "38%"
+          }
+         },
+         "Window"
+        ]
+       ]
+      ],
+      [
+       "tbody",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "D"
+        ],
+        [
+         "td",
+         {},
+         "Home Screen"
+        ],
+        [
+         "td",
+         {},
+         "M"
+        ],
+        [
+         "td",
+         {},
+         "MailBox"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "B"
+        ],
+        [
+         "td",
+         {},
+         "Bulletin Boards"
+        ],
+        [
+         "td",
+         {},
+         "L"
+        ],
+        [
+         "td",
+         {},
+         "Directory"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "F"
+        ],
+        [
+         "td",
+         {},
+         "Find"
+        ],
+        [
+         "td",
+         {},
+         "C"
+        ],
+        [
+         "td",
+         {},
+         "Public Chat"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "Y"
+        ],
+        [
+         "td",
+         {},
+         "Calendar"
+        ],
+        [
+         "td",
+         {},
+         "A"
+        ],
+        [
+         "td",
+         {},
+         "Go to the Menus"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "main"
+     },
+     [
+      "h2",
+      {},
+      "Reading and writing"
+     ],
+     [
+      "table",
+      {
+       "class": "tabular"
+      },
+      [
+       "thead",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "th",
+         {
+          "style": {
+           "width": "12%"
+          }
+         },
+         "Key"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "38%"
+          }
+         },
+         "Command"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "12%"
+          }
+         },
+         "Key"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "38%"
+          }
+         },
+         "Command"
+        ]
+       ]
+      ],
+      [
+       "tbody",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "N"
+        ],
+        [
+         "td",
+         {},
+         "New Message"
+        ],
+        [
+         "td",
+         {},
+         "R"
+        ],
+        [
+         "td",
+         {},
+         "Reply"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "E"
+        ],
+        [
+         "td",
+         {},
+         "Send"
+        ],
+        [
+         "td",
+         {},
+         "K"
+        ],
+        [
+         "td",
+         {},
+         "Mark Unread"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "U"
+        ],
+        [
+         "td",
+         {},
+         "Next Unread"
+        ],
+        [
+         "td",
+         {},
+         "H"
+        ],
+        [
+         "td",
+         {},
+         "History"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "P"
+        ],
+        [
+         "td",
+         {},
+         "Previous in Thread"
+        ],
+        [
+         "td",
+         {},
+         "T"
+        ],
+        [
+         "td",
+         {},
+         "Next in Thread"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "main"
+     },
+     [
+      "h2",
+      {},
+      "Working with windows"
+     ],
+     [
+      "table",
+      {
+       "class": "tabular"
+      },
+      [
+       "thead",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "th",
+         {
+          "style": {
+           "width": "12%"
+          }
+         },
+         "Key"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "38%"
+          }
+         },
+         "Command"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "12%"
+          }
+         },
+         "Key"
+        ],
+        [
+         "th",
+         {
+          "style": {
+           "width": "38%"
+          }
+         },
+         "Command"
+        ]
+       ]
+      ],
+      [
+       "tbody",
+       {},
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "O"
+        ],
+        [
+         "td",
+         {},
+         "Open"
+        ],
+        [
+         "td",
+         {},
+         "W"
+        ],
+        [
+         "td",
+         {},
+         "Close Window"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "G"
+        ],
+        [
+         "td",
+         {},
+         "Next Window"
+        ],
+        [
+         "td",
+         {},
+         "Z"
+        ],
+        [
+         "td",
+         {},
+         "Zoom Window"
+        ]
+       ],
+       [
+        "tr",
+        {},
+        [
+         "td",
+         {},
+         "V"
+        ],
+        [
+         "td",
+         {},
+         "Move Window"
+        ],
+        [
+         "td",
+         {},
+         "X"
+        ],
+        [
+         "td",
+         {},
+         "Resize Window"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "sect"
+     },
+     [
+      "h2",
+      {},
+      "Turning letter shortcuts on or off"
+     ],
+     [
+      "p",
+      {},
+      "Choose ",
+      [
+       "b",
+       {},
+       "Letter Shortcuts"
+      ],
+      " from the View menu. You can also open ",
+      [
+       "b",
+       {},
+       "Help"
+      ],
+      " and use the checkbox above the keyboard list."
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "notebox"
+     },
+     [
+      "span",
+      {
+       "class": "what"
+      },
+      "Before using Reply"
+     ],
+     "On a board, ",
+     [
+      "b",
+      {},
+      "R"
+     ],
+     " replies to the discussion. Use ",
+     [
+      "b",
+      {},
+      "Reply to Sender"
+     ],
+     " in the Message menu to write to the author alone."
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot odd"
+    },
+    [
+     "b",
+     {},
+     "19"
+    ],
+    [
+     "span",
+     {},
+     "Keyboard shortcuts"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ },
+ {
+  "title": "Index",
+  "page": [
+   "section",
+   {
+    "class": "page",
+    "id": "manual-p20",
+    "aria-label": "Index"
+   },
+   [
+    "article",
+    {
+     "class": "sheet"
+    },
+    [
+     "header",
+     {
+      "class": "head"
+     },
+     [
+      "h1",
+      {},
+      "Index"
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "indexgrid"
+     },
+     [
+      "div",
+      {
+       "class": "indexcol"
+      },
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "A"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p3"
+        },
+        [
+         "span",
+         {},
+         "Account, opening"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "3"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p14"
+        },
+        [
+         "span",
+         {},
+         "Announcements"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "14"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p8"
+        },
+        [
+         "span",
+         {},
+         "Attachments"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "8"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "B"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p13"
+        },
+        [
+         "span",
+         {},
+         "BBS, creating or joining"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "13"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p18"
+        },
+        [
+         "span",
+         {},
+         "Blocking a member"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "18"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p6"
+        },
+        [
+         "span",
+         {},
+         "Bulletin Boards"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "6"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "C"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p12"
+        },
+        [
+         "span",
+         {},
+         "Calendar"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "12"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p10"
+        },
+        [
+         "span",
+         {},
+         "Chat, public and private"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "10"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p17"
+        },
+        [
+         "span",
+         {},
+         "Connect and send"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "17"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "D"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p5"
+        },
+        [
+         "span",
+         {},
+         "Desktop shortcuts"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "5"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p10"
+        },
+        [
+         "span",
+         {},
+         "Directory"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "10"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p11"
+        },
+        [
+         "span",
+         {},
+         "Downloads"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "11"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p8"
+        },
+        [
+         "span",
+         {},
+         "Drafts"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "8"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "E"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p3"
+        },
+        [
+         "span",
+         {},
+         "Email link"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "3"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p12"
+        },
+        [
+         "span",
+         {},
+         "Events and invitations"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "12"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "F"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p11"
+        },
+        [
+         "span",
+         {},
+         "File Library"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "11"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p18"
+        },
+        [
+         "span",
+         {},
+         "Filter"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "18"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p11"
+        },
+        [
+         "span",
+         {},
+         "Find"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "11"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p14"
+        },
+        [
+         "span",
+         {},
+         "Folders in a BBS"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "14"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p9"
+        },
+        [
+         "span",
+         {},
+         "Folders in MailBox"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "9"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "G"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p3"
+        },
+        [
+         "span",
+         {},
+         "Guest access"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "3"
+        ]
+       ]
+      ]
+     ],
+     [
+      "div",
+      {
+       "class": "indexcol"
+      },
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "H"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p18"
+        },
+        [
+         "span",
+         {},
+         "Help"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "18"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p9"
+        },
+        [
+         "span",
+         {},
+         "History of a message"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "9"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p4"
+        },
+        [
+         "span",
+         {},
+         "Home Screen"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "4"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "I–K"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p4"
+        },
+        [
+         "span",
+         {},
+         "Icons"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "4"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p10"
+        },
+        [
+         "span",
+         {},
+         "Invitations to chat"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "10"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p19"
+        },
+        [
+         "span",
+         {},
+         "Keyboard shortcuts"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "19"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "M–N"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p8"
+        },
+        [
+         "span",
+         {},
+         "MailBox"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "8"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p14"
+        },
+        [
+         "span",
+         {},
+         "Members and roles"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "14"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p8"
+        },
+        [
+         "span",
+         {},
+         "Messages, sending"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "8"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p7"
+        },
+        [
+         "span",
+         {},
+         "New discussion"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "7"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p3"
+        },
+        [
+         "span",
+         {},
+         "Nickname"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "3"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "O–P"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p17"
+        },
+        [
+         "span",
+         {},
+         "Offline mail"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "17"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p16"
+        },
+        [
+         "span",
+         {},
+         "Phone"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "16"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p15"
+        },
+        [
+         "span",
+         {},
+         "Privacy settings"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "15"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p8"
+        },
+        [
+         "span",
+         {},
+         "Private mail"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "8"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "R"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p7"
+        },
+        [
+         "span",
+         {},
+         "Reply to Board"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "7"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p7"
+        },
+        [
+         "span",
+         {},
+         "Reply to Sender"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "7"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p18"
+        },
+        [
+         "span",
+         {},
+         "Reporting a message"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "18"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "S–T"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p11"
+        },
+        [
+         "span",
+         {},
+         "Searching"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "11"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p15"
+        },
+        [
+         "span",
+         {},
+         "Settings"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "15"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p15"
+        },
+        [
+         "span",
+         {},
+         "Sign out"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "15"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p6"
+        },
+        [
+         "span",
+         {},
+         "Threads"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "6"
+        ]
+       ]
+      ],
+      [
+       "div",
+       {
+        "class": "idx"
+       },
+       [
+        "h3",
+        {},
+        "U–W"
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p6"
+        },
+        [
+         "span",
+         {},
+         "Unread messages"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "6"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p9"
+        },
+        [
+         "span",
+         {},
+         "Unsend"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "9"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p4"
+        },
+        [
+         "span",
+         {},
+         "User Guide, opening"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "4"
+        ]
+       ],
+       [
+        "a",
+        {
+         "href": "#manual-p5"
+        },
+        [
+         "span",
+         {},
+         "Windows"
+        ],
+        " ",
+        [
+         "b",
+         {},
+         "5"
+        ]
+       ]
+      ]
+     ]
+    ],
+    [
+     "div",
+     {
+      "class": "copyright"
+     },
+     "Life and Logic BBS User Guide   •   Version 3   •   December 27, 2026       For members and guests"
+    ]
+   ],
+   [
+    "footer",
+    {
+     "class": "foot even"
+    },
+    [
+     "b",
+     {},
+     "20"
+    ],
+    [
+     "span",
+     {},
+     "Index"
+    ],
+    [
+     "span",
+     {
+      "class": "asidepage"
+     },
+     [
+      "a",
+      {
+       "href": "#manual-p2"
+      },
+      "Contents"
+     ]
+    ]
+   ]
+  ]
+ }
+]

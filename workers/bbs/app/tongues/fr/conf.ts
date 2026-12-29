@@ -1,0 +1,121 @@
+// follows: simple, quiet
+// The words of the boards in French.
+import type { Pack } from '../types';
+
+/** The page gives a figure that is already written. French keeps the singular for 0 and 1. */
+const few = (n: string): boolean => n === '0' || n === '1';
+const within = (n: number, hidden: boolean): string => (n < 2
+  ? `Le babillard qu’il contient monte d’un niveau.${hidden ? ' Il reste privé et les personnes qui s’y trouvent gardent leur place.' : ''}`
+  : `Les ${n} babillards qu’il contient montent d’un niveau.${hidden ? ' Ils restent privés et les personnes qui s’y trouvent gardent leur place.' : ''}`);
+
+export const conf: Pack['conf'] = {
+  ROLE: {
+    none: ['Aucun accès', 'ne trouve pas ce babillard'],
+    browser: ['Observateur', 'voit les titres'],
+    reader: ['Lecteur', 'lit et télécharge'],
+    contributor: ['Contributeur', 'lit et publie'],
+    approver: ['Approbateur', 'publie et approuve'],
+    moderator: ['Modérateur', 'retire aussi des messages'],
+    controller: ['Responsable', 'modifie aussi cette fenêtre'],
+  },
+  LIST: {
+    visitor: 'Visiteur', message: 'Message',
+    board: 'Babillard', who: 'Nom', size: 'Taille', subject: 'Objet', at: 'Date',
+    label: (name) => `Messages dans « ${name} »`, inside: (name) => `Babillards dans « ${name} »`,
+    unread: (n) => `${n} ${few(n) ? 'non lu' : 'non lus'}`, untitled: '(sans objet)',
+    waiting: 'en attente d’approbation', refused: 'refusé', removed: 'retiré', folded: 'D’une personne que vous avez bloquée',
+    toApprove: (n) => `${n} en attente d’approbation`,
+    waits: 'Ce message attend une approbation. Vous pourrez le lire ensuite.',
+    gone: 'Ce message a été retiré.', closed: 'Vous voyez les titres ici. Pour lire les messages, demandez ce droit à un responsable du babillard.',
+    sort: 'Trier', sortText: 'Choisissez l’ordre de la liste.', byThread: 'Par fil', byWho: 'Par nom', bySize: 'Par taille', bySubject: 'Par objet', byAt: 'Par date',
+    allRead: 'Tous les messages sont marqués comme lus.', markedRead: 'Marqué comme lu.', markedUnread: 'Marqué comme non lu.',
+    noneLeft: 'Vous avez tout lu ici.', again: 'Réessayer', loading: 'Ouverture des messages…',
+    noTitles: 'Il n’y a pas encore de messages ici. Vous en verrez les titres. Pour les lire, demandez ce droit à un responsable du babillard.',
+  },
+  TALK: {
+    byThread: 'Par fil', newest: 'Plus récents d’abord', oldest: 'Plus anciens d’abord', order: 'Ordre des discussions', refresh: 'Actualiser', preview: 'Aperçu', fresh: 'À jour.',
+    width: 'Largeur de l’aperçu',
+    answers: (n, count) => `(${n} ${count < 2 ? 'réponse' : 'réponses'})`, answer: 'réponse',
+    history: (n) => `Voir tout l’historique (${n})`, older: (n) => (n < 2 ? 'Afficher le précédent' : `Afficher ${n} plus anciens`), more: (n) => `Afficher ${n} de plus`,
+    choose: 'Choisissez un message pour le lire ici.', reading: 'Ouverture du message…', before: 'La conversation avant ce message', goTo: (when) => `Montrer ce message dans la liste, ${when}`,
+    reply: 'Répondre', replyTo: (name) => `Répondre à ${name}`, yours: (name) => `Votre réponse à ${name}`, send: 'Envoyer', cancel: 'Annuler',
+    files: (n) => (n < 2 ? `${n} fichier` : `${n} fichiers`),
+    ordered: 'Ordre de la liste',
+    orders: [['thread', 'Fils plus récents', 'Fils plus anciens'], ['at', 'Messages plus récents', 'Messages plus anciens'], ['who', 'Nom, de Z à A', 'Nom, de A à Z'],
+      ['subject', 'Objet, de Z à A', 'Objet, de A à Z'], ['size', 'Messages plus gros', 'Messages plus petits']],
+    unsent: 'Votre réponse n’est pas envoyée.', unsentText: 'Vous avez écrit une réponse dans cette fenêtre et elle n’est pas envoyée.', leave: 'Ne pas envoyer', stay: 'Revenir',
+  },
+  FILTER: {
+    name: 'Filtre', hint: 'Nom ou objet', clear: 'Effacer le filtre', found: 'Personnes et objets', people: 'Personnes', subjects: 'Objets', untitled: '(sans objet)',
+    offers: (n) => (n < 2 ? `${n} proposition. Utilisez les touches fléchées.` : `${n} propositions. Utilisez les touches fléchées.`),
+    choose: 'Choisissez une personne ou un objet.', none: 'Aucun message ne correspond à ce filtre.', looks: 'Recherche des messages…',
+    alone: 'Le BBS n’a pas répondu. Le filtre porte seulement sur les messages de cette fenêtre.',
+    matches: (n, all) => `${all} ${n < 2 ? 'résultat' : 'résultats'}`, messages: (n, all) => `${all} ${n < 2 ? 'message' : 'messages'}`,
+    of: (n, all) => `${n} sur ${all} ${few(all) ? 'message' : 'messages'}`, inThread: 'Montrer dans le fil', results: 'Retour aux résultats',
+  },
+  POST: {
+    pending: 'Ce message attend une approbation. Seuls son auteur et les personnes qui approuvent peuvent le lire.',
+    approve: 'Approuver', refuse: 'Refuser…', restore: 'Restaurer',
+    refused: (why) => (why ? `Ce message a été refusé. Motif : ${why}` : 'Ce message a été refusé.'),
+    removed: 'Message retiré', removedWhy: (why) => `Ce message a été retiré. Motif : ${why}`, removedPlain: 'Ce message a été retiré.',
+    canRestore: 'Vous pouvez le restaurer pendant 30 jours.',
+    reported: 'Ce message est fermé à la suite d’un signalement. Seuls son auteur et les modérateurs peuvent le lire ici.',
+    folded: (name) => `Vous avez bloqué ${name} et ce message est donc replié.`, show: 'Afficher le message',
+    last: 'C’est le dernier message du fil.', first: 'C’est le premier message du fil.',
+    signIn: 'Se connecter pour télécharger', noFiles: 'Les fichiers sont réservés aux membres. Ils restent fermés pendant la suspension de votre compte.',
+    approved: 'Le message est approuvé. Toutes les personnes qui lisent ici peuvent l’ouvrir.', restored: 'Le message a repris sa place.',
+    backWaiting: 'Le message est restauré. Il attend une approbation.',
+    backFolded: 'Le message est restauré. Il reste fermé à la suite d’un signalement.', onlyReads: 'Vous pouvez maintenant seulement lire ici et ce message reste donc retiré.',
+    gone: 'Le message est retiré.',
+    sentBack: 'Le message est refusé et son auteur a reçu votre motif.',
+    missing: 'Ce message n’existe pas ou il ne vous est pas ouvert.', openConference: 'Ouvrir le babillard',
+  },
+  REASON: {
+    several: (n) => (n < 2 ? `${n} message` : `${n} messages`), refuse: 'Refuser un message', remove: 'Retirer un message', label: 'Motif', title: 'Message',
+    refuseHint: 'L’auteur reçoit ce motif avec le texte.', removeHint: 'L’auteur reçoit ce motif et le journal du BBS le conserve.',
+    refuseIt: 'Refuser', removeIt: 'Retirer', cancel: 'Annuler', needed: 'Écrivez le motif. L’auteur le lira.',
+    own: 'Retirer votre message ?', ownText: 'Son texte quitte le BBS. S’il a des réponses, sa place reste avec les mots « Message retiré par son auteur ».', keep: 'Revenir',
+  },
+  ABOUT: {
+    title: (name) => `À propos • ${name}`, none: 'Ce babillard n’a pas encore de description.',
+    inside: 'Dans', messages: 'Messages', made: 'Création', by: 'par', you: 'Votre rôle', everyone: 'Membres', visitors: 'Visiteurs',
+    hidden: 'Privé : seules les personnes qui y ont une place peuvent le trouver.', supervised: 'Chaque nouveau message attend une approbation.',
+    closing: 'Quand un babillard devient privé, les visiteurs perdent leur accès. Un exploitant peut le leur redonner quand le babillard est ouvert de nouveau.',
+    change: 'Modifier…', access: 'Permissions', close: 'Fermer', save: 'Enregistrer', cancel: 'Annuler', saved: 'Les changements sont enregistrés.', top: 'Babillards',
+    around: 'Les changements sont enregistrés. Ce babillard reste privé tant que celui qui le contient est privé.',
+    drop: 'Supprimer ce babillard…', dropTitle: 'Supprimer ce babillard ?',
+    dropText: (name, inside, hidden) => `« ${name} », ses messages, ses fichiers et ses événements seront supprimés.${inside ? ` ${within(inside, hidden)}` : ''} Cette action est définitive.`,
+    dropIt: 'Supprimer', keep: 'Revenir', dropped: (name) => `« ${name} » est supprimé.`,
+  },
+  LEAVE: {
+    button: 'Quitter ce babillard…', title: 'Quitter ce babillard ?', leave: 'Quitter', keep: 'Annuler',
+    text: (name) => `Vous ne trouverez plus « ${name} ». Ses responsables verront votre départ.`, left: (name) => `Vous avez quitté « ${name} ».`,
+  },
+  NOTICE: {
+    title: 'Annonces', unread: (n) => (n < 2 ? `${n} non lue` : `${n} non lues`), new: 'Non lue', all: (n) => `Afficher les ${n}`,
+    head: 'Nouvelle annonce', under: (name) => `Elle paraît au bas de « ${name} » pour toutes les personnes qui lisent ce babillard.`,
+    home: (name) => `La plus récente paraît dans l’accueil de « ${name} ». Les autres sont au bas de sa première fenêtre.`,
+    subject: 'Objet', body: 'Texte', make: 'Publier', keep: 'Annuler', noSubject: 'Une annonce doit avoir un objet.', made: 'L’annonce est publiée.',
+    remove: 'Retirer', sure: 'Retirer cette annonce ?', removed: 'L’annonce est retirée.',
+  },
+  MAKE: {
+    title: 'Nouveau babillard', head: 'Nouveau babillard', under: 'Vous en serez responsable. Vous décidez qui peut le lire et qui peut y publier.',
+    name: 'Nom', about: 'Description', where: 'Dans', top: 'Babillards, au premier niveau',
+    hidden: 'Privé : seules les personnes que vous choisissez peuvent le trouver.', supervised: 'Chaque nouveau message attend une approbation.', library: 'C’est une bibliothèque de fichiers.',
+    make: 'Créer', cancel: 'Annuler', noName: 'Écrivez un nom pour le babillard.', taken: 'Un babillard porte déjà ce nom ici. Choisissez un autre nom.',
+    made: (name) => `« ${name} » est créé.`,
+  },
+  ACCESS: {
+    title: (name) => `Permissions • ${name}`, people: 'Personnes et rôles', name: 'Nom', access: 'Accès',
+    everyone: 'Tous les membres', visitors: 'Visiteurs', role: 'Accès', add: 'Ajouter…', who: 'Noms', write: 'Écrivez d’abord le nom d’un membre.',
+    onlyPeople: 'Seule une personne peut avoir un rôle. Retirez les babillards de la liste.',
+    save: 'Enregistrer', close: 'Fermer', back: 'Retour', saved: (name, role) => `${name} : ${role}. C’est enregistré.`, readOnly: 'Un responsable de ce babillard peut changer ces rôles.',
+    last: 'Un babillard a toujours un responsable. Donnez d’abord ce rôle à quelqu’un d’autre.', operator: 'Seul un exploitant peut ouvrir un babillard aux visiteurs.',
+    closed: 'Les visiteurs n’ont pas accès à un babillard privé.',
+    more: 'Afficher plus', shown: (n) => (few(n) ? `${n} personne est affichée.` : `${n} personnes sont affichées.`),
+    away: 'Hors de la liste : a l’accès de tous les membres', isAway: (name) => `${name} ne figure plus dans la liste. C’est enregistré.`,
+    self: 'Abandonner votre propre rôle ?', selfText: 'Vous ne pourrez plus modifier cette fenêtre. Un autre responsable peut vous redonner ce rôle.', giveUp: 'Abandonner', keep: 'Revenir',
+  },
+  RIGHTS: [['Voir les titres', 'list'], ['Ouvrir', 'read'], ['Publier', 'post'], ['Approuver', 'approve'], ['Gérer l’accès', 'rights']],
+  HAS: { yes: 'oui', no: 'non' },
+};

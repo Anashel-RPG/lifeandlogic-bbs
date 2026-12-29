@@ -1,0 +1,50 @@
+{
+  "hosts": [
+    "example.com"
+  ],
+  "accepted": {
+    "tables": {},
+    "error text": {},
+    "own address": {},
+    "owed work": {},
+    "pure rule": {},
+    "forgotten await": {},
+    "imports": {},
+    "long line": {},
+    "long file": {},
+    "no limit of time": {},
+    "own log line": {},
+    "module variable": {},
+    "error to the platform": {},
+    "door outside the table": {},
+    "unread input": {},
+    "own page header": {
+      "workers/bbs/src/policy.ts": {
+        "count": 2,
+        "why": "Our policy is stricter than the one of the library: no style written in the page, and no text ever becomes markup. The library has no setting for it.",
+        "until": "2027-06-30"
+      }
+    },
+    "other sites": {},
+    "own cipher": {},
+    "model in the code": {},
+    "words nobody found": {},
+    "vendor outside its file": {},
+    "clock in an object": {},
+    "object held shut": {},
+    "lines in memory": {},
+    "vendor key on a computer": {},
+    "delete by a variable": {},
+    "session in the page": {},
+    "script from outside": {},
+    "second address": {},
+    "version unknown": {},
+    "secret in a setting": {},
+    "neighbour with no class": {},
+    "person in a setting": {},
+    "tests": {},
+    "commands": {},
+    "library": {},
+    "copies (19)": {}
+  }
+}

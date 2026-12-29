@@ -1,0 +1,24 @@
+Life and Logic BBS
+Copyright (c) 2026 Life and Logic
+
+This is an independent project. It takes its inspiration from the message
+boards with windows of the 1990s, and from FirstClass among them. It contains
+no code, no picture, no font and no text of that program.
+
+FirstClass is a trademark of Open Text Corporation. Macintosh is a trademark
+of Apple Inc. Windows is a trademark of Microsoft Corporation. The names are
+used here to say where the inspiration comes from. Life and Logic BBS has no
+link with OpenText, Apple or Microsoft, and none of them has approved it.
+
+Discord and its mark belong to Discord Inc. The mark stands on the Desktop only
+to open the Discord server of whoever runs the board.
+
+The windows, the menus and the controls of the three looks are drawn with our
+own style sheets. No file of an operating system was copied.
+
+The code is under the MIT License (LICENSE). The pictures and the font are
+under CC BY 4.0 (LICENSE-ART). ART.md says who or what drew them.
+
+The tools that build and test the board are installed by npm from the list in
+package-lock.json, each one under its own license. None of them is in this
+repository.

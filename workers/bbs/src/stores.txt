@@ -1,0 +1,11 @@
+# What the shared pieces keep, for every area. The folder of each area has its own lines.
+Board.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Room.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Conference.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Directory.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Index.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Desk.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Person.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | until an erase | self
+PrintIndex.person | row | which member an address belongs to, by the print of the address | the sign-in | until an erase | prints
+Tries.tries/ | state | what is counted, with times and nothing else, under the print of a network or of an address, under the number of a member, or for everybody. The object empties itself | the counted doors | 31 days | stays: each count ends by itself, and a print or a number names nobody
+ll-bbs-copies/copies/<account>/<class>/<name>/ | copy | the copy of the night of each object | the operator, to bring an object back after a loss | 30 days | stays: it leaves by itself after 30 days

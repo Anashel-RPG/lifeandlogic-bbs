@@ -1,0 +1,15 @@
+Conference.about | record | what the conference is: its name, its description, its parent, who sees it, who made it. After its end, only that it ended | its readers, the board's tree | until an erase | conferences
+Conference.now | mark | the version of its lists, the last number given and how many posts can be read | the edge copies, the lobby | no end | stays: it names no person
+Conference.rights | record | the role of each member who has one of their own, and who gave it, until it is taken back | each act, the controllers | until an erase | conferences
+Conference.inside | mark | the conferences inside this one, until one leaves | the tree, the end of a conference | no end | stays: it names no person
+Conference.posts | record | the posts, with the marks of their files. The text leaves 30 days after a removal or a refusal, and at once when the conference ends | its readers | until an erase | conferences
+Conference.acts | row | what was done with each post, and by whom. It leaves with the text of the post | the History of a post | until an erase | conferences
+Conference.heads | row | whose names the board wrote in a post, over a message that was sent on. It leaves with the text of the post | the visit of an erase | until an erase | conferences
+Conference.taken | mark | the messages that their author took back before they arrived | the arrival of a post | until an erase | conferences
+Conference.entry:erased | mark | the number of an account that ended, with no name | the conference alone, so that nothing late writes the person again | no end | stays: a number that names nobody
+Conference.quotes:<member>:<post> | state | what somebody who left wrote in one discussion, while their words leave the quotes of the others. It leaves with the last page | the visit of an erase | until an erase | conferences
+Conference.owed | state | what the conference owes, until it is sent: the tree, the places on the Desktops, the search, the author, the log | the job of the outbox | until an erase | conferences
+Conference.ceiling/peak | mark | the busiest second of the day | the measure of the night | no end | stays: it names no person
+Conference.ceiling/said | mark | the last day when half of a ceiling was told | the measure of the night | no end | stays: it names no person
+Conference.asks | row | who asked to join the BBS of a member, until somebody answered or they changed their mind | those who run it, the copy of an account | until an erase | conferences
+Conference.notices | record | what the operators announced here, twenty at most, and who wrote it | its readers | until an erase | conferences

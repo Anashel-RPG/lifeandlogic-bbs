@@ -1,0 +1,102 @@
+{
+  "worker": "ll-bbs-seal",
+  "alias": "the seal of the names",
+  "company": "life-and-logic",
+  "live": false,
+  "purpose": "Seals an address, makes its print and sends its letters, for the board alone.",
+  "reason": "It holds a secret and a key that nobody else may read.",
+  "leak": "The secret that opens every sealed address, and the key of the mail service.",
+  "first": "Move the numbers of the names to a second secret when the first one is changed.",
+  "patterns": {
+    "new-worker": {
+      "state": "partly",
+      "at": "../../package.json:22",
+      "words": "\"deploy\": \"node publish.mjs\"",
+      "note": "The library has no version tag, so the folder was made by hand from the template.",
+      "move": "small"
+    },
+    "one-check": {
+      "state": "follows",
+      "at": "../../package.json:11",
+      "words": "\"check\": \"node hub-core/check/run.mjs\""
+    },
+    "worker-card": {
+      "state": "follows",
+      "at": "../../package.json:12",
+      "words": "\"card\": \"node hub-core/check/cards.mjs"
+    },
+    "library-version": {
+      "state": "partly",
+      "at": "../../package.json:8",
+      "words": "\"#hub-core/*\": \"./hub-core/*.ts\"",
+      "note": "Its files come from one commit of the library, each one with its print. No tag exists.",
+      "move": "small"
+    },
+    "one-gate": {
+      "state": "partly",
+      "at": "../../publish.mjs:2",
+      "words": "const checks = ['npm', 'run', 'check']",
+      "note": "One command of its own ships. The library's gate needs a tag.",
+      "move": "medium"
+    },
+    "runtime-tests": {
+      "state": "follows",
+      "at": "../../package.json:16",
+      "words": "node hub-core/check/bites.ts"
+    },
+    "sealed-person": {
+      "state": "follows",
+      "at": "src/index.ts:35",
+      "words": "export class Seal extends sealDoor(HOW, CALLERS)"
+    },
+    "caller-rights": {
+      "state": "follows",
+      "at": "src/index.ts:33",
+      "words": "'ll-bbs': { may: ['prints', 'seal', 'same', 'mask', 'again', 'send'] }"
+    },
+    "private-door": {
+      "state": "follows",
+      "at": "src/index.ts:36",
+      "words": "export default closed"
+    },
+    "own-secret": {
+      "state": "follows",
+      "at": "src/index.ts:28",
+      "words": "secretRing('ll-bbs-seal', { 1: env.NAMES_SECRET_1 }, 1)"
+    },
+    "sign-in-link": {
+      "state": "partly",
+      "at": "src/index.ts:13",
+      "words": "const email: Kind = { normal: addressOf",
+      "note": "It takes only the one form of an address. The board gives the links.",
+      "move": "small"
+    },
+    "checked-input": {
+      "state": "follows",
+      "at": "src/index.ts:18",
+      "words": "f.match('subject', "
+    },
+    "vendor-key": {
+      "state": "follows",
+      "at": "src/vendor/mail.ts:43",
+      "words": "await callVendor(service(env, heard), '/emails', init"
+    },
+    "practice-place": {
+      "state": "partly",
+      "at": "src/outside.ts:6",
+      "words": "if (STAND_IN) globalThis.fetch =",
+      "note": "One import of our own sends its calls to the stand-in. publish.mjs makes its practice settings.",
+      "move": "small"
+    },
+    "quiet-errors": {
+      "state": "follows",
+      "at": "src/index.ts:20",
+      "words": "throw new Refused('BAD_REQUEST', 'text')"
+    },
+    "log-lines": {
+      "state": "follows",
+      "at": "src/vendor/mail.ts:13",
+      "words": "words({ events: ['letter'], fields: ['quota'] })"
+    }
+  }
+}

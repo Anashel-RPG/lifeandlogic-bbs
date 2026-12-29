@@ -1,0 +1,116 @@
+{
+  "worker": "ll-bbs-telemetry",
+  "alias": "the listener of the board",
+  "company": "life-and-logic",
+  "live": false,
+  "purpose": "Counts what the board does, once each run is over, for the operator's page « Telemetry ».",
+  "reason": "The board waits for nothing and holds no count of itself.",
+  "leak": "How busy the board is. It holds no name, no address and no word of anybody.",
+  "first": "Nothing is waiting.",
+  "patterns": {
+    "new-worker": {
+      "state": "partly",
+      "at": "../../package.json:22",
+      "words": "\"deploy\": \"node publish.mjs\"",
+      "note": "The library has no version tag, so the folder was made by hand from the template.",
+      "move": "small"
+    },
+    "one-check": {
+      "state": "follows",
+      "at": "../../package.json:11",
+      "words": "\"check\": \"node hub-core/check/run.mjs\""
+    },
+    "worker-card": {
+      "state": "follows",
+      "at": "../../package.json:12",
+      "words": "\"card\": \"node hub-core/check/cards.mjs"
+    },
+    "library-version": {
+      "state": "partly",
+      "at": "../../package.json:8",
+      "words": "\"#hub-core/*\": \"./hub-core/*.ts\"",
+      "note": "Its files come from one commit of the library, each one with its print. No tag exists.",
+      "move": "small"
+    },
+    "one-gate": {
+      "state": "partly",
+      "at": "../../publish.mjs:2",
+      "words": "const checks = ['npm', 'run', 'check']",
+      "note": "One command of its own ships. The library's gate needs a tag.",
+      "move": "medium"
+    },
+    "runtime-tests": {
+      "state": "follows",
+      "at": "../../package.json:16",
+      "words": "node hub-core/check/bites.ts"
+    },
+    "object-base": {
+      "state": "follows",
+      "at": "src/counts.ts:22",
+      "words": "export class Counts extends BaseObject<Env>"
+    },
+    "numbered-steps": {
+      "state": "follows",
+      "at": "src/counts.ts:23",
+      "words": "static override readonly STEPS: readonly Step[]"
+    },
+    "judge-once": {
+      "state": "follows",
+      "at": "src/counts.ts:40",
+      "words": "return once(storage, id, () => {"
+    },
+    "caller-rights": {
+      "state": "follows",
+      "at": "src/index.ts:47",
+      "words": "export const CALLERS = { 'll-bbs': { may: ['view', 'night'] } }"
+    },
+    "private-door": {
+      "state": "follows",
+      "at": "src/index.ts:50",
+      "words": "export class Desk extends WorkerEntrypoint<Env>"
+    },
+    "checked-input": {
+      "state": "follows",
+      "at": "src/index.ts:64",
+      "words": "f.each('rows', (list, i) => rowIn(list.inside(i)))"
+    },
+    "quiet-errors": {
+      "state": "follows",
+      "at": "src/index.ts:55",
+      "words": "case 'requests': return unwrap(await counts.requests("
+    },
+    "log-lines": {
+      "state": "follows",
+      "at": "src/index.ts:29",
+      "words": "failed('STORE_FAILED', why, { object: 'Counts'"
+    },
+    "what-is-kept": {
+      "state": "partly",
+      "at": "src/counts.ts:114",
+      "words": "sql.exec('DELETE FROM versions WHERE last < ?', now - 2 * KEPT)",
+      "note": "stores.txt says how long each count stays. No erase comes here, because no row names anybody.",
+      "move": "small"
+    },
+    "practice-place": {
+      "state": "partly",
+      "at": "practice.json:2",
+      "words": "\"host\": \"bbs-next.example.com\"",
+      "note": "The settings of its practice place are made by our own release tool and by tools/practice.",
+      "move": "small"
+    }
+  },
+  "classes": {
+    "Counts": {
+      "kind": "counter",
+      "ceiling": {
+        "rows": 200000,
+        "bytes": 100000000,
+        "calls": 200,
+        "lines": 1,
+        "past": "A sum is tried three times, then lost: a hole in a graph.",
+        "proof": "computed",
+        "on": "2026-12-27"
+      }
+    }
+  }
+}

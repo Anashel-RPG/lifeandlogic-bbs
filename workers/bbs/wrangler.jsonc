@@ -1,0 +1,102 @@
+{
+  // The settings of an invented place. A release writes the real ones beside this file for a moment, and git ignores them.
+  "name": "ll-bbs",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-22",
+  "routes": [{ "pattern": "bbs.example.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "observability": {
+    "enabled": true,
+    "redact_query_string": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": false }
+  },
+  "vars": {
+    "HOSTS": "bbs.example.com",
+    "PAGE": "https://bbs.example.com/sign-in",
+    "BOARD": "Life and Logic BBS",
+    "RUN_BY": "Life and Logic",
+    "CONTACT": "https://bbs.example.com/contact",
+    "OPENING": "closed",
+    // The page of the portal where a member connects their agent, what people call it, and its page for new terms. The file of the place says them, with the binding PORTAL.
+    "PORTAL_PAGE": "",
+    "PORTAL_NAME": "",
+    "PORTAL_HOME": "",
+    // The number and the name of the member who writes to each new one. Empty: the board greets them itself.
+    "GREETER": "",
+    "GREETER_NAME": "",
+    // The invitation to a Discord server, as https://discord.gg/example. Empty: no icon stands on the Desktop.
+    "DISCORD": "",
+    "LOBBIES": 16,
+    "PATIENCE": 1,
+    "LIMITS": {
+      "doors": {
+        "ask-link": { "stranger": { "most": 30, "seconds": 3600 }, "all": { "most": 600, "seconds": 3600 }, "person": { "most": 30, "seconds": 3600 } },
+        "use-link": { "stranger": { "most": 60, "seconds": 3600 }, "all": { "most": 1000, "seconds": 3600 }, "person": { "most": 60, "seconds": 3600 } },
+        "join": { "person": { "most": 30, "seconds": 3600 } },
+        "send": { "person": { "most": 600, "seconds": 3600 } },
+        "say": { "person": { "most": 1000, "seconds": 600 } },
+        "make-room": { "person": { "most": 40, "seconds": 86400 } },
+        "make-conference": { "person": { "most": 40, "seconds": 86400 } },
+        "invite": { "person": { "most": 100, "seconds": 3600 } },
+        "upload": { "person": { "most": 600, "seconds": 3600 } },
+        "agent": { "person": { "most": 60, "seconds": 3600 } },
+        "vote": { "person": { "most": 600, "seconds": 3600 } },
+        "report": { "person": { "most": 60, "seconds": 86400 } },
+        "search": { "stranger": { "most": 1000, "seconds": 600 }, "all": { "most": 1000, "seconds": 60 }, "person": { "most": 600, "seconds": 3600 } },
+        "find": { "person": { "most": 1000, "seconds": 600 } }
+      },
+      "letters": 1000,
+      "posts": { "first": { "burst": 12, "seconds": 20 }, "after": { "burst": 30, "seconds": 10 } },
+      "correspondents": 10,
+      "talk": { "burst": 5, "seconds": 1 },
+      "file": 26214400,
+      "space": 104857600,
+      "fold": 3
+    },
+    "CEILINGS": {
+      "Conference": { "rows": 2000000, "bytes": 5000000000, "calls": 1000, "lines": 10000 },
+      "Room": { "rows": 1000000, "bytes": 1000000000, "calls": 1000, "lines": 500 },
+      "Board": { "rows": 100000, "bytes": 1000000000, "calls": 1000, "lines": 8000 },
+      "Directory": { "rows": 2000000, "bytes": 5000000000, "calls": 1000, "lines": 1 },
+      "Index": { "rows": 6000000, "bytes": 5000000000, "calls": 100, "lines": 1 },
+      "Desk": { "rows": 1000000, "bytes": 1000000000, "calls": 200, "lines": 50 }
+    }
+  },
+  "secrets": { "required": ["SESSION_SECRET_1", "OPERATORS"] },
+  "assets": { "directory": "./public", "binding": "ASSETS", "not_found_handling": "none",
+    // The files that our code sees first. The others are in assets/ and icons/, and the edge gives them alone. What is no file at all always comes to our code:
+    // with « /* » and exclusions, the edge would answer itself for a missing script, and a browser would keep that 404 for a year.
+    "run_worker_first": ["/", "/index", "/index.html", "/404", "/404.html", "/first.js", "/release.json", "/favicon.ico", "/apple-touch-icon.png", "/social.jpg", "/letter.jpg"] },
+  "services": [{ "binding": "SEAL", "service": "ll-bbs-seal", "entrypoint": "Seal", "props": { "caller": "ll-bbs" } }],
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "ll-bbs-files" }, { "binding": "COPIES", "bucket_name": "ll-bbs-copies" }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "PEOPLE", "class_name": "Person" },
+      { "name": "CONFERENCES", "class_name": "Conference" },
+      { "name": "ROOMS", "class_name": "Room" },
+      { "name": "BOARDS", "class_name": "Board" },
+      { "name": "DIRECTORIES", "class_name": "Directory" },
+      { "name": "INDEXES", "class_name": "Index" },
+      { "name": "DESKS", "class_name": "Desk" },
+      { "name": "ACCESSES", "class_name": "Access" },
+      { "name": "WATCHES", "class_name": "Watch" },
+      { "name": "PRINTS", "class_name": "PrintIndex" },
+      { "name": "TRIES", "class_name": "Tries" }
+    ]
+  },
+  "exports": {
+    "Person": { "type": "durable-object", "storage": "sqlite" },
+    "Conference": { "type": "durable-object", "storage": "sqlite" },
+    "Room": { "type": "durable-object", "storage": "sqlite" },
+    "Board": { "type": "durable-object", "storage": "sqlite" },
+    "Directory": { "type": "durable-object", "storage": "sqlite" },
+    "Index": { "type": "durable-object", "storage": "sqlite" },
+    "Desk": { "type": "durable-object", "storage": "sqlite" },
+    "Access": { "type": "durable-object", "storage": "sqlite" },
+    "Watch": { "type": "durable-object", "storage": "sqlite" },
+    "PrintIndex": { "type": "durable-object", "storage": "sqlite" },
+    "Tries": { "type": "durable-object", "storage": "sqlite" }
+  }
+}

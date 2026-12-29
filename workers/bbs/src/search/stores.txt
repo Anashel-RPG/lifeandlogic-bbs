@@ -1,0 +1,8 @@
+Index.places | row | which post holds the words of the same number: its conference, its number and its author's number, while the post can be read | the search | until an erase | words
+Index.words | view | the words of the posts that can be read, with no text to read back | the search | until an erase | words
+Index.sources | mark | the conferences whose words are here, and how far their posts were asked again | the job that builds the index | no end | stays: it names no person
+Index.owed | mark | empty: the index owes nothing to anybody | the job of the outbox | no end | stays: it names no person
+Index.joining | mark | that the pages of the index are being joined, so that removed words leave them | the job that joins them | no end | stays: it names no person
+Index.entry:erased | mark | the number of an account that ended, with no name | the index alone, so that a post that arrives late is not found | no end | stays: a number that names nobody
+Index.ceiling/peak | mark | the highest measure of the day, against the ceilings of the settings | the job that watches the ceilings | no end | stays: it names no person
+Index.ceiling/said | mark | the last ceiling that was told to the operator | the job that watches the ceilings | no end | stays: it names no person

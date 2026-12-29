@@ -1,0 +1,9 @@
+[
+  {"file": "workers/bbs/app/portal/rules.ts", "from": "|| file.id === now) && matches", "to": "|| false) && matches", "why": "the file on screen leaves its list at the moment of the vote", "test": "keeps the file on screen in the list of those without a vote"},
+  {"file": "workers/bbs/app/portal/rules.ts", "from": "mine && Object.hasOwn(mine, file.id) ? mine[file.id]! : null", "to": "mine?.[file.id] ?? null", "why": "a file with the name of a property reads as voted", "test": "reads the counts of a story and of an idea, and a file without a vote of this agent"},
+  {"file": "workers/bbs/app/portal/rules.ts", "from": "...shown.slice(0, Math.max(0, at)), ...files]", "to": "...files]", "why": "the next file jumps out of the list that the person filters", "test": "goes to the next file without a vote, from this one down, then from the top, then behind the filter"},
+  {"file": "workers/bbs/app/portal/rules.ts", "from": "/^https?:\\/\\//i.test(url) ? url : ''", "to": "url", "why": "a source of an idea runs code in the board", "test": "writes a length in minutes, and makes a link of a web address only"},
+  {"file": "workers/bbs/app/portal/rules.ts", "from": "marks.length === all.length ? marks[i]!", "to": "marks.length ? marks[i] ?? 0", "why": "the captions of a film stand on the wrong second", "test": "gives each sentence the second of its recording, or the length of its words without one"},
+  {"file": "workers/bbs/app/portal/rules.ts", "from": ".replace(/\\p{M}/gu, '')", "to": "", "why": "a person who types without accents finds nothing", "test": "finds the beginning of a word, with or without its accents, and the country in full"},
+  {"file": "workers/bbs/app/portal/rules.ts", "from": "    if (far >= near) continue;", "to": "    continue;", "why": "one pin covers another and cannot be pressed", "test": "steps two pins of one place apart, and keeps them inside"}
+]

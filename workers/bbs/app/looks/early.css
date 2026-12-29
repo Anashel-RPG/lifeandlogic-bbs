@@ -1,0 +1,15 @@
+/* follows: simple
+   Early: a teal desk, thick frames, a centred title, and one floating palette in the place of the tool bars. */
+#stage.early{--on-ground:white;--bar:#000089;background:#008080}
+/* The palette stands at the right, and the icons beside it. */
+.early #ground{right:80px}
+:where(.early) .window{padding:2px;border-width:2px}
+:where(.early) .title{border:1px solid #121212}
+:where(.early) .window:not(.active) .title{background:#fff;color:black}
+:where(.early) .title b{margin:auto}
+:where(.early) .titlebutton{width:19px;height:16px}
+:where(.early) .window .toolbar{display:none}
+:where(.early) :is(.content,.title){font-family:Arial,sans-serif}
+:where(.early) .tab{margin-right:3px;border-width:1px;background:#c0c0c0}
+:where(.early) .tab[aria-selected=true]{background:var(--sheet)}
+:where(.early) .badge{border-width:1px;box-shadow:1px 1px #0006}

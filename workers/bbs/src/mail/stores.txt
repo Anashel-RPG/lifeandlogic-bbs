@@ -1,0 +1,13 @@
+Person.letters | record | each letter that this member sent, received or keeps as a draft, with its addresses, its text, the names of its files, and whose names the board wrote over a message that was sent on. It leaves 30 days after it went in the trash | this member's MailBox, their search, and the operator for a letter that was reported | until an erase | letters-files
+Person.letter_words | view | the words of those letters and of their files, from which no text can be read back. They leave with the letter | the search of this member | until an erase | self
+Person.named | view | which people each letter names, by their number. It leaves with the letter | the end of an account, to take the name out | until an erase | self
+Person.arrived | mark | the numbers of the letters that arrived, with no word of them. A number leaves 90 days after its letter | the arrival of a letter, so that none comes twice | until an erase | self
+Person.folders | record | the folders that this member made in the MailBox. One leaves 30 days after it went in the trash | this member's MailBox | until an erase | self
+Person.copies | record | to whom each letter went, blind copies too, and how each copy ended. It leaves with the letter | the author alone, in the letter, its History and the answer to Unsend | until an erase | self
+Person.mail_history | row | when a letter was made, sent, first read, downloaded, answered or taken back, and by whom. It leaves with the letter | the author, and each receiver for what they did themselves | until an erase | self
+Person.drafts | record | what is written and not sent yet, with the names still being typed. It leaves when it is sent or thrown away | this member alone, on each of their devices | until an erase | letters-files
+Person.sent | mark | the numbers of the drafts that were sent or thrown away, with no word of them | the send button, so that the same draft never leaves twice | until an erase | self
+Person.correspondents | view | the people this member wrote with, and the day of the last letter | the addresses that the page suggests to this member | until an erase | people
+Person.mail-pace | state | how many letters may leave now, and the numbers of the new people of the last day | the sending of a letter alone | until an erase | self
+Person.mail-words | mark | how far the words of the letters are made again, after a copy came back | the task that makes them | until an erase | self
+Person.mail-joining | mark | that the words of letters that left are still being joined out of the index | the task that joins them | until an erase | self

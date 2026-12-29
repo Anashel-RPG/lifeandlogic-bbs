@@ -1,0 +1,9 @@
+# where | kind | what it is | who reads it | how long | what an erase does with it
+Person.copy | state | where the copy of the account stands: its number, its date, its size, its last day | the window Copy of my account, the job that writes it | 7 days | self
+Person.copy_files | state | the files that the copy takes, with the place of each one | the job that writes the copy | 7 days | self
+Person.copy_pieces | state | the pieces of the copy, in order | the download of the copy | 7 days | self
+Person.cameBack | mark | when this object last came back from a copy, so that its end asks every place that the board can name | the job of the end | until an erase | self
+Person.leaving | state | where the end of the account stands: the number of the receipt, what each visit removed, the reason that an operator gave, and the name until the operator's log has lost it | the job of the end, the receipt | until an erase | self
+Person.entry:erased | mark | the number of an account that ended, with two dates and counts, and no name | the object itself, so that nothing late writes the person again | no end | stays: a number that names nobody
+ll-bbs-files/exports/<member>/<copy>/ | view | the copy of an account, in pieces | the member, signed in for less than 12 hours | 7 days | exports
+ll-bbs-files/receipts/ | mark | the receipt of an account that ended: a number of its own, dates and counts | whoever has the number | no end | stays: it names nobody

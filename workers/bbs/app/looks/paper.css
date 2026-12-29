@@ -1,0 +1,37 @@
+/* follows: simple
+   The pages that a person reads without the board: about, terms, a public conference, an address that does not exist. They have no look and no stage. */
+body:has(.paper),body.small{height:auto;overflow:auto;background:#7884a5}
+.paper,body.small>main{max-width:720px;margin:24px auto;padding:20px 24px;border:1px solid #111;background:white;color:#111;font:15px/1.55 Geneva,Tahoma,Arial,sans-serif;user-select:text}
+:is(.paper,body.small) :is(h1,h2){line-height:1.3;overflow-wrap:anywhere}
+:is(.paper,body.small) h1{margin:0 0 12px;font-size:22px}
+.paper h2{margin:22px 0 6px;font-size:16px}
+.paper :is(p,ul,ol){margin:0 0 12px}
+.paper :is(p,li){overflow-wrap:anywhere}
+.paper p{white-space:pre-line}
+.paper .says{margin:0 0 12px}
+.paper .says>p{display:inline;margin:0}
+:is(.paper,body.small) a{color:#00309c}
+:is(.paper,body.small) a:focus-visible{outline:2px solid #00309c;outline-offset:2px}
+/* The same words in another language, on the same page. */
+.paper>[lang]+[lang]{margin-top:24px;padding-top:20px;border-top:1px solid #999}
+.paper nav{display:flex;flex-wrap:wrap;gap:0 18px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid #111}
+.paper nav a{display:inline-flex;align-items:center;min-height:24px}
+.paper .dated,.paper .byline,.paper footer{color:#444;font-size:14px}
+.paper .byline{display:block;text-decoration:none}
+.paper .byline::before{content:none}
+.paper .text{padding:0;font-size:inherit}
+.paper footer{margin-top:24px;padding-top:10px;border-top:1px solid #999}
+.paper .posts{padding:0;list-style:none}
+.paper .posts li{padding:9px 0;border-bottom:1px solid #ccc}
+.paper .posts a{display:inline-block;min-height:24px;font-weight:bold}
+.paper .posts :is(span,time){margin-left:8px;color:#444;font-size:14px}
+@media (max-width:699.98px){
+  .paper,body.small>main{min-height:100dvh;margin:0;padding:16px max(16px,env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border:none;
+    font-size:16px}
+  .paper .posts a{display:flex;align-items:center}
+  .paper .posts :is(span,time){margin:0 8px 0 0}
+}
+/* A finger needs a link as large as itself, on a phone and on a tablet. */
+@media (max-width:699.98px),(pointer:coarse){
+  .paper :is(nav a,.posts a){min-width:44px;min-height:44px}
+}

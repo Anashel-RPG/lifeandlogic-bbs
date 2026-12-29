@@ -1,0 +1,6 @@
+# where | kind | what it is | who reads it | how long | what an erase does with it
+PostOffice.letters | copy | the letters that the practice place « sent », to invented people | the tests | 30 days | nothing: no real person is in it
+PostOffice.calls | log | each call to the mail service that the stand-in answered | the tests | 30 days | nothing: no real person is in it
+PostOffice.link: | state | the invented votes of one practice connection, by its invented key | the stand-in | no end | stays: no real person is in it, and no vote counts
+PostOffice.way | state | how the stand-in answers in the place of the portal | the stand-in | no end | stays: it names no person
+PostOffice.samples | copy | the public stories and ideas that the practice place shows | the stand-in | no end | stays: public pages of the portal

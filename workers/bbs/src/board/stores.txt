@@ -1,0 +1,13 @@
+Board.branches | mark | the conferences that everybody may see: name, purpose, last number. Written by each conference | the tree of every page, the public pages | no end | stays: it names no person
+Board.rooms | mark | the open rooms and how many people are in each one | the tree of every page | no end | stays: it names no person
+Board.notices | mark | the last 50 notices of the operator to everybody | every page, through the face of the board | no end | stays: it names no person
+Board.news | mark | what the open lines have not heard yet: a kind and an id, gone once told | the job « news » | no end | stays: it names no person
+Board.owed | mark | work owed to the lobbies, and on opening day to the first conferences | the outbox | no end | stays: it names no person
+Board.v | mark | the version of the tree | every page | no end | stays: it names no person
+Board.bell | mark | when the lobbies were told, and how many lines were open | the job « news » | no end | stays: it names no person
+Board.settings | mark | the two switches of the console: sign-ups, first posts that wait | the sign-in, the conferences, the console | no end | stays: it names no person
+Board.opened | mark | when the opening day was asked for and whether the bulletin boards were queued | the board itself | no end | stays: it names no person
+Board.release | mark | the last release that the open pages were told | the board itself | no end | stays: it names no person
+Board.ceiling/peak | mark | the busiest second of the day | the log of the night | no end | stays: it names no person
+Board.ceiling/said | mark | the last day when half of a ceiling was told | the log of the night | no end | stays: it names no person
+Board.dress | mark | the colours of the board and the line of its splash screen, by the operator | every page, with the tree | no end | stays: it names no person

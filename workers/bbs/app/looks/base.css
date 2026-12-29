@@ -1,0 +1,319 @@
+/* follows: simple
+   What the three looks share: the stage, windows, lists, forms, viewers. The plain values are those of the square looks, Office and Early.
+   Order of the sheets: base, controls, stripes, office, early, phone, wide. A look writes :where(.stripes), which weighs nothing: the later sheet wins. */
+/* Geneva draws the space of « 4 Ko » twice as wide. This face gives that one space. */
+@font-face{font-family:"Harbour Space";src:local("Arial"),local("ArialMT");unicode-range:U+A0}
+@font-face{font-family:"Harbour System";src:url("../../art/font/harbour-system.woff2") format("woff2");font-weight:400;font-display:swap}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden}
+#stage{
+  --surface:#c0c0c0;--sheet:#d5d5d5;--accent:#000080;--bar:#000080;--ring:#000080;--ink:#080808;--quiet:#4a4a4a;
+  --raised:inset 1px 1px white,inset -1px -1px #787878;--sunk:inset 1px 1px #444,inset -1px -1px white;
+  position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;color:var(--ink);font:13px Tahoma,Arial,sans-serif;user-select:none;
+}
+
+/* Controls */
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0;line-height:1.15}
+input,textarea,select{min-width:0;padding:3px;border:1px solid #111;background:#fff;user-select:text}
+input,textarea{border:2px inset #eee}
+button{min-width:75px;padding:4px 11px;border:1px solid;background:#c0c0c0;box-shadow:var(--raised);white-space:nowrap;cursor:pointer}
+button:active,.tool:active,.titlebutton:active{box-shadow:var(--sunk)}
+button:disabled{color:#868686;cursor:default}
+button:disabled:active{box-shadow:var(--raised)}
+.bare,.cell,.cmd,.row,.titlebutton{min-width:auto;padding:0;border:none;background:transparent;box-shadow:none;text-align:left}
+.bare:active,.cell:active,.cmd:active,.row:active,.flat:active{box-shadow:none}
+.default{outline:2px solid;outline-offset:1px}
+.grow{flex:1}
+p{margin:4px 0;line-height:1.4}
+
+/* Menu bar and menus */
+#menubar{display:flex;align-items:center;height:25px;margin:3px 3px 0;padding:0 7px;border-bottom:1px solid #777;background:#c0c0c0;color:black;touch-action:none}
+#menubar button{height:100%;padding:1px 11px;outline:none}
+#menubar button::first-letter{text-decoration:underline}
+#menubar button:hover{background:#111;color:#fff}
+#menubar small{margin-left:auto;padding-right:8px;font-size:12px}
+#menu{position:absolute;top:21px;z-index:9999;padding:2px 0;border:1px solid #000;background:#fff;box-shadow:2px 2px #000}
+#menu .cmd{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;min-width:158px;padding:4px 14px 4px 18px;outline:none;cursor:default}
+/* One line of a menu is lit: the one under a mouse that moved or under a finger, else the one that the keys reached. */
+#menubar button:is([aria-expanded=true],:focus-visible),#menu .cmd:is(.over,:active),#menu:not(.pointed) .cmd:focus-visible{background:var(--accent);color:white}
+#menu .separated{position:relative;margin-top:7px}
+#menu .separated::before{content:"";position:absolute;top:-4px;left:1px;right:1px;height:1px;border-bottom:1px solid #fff;background:#999}
+#menu .shortcut{display:block;white-space:nowrap}
+
+/* Windows */
+.window{
+  position:absolute;display:flex;flex-direction:column;min-width:240px;min-height:135px;padding:3px;overflow:hidden;container-type:inline-size;
+  border:1px solid #101010;background:var(--surface);box-shadow:inset 1px 1px white,inset -1px -1px #444,1px 1px black;
+}
+.title{display:flex;align-items:center;flex:none;gap:5px;height:22px;padding:2px;background:#808080;color:white;font-size:14px;font-weight:bold;cursor:move;touch-action:none}
+.active .title{background:var(--bar)}
+.title b{margin-right:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.titlebutton{width:16px;height:15px;background:silver;box-shadow:inset 1px 1px white,inset -1px -1px #111;color:#111;font-size:12px;font-weight:bold;text-align:center}
+.toolbar{display:flex;align-items:center;flex:none;flex-wrap:wrap;gap:3px;padding:4px 6px;border-bottom:1px solid #444;background:#c7c7c7}
+.tool{display:flex;align-items:center;justify-content:center;width:29px;height:26px;min-width:24px;padding:1px 2px;border:0;background:#c7c7c7;box-shadow:inset 1px 1px white,inset -1px -1px #444}
+.toolbar .tool:is(:nth-child(4),:nth-child(7)){margin-right:7px}
+.summary{display:flex;align-items:center;flex:none;flex-wrap:wrap;gap:3px 12px;min-height:25px;padding:3px 9px;border-bottom:1px solid black;background:#f4f4f4;color:#111;font-size:12px}
+.summary span{margin-left:auto;overflow-wrap:anywhere}
+.summary span[data-member]{margin:0}
+.summary span[data-member]:not(.badge){display:inline}
+.summary>span:has([data-member],.bare){max-width:65%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.summary button.bare{display:inline;line-height:inherit}
+.summary button.bare:hover{text-decoration:underline}
+[data-win=desktop] .summary .bare{margin-left:5px}
+.content{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:white}
+.bottom{display:flex;align-items:center;justify-content:space-between;flex:none;height:18px;border-top:1px solid #222;background:#d8d8d8;font-size:11px}
+.bottom>span{padding:1px 7px;overflow:hidden;background:#eee;white-space:nowrap;text-overflow:ellipsis}
+.bottom>span:empty{padding:0}
+.bottom>i{flex:none;width:17px;height:17px;border-left:1px solid #333;background:repeating-linear-gradient(135deg,white 0 1px,#333 1px 2px,#c7c7c7 2px 4px);cursor:nwse-resize;touch-action:none}
+:is(.content,.grid,.scroll,.below)::-webkit-scrollbar{width:15px;height:15px}
+:is(.content,.grid,.scroll,.below)::-webkit-scrollbar-track{border-left:1px solid;background:#ddd}
+:is(.content,.grid,.scroll,.below)::-webkit-scrollbar-thumb{border:1px solid;background:#c0c0c0;box-shadow:inset 1px 1px white,inset -1px -1px #777}
+
+/* The floating palette of Early */
+#palette{
+  position:absolute;top:74px;right:11px;z-index:9500;display:grid;grid-template-columns:repeat(2,29px);gap:1px;width:69px;padding:4px;
+  border:1px solid;background:silver;box-shadow:inset 1px 1px white,inset -1px -1px #777,1px 1px black;
+}
+#palette .grip{grid-column:span 2;height:12px;background:#000080;box-shadow:inset 0 -1px black;cursor:move;touch-action:none}
+
+/* Icons. The unread mark is a pennant: a shape, never a colour alone. The page gives --flag, the pennant of the chosen set. */
+.glyph{position:relative;display:inline-grid;flex:none;place-items:center;width:48px;height:48px;font-style:normal;vertical-align:middle;pointer-events:none}
+.glyph img{display:block;width:100%;height:100%;object-fit:contain}
+.tool .glyph{width:21px;height:21px}
+.row .glyph{width:19px;height:19px}
+.form .glyph{width:34px;height:34px}
+.signal{position:absolute;top:0;right:-14px;width:15px;height:15px;background:var(--flag) center/contain no-repeat}
+.row .signal{right:-10px;width:13px;height:13px;transform:scale(.8)}
+
+/* Icons in a window, then a list */
+/* A long word breaks inside its cell. One line or two keep the usual height of a row, and a longer name makes its row higher. */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(84px,auto);align-content:start;gap:4px 8px;min-width:0;padding:14px 18px 11px}
+.cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:57px;padding:3px 0;text-align:center;white-space:normal;
+  -webkit-tap-highlight-color:transparent}
+/* The background. Its icons stand where the hand put them: the page gives the columns and the lines, and the frame shows where one will land. A phone has no background. */
+#ground{position:absolute;inset:28px 0 0}
+#ground .placed{height:100%;gap:0;padding:10px 12px}
+/* A square has one height: a long name keeps two lines, and its whole text for who hears it. */
+#ground .cell{height:100%;min-height:0;justify-content:flex-start;overflow:hidden;padding-top:9px}
+#ground .cell>span{display:-webkit-box;max-width:100%;padding-inline:0;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;color:var(--on-ground,#111)}
+#ground .cell:is(:active,.selected)>span{color:white}
+.placed[data-moving]{cursor:crosshair}
+.landing{position:absolute;z-index:3;border:2px dashed var(--on-ground,#111);background:rgb(255 255 255/.18);pointer-events:none}
+.icon-pages{position:absolute;right:12px;bottom:8px;z-index:3;padding:4px 10px;border:1px solid #111;background:var(--sheet)}
+.cell>span{margin-bottom:-5px;padding:2px 5px;line-height:16px;overflow-wrap:anywhere}
+.cell>.glyph{margin-top:-5px}
+.cell small{display:block;font-size:11px}
+.cell:is(:active,.selected) .glyph img{filter:brightness(.68) saturate(1.3)}
+.cell:is(:active,.selected)>span,.row:is(:active,.selected){background:var(--accent);color:white}
+.divider{height:5px;border-block:1px solid #000;background:#aaa;box-shadow:inset 0 1px white;cursor:ns-resize;touch-action:none}
+/* Icons over a list. On a computer each part scrolls by itself, and the divider says how much each one has. On a phone the whole page scrolls. */
+@media (min-width:700px){
+  .parted{display:flex;flex-direction:column;overflow:hidden}
+  .parted>*{flex:none}
+  .parted>.grid{flex:0 1 auto;min-height:52px;overflow:auto;overscroll-behavior:contain}
+  .parted>.below{flex:1 1 0;min-height:92px;overflow:auto;overscroll-behavior:contain}
+  .parted>.below :where(.list>div:first-child){position:sticky;top:0;z-index:1}
+}
+.row,.cols{display:grid;grid-template-columns:40px 24% 10% 1fr 21%;align-items:center;gap:0;width:100%;min-width:495px;height:25px;text-align:left}
+.row span,.cols>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row span{padding:3px 7px}
+.row>span:first-child{padding:0 5px;overflow:visible}
+.row:nth-child(even):not(.selected,:active){background:#f4f5f7}
+.cols{height:22px;border-bottom:1px solid black;background:#d6d6d6;font-size:12px}
+.cols>span{display:flex;align-items:center;height:100%;padding:1px 4px 1px 7px;box-shadow:inset 1px 1px white,inset -1px 0 #656565;cursor:pointer}
+.homes-list :is(.row,.cols):is(.row,.cols){grid-template-columns:40px 1fr 20% 13% 15% 21%}
+.sorting{flex:none;gap:3px;padding:3px 12px 3px 7px;border-bottom:1px solid #888;background:var(--sheet);box-shadow:inset 0 1px white}
+.sorting>label{display:flex;align-items:center;gap:8px;min-height:24px}
+.twins{display:flex}
+.twins>button{min-height:24px;padding:3px 9px;border-radius:0}
+.twins>button+button{margin-left:-1px}
+.twins>button[aria-pressed=true]{background:white;box-shadow:var(--sunk);font-weight:bold}
+[data-win=results] :is(.row,.cols){grid-template-columns:32px 21% 20% 1fr 15%}
+/* The home screen on lines of six where each name keeps its one line, or of five with the icon that makes a BBS, and the language rooms on lines of three. */
+.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@container (min-width:640px){.grid.six{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:0;padding-inline:8px}}
+@container (min-width:640px){.grid.six:has(>:nth-child(13)){grid-template-columns:repeat(5,minmax(0,1fr))}}
+@container (max-width:530px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));padding-inline:9px}}
+@container (max-width:380px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* A message */
+.panel{display:grid;grid-template-columns:72px 1fr;gap:7px 10px;padding:15px 19px;border-bottom:1px solid #111;background:#dadada;overflow-wrap:anywhere}
+.text{padding:15px 19px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+/* A line of talk, the names of a message, the number of a report and an error can be copied too. */
+.chatlog,.panel,.pairs,.note,.status,.wrong,.fault{user-select:text}
+.attachment{display:flex;align-items:center;gap:9px;padding:8px 14px;border-top:1px solid #999;background:#f3f3f3}
+.attachment .glyph{width:20px;height:20px}
+.attachment button{margin-left:auto}
+.attachment .file-action{padding-block:4px;line-height:1.15}
+
+/* Forms */
+.form{display:flex;flex-direction:column;gap:11px;min-height:100%;padding:18px 22px;background:var(--sheet)}
+.form.tall{height:100%}
+/* A form that is longer than its window scrolls behind its last buttons, so they are in sight when it opens. A letter grows with its fields.
+   A room of talk stays as high as its window, and its lines scroll. */
+.form.tall:has(>textarea){height:auto}
+:where(.content>.form)>.bar:last-child{position:sticky;bottom:0;z-index:1;margin-bottom:-18px;padding-bottom:18px;background:var(--sheet)}
+.content:has(>.form>.bar:last-child){scroll-padding-bottom:64px}
+.form.tall>textarea{flex:1 0 94px}
+/* A bar keeps its height when the window has too little. A bar that gives way puts its buttons under what follows it. */
+.form.tall>.bar{flex:none}
+.form p{margin:1px 0;line-height:1.45}
+.form label{display:grid;grid-template-columns:97px minmax(0,1fr);align-items:center;gap:9px}
+.form .file-action{display:inline-flex}
+.form label.tall{flex:1;align-items:start;min-height:94px}
+.form :is(input,textarea,select){padding:5px 7px;line-height:1.38}
+.form textarea{flex:1;width:100%;min-height:94px;padding:11px;line-height:1.55;resize:none}
+[data-win=profile] textarea{line-height:normal}
+/* The picture of a member takes its place from the text, and the window keeps its height. */
+[data-win=profile] .form :is(label.tall,label.tall textarea){min-height:84px}
+.form label.tall textarea{height:100%}
+.form select[size]{flex:1;min-height:112px}
+.form select[size] option{padding:5px 6px}
+.form :is(input,textarea,select):focus{outline:2px solid #3658a4;outline-offset:0}
+.form button{min-height:26px;padding:5px 15px}
+.form button,.bar button{max-width:100%}
+.form .default{outline-offset:2px}
+.form table{border:1px solid #8d8d8d;background:white}
+.bar{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.bar b{margin-right:auto}
+.form .bar{flex-wrap:wrap;gap:12px;min-width:0;min-height:27px}
+.form .bar:last-child{margin-top:auto;padding-top:7px}
+.form .bar.start{justify-content:flex-start}
+.form .bar .grow{min-width:100px}
+.form .choice{display:flex;align-items:center;gap:8px;padding:2px 0}
+.form .choice input{appearance:auto;flex:none;width:15px;height:15px;margin:0;padding:0;box-shadow:none;accent-color:#1a317c}
+.panelhead{display:flex;align-items:center;gap:14px;padding-bottom:12px;border-bottom:1px solid #999;box-shadow:0 1px #eee}
+.panelhead b{font-size:16px}
+.form .panelhead p{margin:2px 0 0}
+.form .panelhead .glyph{width:40px;height:40px}
+.facts{display:flex;align-items:center;gap:15px}
+.form .facts .glyph{width:46px;height:46px}
+.note,.to-email{padding:9px 11px;background:#ededed;box-shadow:inset 1px 1px #888,1px 1px #fff;line-height:1.45;overflow-wrap:anywhere}
+.to-email{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.chatlog{flex:1;min-height:85px;padding:10px 13px;overflow:auto;border:1px inset #777;background:#fff;line-height:1.65}
+.chatlog div{padding:4px 0;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse}
+td,th{padding:8px 13px;text-align:left}
+th{background:#d5d5d5;box-shadow:inset -1px -1px #666,inset 1px 1px #fff}
+tr:nth-child(even){background:#f0f0f0}
+
+/* What some windows change */
+[data-win=directory] .form{height:100%;min-height:316px}
+[data-win=login] .form,[data-win=access] .form{gap:12px}
+[data-win=settings] .form{gap:13px}
+/* The second page of the settings holds more lines in the same window. */
+[data-win=settings] .form:has(>label:not([hidden]) [name=lang]){gap:7px}
+[data-win=offline] .form{gap:14px}
+[data-win=access] .form p{margin-block:2px}
+[data-win=access] .form>p:nth-child(2){margin-top:8px;padding-top:10px;border-top:1px solid #aaa}
+
+/* The week */
+.week{min-width:625px;scroll-snap-type:y mandatory}
+.week tr{scroll-snap-align:start}
+.week table{table-layout:fixed}
+.week :is(td,th){height:53px;padding:0;border:1px solid #a3a3a3}
+.week :is(th,td:first-child){padding:0 11px}
+.week :is(th,td):first-child{width:82px}
+.week th{height:33px}
+.week td{background:white}
+.week tr:nth-child(even) td{background:#f3f3f3}
+.event{display:block;width:100%;height:100%;padding:5px 10px;font-weight:600;white-space:normal}
+.event:is(:hover,[aria-pressed=true]){outline:2px solid #121d3e;outline-offset:-3px}
+.event.e0{background:#b6f0ba}
+.event.e1{background:#ffb8bc}
+.event.e2{background:#fff3ac}
+.event.e3{background:#b5ede9}
+.event.e4{background:#d1ccfc}
+.event-detail{padding:15px 17px 9px;font-size:14px}
+.event-detail p{margin-top:6px;color:#3a4658;font-size:13px}
+
+/* The library and the viewers */
+.library{min-width:478px}
+.library td{padding-block:10px}
+.library td:first-child{width:51px;padding-right:0}
+.library td:last-child{text-align:right}
+:is(.library td,.media-body) b{display:block;line-height:1.4;overflow-wrap:anywhere}
+:is(.library,.attachment) small{display:block;margin-top:3px;color:#384255;font-size:12px}
+.library .glyph{width:32px;height:32px}
+.file-action{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;padding:5px 12px;overflow:hidden;border:1px solid #111;background:#ccc;
+  box-shadow:inset 1px 1px white,inset -1px -1px #777;color:#111;line-height:normal;text-decoration:none;white-space:nowrap;cursor:pointer;
+}
+.file-action:active{background:#bbb;box-shadow:inset 1px 1px #666}
+.file-action:focus-within{outline:2px solid navy;outline-offset:2px}
+.file-action input{position:absolute;inset:0;width:100%;height:100%;padding:0;opacity:0;cursor:pointer}
+.library :is(button,.file-action){padding-block:5px;line-height:normal}
+.library .file-action{min-width:127px}
+.filefoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:13px 14px;border-top:1px solid #999}
+.filefoot span{font-size:12px}
+.media-view{display:flex;flex-direction:column;height:100%;background:#20242b}
+.media-body{position:relative;display:grid;flex:1;place-items:center;min-height:0;color:white}
+.media-body :is(video,.viewer-image){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.media-body [hidden]{display:none}
+.audio .media-body{align-content:center;gap:15px;min-height:148px;padding:18px;background:#f9f8f0;color:#111}
+.media-body audio{width:min(96%,560px);height:54px}
+.record{display:flex;align-items:center;gap:15px;max-width:100%}
+.record .glyph{width:55px;height:55px}
+.record div{min-width:0;max-width:305px}
+.record b{max-height:43px;overflow:hidden;font-size:16px}
+.record p{margin-bottom:0}
+.media-actions{display:flex;align-items:center;gap:10px;padding:10px 13px;border-top:1px solid #111;background:#ccc;box-shadow:inset 0 1px #fff}
+.media-actions span{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.media-error{max-width:360px;padding:15px}
+
+/* The choice of an icon */
+.icon-tools{display:flex;flex-wrap:wrap;gap:15px}
+.form .icon-tools label{display:flex;flex:1 1 210px;gap:8px}
+.icon-tools :is(select,input){flex:1;width:98px;min-width:90px}
+.icon-bank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:86px;gap:3px 5px;min-height:287px;padding:10px;border:1px inset #999;background:white}
+.icon-bank button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;height:86px;color:#111;font-size:12px;line-height:1.16;white-space:normal;
+  cursor:pointer}
+.icon-bank button:hover{background:#e9e9f4}
+.form .icon-bank .glyph{width:41px;height:41px}
+.icon-bank button span{max-width:100%;padding:2px 4px;text-align:center;overflow-wrap:break-word}
+.icon-bank [aria-pressed=true] span{background:#121777;color:white}
+.icon-bank p{grid-column:1/-1;padding-top:25px;text-align:center}
+[data-win=icons] .bar b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-win=icons] .browse{padding-bottom:13px;border-bottom:1px solid #999}
+@container (max-width:520px){.icon-bank{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The splash */
+.flat{display:block;width:100%;height:100%;min-width:auto;padding:0;overflow:hidden;border:none;background:#10173c;box-shadow:none;color:#111}
+.window[data-win=splash]>.title+.content{border-bottom:1px solid #222}
+.window[data-win=splash]>.bottom{position:absolute;right:2px;bottom:2px;width:16px;height:16px;border:none}
+[data-win=splash]>.bottom span{display:none}
+.splash{display:grid;grid-template-rows:minmax(0,1fr) auto auto;width:100%;height:100%}
+.sky{position:relative;min-height:0}
+.wordmark{position:absolute;top:7%;left:7%;color:#fff3cf;font:normal 56px/1 "Harbour System",Geneva,Arial,sans-serif;text-align:left;text-shadow:2px 2px #0a1030,4px 4px #0a1030;
+  -webkit-font-smoothing:none}
+.wordmark b{display:block;font-weight:normal}
+.wordmark small{display:inline-block;margin-top:10px;padding:4px 9px;background:#fff3cf;color:#10173c;font-size:28px;line-height:1;text-shadow:none}
+.splash .coast{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+.connection{display:flex;align-items:center;gap:9px;min-height:46px;padding:5px 26px 6px 13px;border-top:1px solid #111;background:#ccc;box-shadow:inset 1px 1px white,inset -1px -1px #777;
+  color:#111}
+.connection img{width:32px;height:32px}
+.connection :is(strong,button){min-width:0;margin-left:auto;padding:4px 14px;border:1px solid #111;background:#ddd;box-shadow:inset 1px 1px #fff,inset -2px -2px #999;font-weight:normal;
+  line-height:1.15}
+.connection button+button{margin-left:0}
+.connection .default{outline:none}
+.connection button:active{background:#777;color:white}
+.flat:active .connection strong{background:#777;color:white}
+@container (max-width:385px){.connection .rate{display:none}}
+/* The way in for a guest has its frame in every look. */
+.splash .default{outline:2px solid #111;outline-offset:1px}
+/* The three looks to choose from. Each small Desktop has the colours of its own look, whatever look the window has. */
+.themes{display:flex;align-items:center;gap:10px;padding:8px 13px;border-top:1px solid #111;background:#ccc;box-shadow:inset 1px 1px white;color:#111}
+.themes>b{flex:1;font-size:14px}
+.theme{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 10px 4px 4px;font-size:14px}
+.theme[aria-pressed=true]{background:#fff;color:#111;box-shadow:var(--sunk)}
+.theme[aria-pressed=true]>span:last-child::before{content:"✓ ";font-weight:bold}
+.tiny{display:block;width:56px;height:38px;padding:6px 9px;border:1px solid #111;background:#7884a5}
+.tiny i{display:block;height:100%;border:1px solid #111;background:#ddd}
+.tiny u{display:block;height:8px;border-bottom:1px solid #111;background:repeating-linear-gradient(#fff 0 1px,#777 1px 2px)}
+[data-look=office] .tiny{background:#828282}
+[data-look=office] u{background:#000080}
+[data-look=early] .tiny{background:#008080}
+[data-look=early] i{border-width:2px}
+[data-look=early] u{background:#fff linear-gradient(#000089 0 0) center/60% 100% no-repeat}

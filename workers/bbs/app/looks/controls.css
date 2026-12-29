@@ -1,0 +1,343 @@
+/* follows: simple
+   The controls that version 1 needs beyond the model, for the three looks. A state is told by a shape and a word, and colour only repeats it. */
+
+/* A button that the model had as a plain node keeps the look of that node. */
+#palette button.grip{min-width:0;min-height:0;padding:0;border:none;border-radius:0}
+
+/* Focus. A solid line, dark on light and white on a chosen thing. A window that takes the focus shows it by its title bar. */
+:focus-visible{outline:2px solid var(--ring);outline-offset:-2px}
+button.default:focus-visible{outline:2px solid var(--ring);outline-offset:-6px}
+.selected:focus-visible,[aria-selected=true]:focus-visible,.media-body :focus-visible,.flat:focus-visible{outline-color:white}
+.cell.selected:focus-visible,.audio .media-body :focus-visible,pre.text:focus-visible{outline-color:var(--ring)}
+.window:focus,.content:focus{outline:none}
+.skip{position:absolute;top:2px;left:50%;z-index:10000;padding:7px 16px;transform:translate(-50%,-200%);border:1px solid #111;background:white;color:#111;font-weight:bold}
+.skip:focus{transform:translate(-50%,0)}
+.sr,#say{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+[hidden]{display:none!important}
+.back,.more{display:none}
+
+/* The size of the text that a person reads and writes, from the settings */
+.text,.chatlog,.form textarea[name=body]{font-size:var(--read,13px)}
+.text a,.note a,.form p a,.empty a{color:#00309c}
+.text>p,.quote>p{margin:0 0 1.6em;line-height:inherit}
+:is(.text,.quote)>p:last-child{margin-bottom:0}
+.quote{margin:4px 0;padding-left:11px;border-left:3px solid #777;color:#333}
+.byline,.form .byline{position:relative;display:inline;min-width:0;min-height:0;padding:0;border:none;background:none;box-shadow:none;color:inherit;line-height:inherit;text-decoration:underline;
+  text-underline-offset:2px;vertical-align:top}
+/* The name of a conference can be longer than the head of its message on a phone, and it breaks like the words beside it. */
+.panel .byline{white-space:normal;overflow-wrap:anywhere;text-align:left}
+
+.byline::before,.bare:not([aria-pressed],[role=menuitem])::before{content:"";position:absolute;inset:-5px 0}
+.bare:not([aria-pressed],[role=menuitem]){position:relative}
+/* The name in the line under the toolbar is 24 px high to a finger, and takes the 14 px of its letters. */
+.summary>span:has(.bare),.summary button.bare{margin-block:-5px;padding-block:5px}
+
+/* Window: being moved or sized with the keyboard, minimized, turning card, the line that says what happens, the shade behind a question */
+.window:is(.moving,.sizing){outline:3px dashed var(--ring);outline-offset:1px}
+.window.small{width:240px!important;height:28px!important;min-height:27px}
+:where(.window).small>:not(.title){visibility:hidden}
+.status{display:flex;align-items:center;flex:none;gap:9px;min-height:27px;padding:4px 11px;border-top:1px solid #222;background:#fffbe0;color:#111}
+.status::before{content:"";flex:none;width:7px;height:7px;background:#111}
+.veil{position:absolute;inset:0;z-index:9000;background:#0005}
+.question{width:380px;max-width:calc(100vw - 32px);margin:auto;padding:0;overflow:visible;border:none;background:none;color:var(--ink)}
+.question::backdrop{background:#0005}
+.question>.window{position:relative;width:100%;min-width:0;min-height:0}
+.question .content{overflow:visible}
+.turn-out{animation:turn-out .16s ease-in forwards}
+.turn-in{animation:turn-in .2s ease-out}
+@keyframes turn-out{to{transform:perspective(1200px) rotateY(90deg)}}
+@keyframes turn-in{from{transform:perspective(1200px) rotateY(-90deg)}}
+
+/* Menus: an act that is not possible now, a choice that is on, a menu taller than the screen */
+#menu .cmd{min-height:24px}
+#menu{max-height:calc(100dvh - 30px);overflow:auto}
+.cmd[aria-disabled=true]{color:#5c5c5c;font-style:italic}
+/* A picture of a command that cannot act now is grey and pale, and it does not go down under a press. */
+.toolbar .tool[aria-disabled=true] .glyph{opacity:.45;filter:grayscale(1)}
+.toolbar .tool[aria-disabled=true]{cursor:default}
+.toolbar .tool[aria-disabled=true]:active{background:inherit;box-shadow:none}
+#menu .cmd[aria-disabled=true]:is(.over,:active),#menu:not(.pointed) .cmd[aria-disabled=true]:focus-visible{background:#c4c4c4;color:#333}
+#menu .cmd[aria-checked]{position:relative}
+.cmd[aria-checked=true]::after{content:"";position:absolute;left:6px;top:50%;width:4px;height:8px;margin-top:-6px;transform:rotate(42deg);border:solid currentColor;border-width:0 2px 2px 0}
+
+/* A heading that sorts: the arrow and aria-sort say the same thing. No arrow while the list has its first order. */
+.cols>span:has(.sort){padding:0;overflow:visible}
+.sort{position:relative;display:flex;align-items:center;flex:1;gap:6px;height:calc(100% + 3px);min-width:0;margin-bottom:-3px;padding:1px 4px 4px 7px;
+  border:none;border-radius:0;background:none;box-shadow:none;
+  color:inherit;line-height:inherit;text-align:left}
+.sort:active{box-shadow:inset 1px 1px #555}
+[aria-sort=ascending]>.sort::after,[aria-sort=descending]>.sort::after{content:"";flex:none;width:0;border:4px solid transparent;border-top-width:0;border-bottom:7px solid currentColor}
+[aria-sort=descending]>.sort::after{transform:rotate(180deg)}
+
+
+/* Lists with other columns. The first one is always the icon. */
+.c2 :is(.row,.cols){grid-template-columns:40px 1fr 30%;min-width:260px}
+.c3 :is(.row,.cols){grid-template-columns:40px 1fr 24% 27%;min-width:360px}
+.c4 :is(.row,.cols){grid-template-columns:40px 28% 1fr 18% 18%;min-width:420px}
+.c5 :is(.row,.cols){grid-template-columns:40px 22% 1fr 15% 14% 14%}
+.row:has(.badge) span:has(.badge){display:flex;align-items:center;gap:6px;padding-block:0}
+.row .badge{flex:none}
+.row .cut{min-width:0;padding:0;overflow:hidden;text-overflow:ellipsis}
+.row.gone{color:#555;font-style:italic}
+.row.gone.selected{color:white}
+.rest{display:flex;justify-content:center;padding:9px}
+
+/* The word that was looked for */
+mark,::highlight(found){background-color:#ffe97a;color:#111;text-decoration:underline 2px}
+
+/* A state in words, each with its own shape */
+.badge{display:inline-flex;align-items:center;gap:5px;height:18px;padding:0 6px 0 5px;border:1px solid #111;background:white;color:#111;font-size:12px;font-weight:normal;font-style:normal;
+  line-height:1;white-space:nowrap}
+.badge::before{content:"";flex:none;width:8px;height:8px;border:1.5px solid #111}
+.badge[data-state=pending]::before{border-radius:50%;background:linear-gradient(90deg,#111 50%,transparent 50%)}
+.badge[data-state=unsent]{border-style:dashed}
+.badge[data-state=unsent]::before{border-style:dashed}
+.badge[data-state=waiting]::before{width:0;height:0;border:4px solid transparent;border-right-width:0;border-left:7px solid #111}
+.badge[data-state=offline]::before{border:none;background:linear-gradient(45deg,transparent 41%,#111 41% 59%,transparent 59%),linear-gradient(-45deg,transparent 41%,#111 41% 59%,transparent 59%)}
+.badge[data-state=online]::before{border-radius:50%;background:#111}
+.badge[data-state=suspended]::before{border-block:none;border-inline:3px solid #111}
+.badge[data-state=unread]::before{border:none;background:var(--flag) center/contain no-repeat;width:12px;height:12px}
+.badge[data-state=urgent]::before{width:3px;border:none;background:linear-gradient(#111 60%,transparent 60% 75%,#111 75%)}
+
+/* Check boxes, radio buttons, groups */
+.choices,.group{min-width:0;margin:0;padding:0;border:none}
+.choices legend{padding:0 0 4px;font-weight:bold}
+.form .choice{min-height:24px}
+/* 24 px to press, in the room that a line of text takes. */
+.form>.choice{margin-block:-3px;padding-block:5px}
+:is(.text,.paper) .choice{display:flex;align-items:center;gap:8px;min-height:24px}
+:is(.text,.paper) .choice input{flex:none;width:15px;height:15px;margin:0;accent-color:#1a317c}
+.form .choice input:focus{outline:none}
+.form .choice input:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.choice:has(:disabled){color:#505050}
+.choice small{display:block;color:#3d3d3d;font-size:12px}
+.form .group{display:flex;flex-direction:column;gap:9px;padding:9px 13px 12px;border:1px solid #888;box-shadow:inset 1px 1px white,1px 1px white}
+.group legend{padding:0 6px;font-weight:bold}
+.pairs{display:grid;grid-template-columns:minmax(97px,max-content) minmax(0,1fr);gap:7px 14px;margin:0;line-height:1.4;overflow-wrap:anywhere}
+.pairs dt{font-weight:bold}
+.pairs dd{margin:0}
+
+/* A field: what it asks more, what is wrong */
+.form label>small,.form .hint{grid-column:2;color:#3d3d3d;font-size:12px;line-height:1.4}
+.form :is(input,textarea,select)[aria-invalid=true],.names[aria-invalid=true]{border:2px solid #a11212}
+.wrong{display:flex;gap:7px;color:#8d0f0f;font-size:13px;font-weight:bold;line-height:1.4}
+.form label .wrong{grid-column:2}
+.wrong::before{content:"!";flex:none;width:16px;height:16px;border-radius:50%;background:#8d0f0f;color:white;font:bold 12px/16px Arial,sans-serif;text-align:center}
+
+/* Names in a To field, and the people proposed while one types */
+.names{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-height:calc(1.38em + 14px);padding:1px 4px;border:2px inset #eee;background:white}
+.names:focus-within{outline:2px solid #3658a4}
+.form .names input{min-height:24px;flex:1 1 90px;min-width:90px;padding:3px;border:none;box-shadow:none}
+.form .names input:focus{outline:none}
+.name{display:inline-flex;align-items:center;max-width:100%;border:1px solid #666;background:#e6e6ef;line-height:22px}
+.name span{padding:0 2px 0 7px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.name[data-state]{border-style:dashed;background:white}
+.name[data-state=pending] span{font-style:italic}
+.name:is([data-state=nobody],[data-state=several],[data-state=later]){border:2px solid #a11212;color:#8d0f0f}
+.name [data-correct]{cursor:pointer;text-decoration:underline}
+.form .name button{position:relative;flex:none;width:24px;min-width:24px;height:24px;min-height:24px;padding:0;border:none;border-radius:0;background:none;box-shadow:none}
+.name button::before{content:"";position:absolute;inset:8px;background:linear-gradient(45deg,transparent 42%,#111 42% 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,#111 42% 58%,
+  transparent 58%)}
+.suggest{position:absolute;top:100%;left:-1px;z-index:20;min-width:220px;max-height:190px;margin:0;padding:1px;overflow:auto;border:1px solid #111;background:white;box-shadow:2px 2px #0006;
+  list-style:none}
+.suggest li{display:flex;justify-content:space-between;gap:14px;min-height:26px;padding:4px 9px;line-height:18px;cursor:default}
+.suggest li:is(:hover,[aria-selected=true]){background:var(--accent);color:white}
+.suggest small{color:inherit;font-size:12px}
+
+/* A tree of conferences or folders. The sign at the left opens and closes. */
+.tree,.tree ul{margin:0;padding:0;list-style:none}
+.tree{padding:4px 0}
+.tree ul{margin-left:12px;padding-left:12px;border-left:1px dotted #777}
+.leaf{display:flex;align-items:center;gap:5px;min-height:25px;padding-right:9px;cursor:default}
+.leaf .glyph{width:19px;height:19px}
+.leaf .signal{right:-4px;top:-3px;width:11px;height:11px}
+.leaf>span{min-width:0;padding:3px 5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tally{margin-left:auto;font-size:12px;font-weight:normal;white-space:nowrap}
+.twist{position:relative;flex:none;width:24px;height:24px}
+[aria-expanded]>.leaf>.twist::before{content:"";position:absolute;top:7px;left:7px;width:11px;height:11px;border:1px solid #444;
+  background:linear-gradient(#111,#111) center/5px 1px no-repeat,white}
+[aria-expanded=false]>.leaf>.twist::before{background:linear-gradient(#111,#111) center/5px 1px no-repeat,linear-gradient(#111,#111) center/1px 5px no-repeat,white}
+.leaf.selected,[aria-selected=true]>.leaf{background:var(--accent);color:white}
+[role=treeitem]:focus-visible{outline:none}
+[role=treeitem]:focus-visible>.leaf{outline:2px solid var(--ring);outline-offset:-2px}
+[role=treeitem][aria-selected=true]:focus-visible>.leaf{outline:2px solid white;outline-offset:-3px}
+
+/* Tabs */
+.tabs{display:flex;flex:none;align-items:flex-end;gap:0;padding:8px 10px 0;overflow:hidden;background:var(--sheet);box-shadow:inset 0 -1px #111}
+.tab{position:relative;min-width:0;min-height:26px;margin-right:-1px;padding:5px 15px;border:1px solid #111;border-radius:0;background:#b9b9b9;box-shadow:inset 1px 1px white,inset -1px 0 #888}
+.tab:active{box-shadow:inset 1px 1px white}
+.tab[aria-selected=true]{z-index:1;min-height:30px;border-bottom-color:var(--sheet);background:var(--sheet);font-weight:bold}
+.tab[aria-selected=true]:focus-visible{outline-color:var(--ring);outline-offset:-5px}
+/* Tabs at the top of a form touch the edges of the window. Under a field, they only reach its sides. */
+.form .tabs{margin:0 -22px}
+.form>.tabs:first-child{margin-top:-18px}
+/* A letter without a file keeps no room for one. */
+.files:not(:has(>:not(.files,[hidden]),>.files>:not([hidden]))){display:none}
+.tabs+.form{min-height:calc(100% - 38px)}
+
+/* How far a file is */
+progress{display:block;width:100%;height:15px;appearance:none;border:1px solid #111;background:white;color:var(--accent)}
+progress::-webkit-progress-bar{background:white}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+progress:not([value]){background:repeating-linear-gradient(135deg,var(--accent) 0 6px,white 6px 12px) 0 0/17px 100%;animation:march .7s linear infinite}
+progress:not([value])::-webkit-progress-bar{background:transparent}
+@keyframes march{to{background-position:17px 0}}
+.transfer{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:5px 10px;padding:8px 14px;border-top:1px solid #999;background:#f3f3f3}
+.transfer .glyph{grid-row:span 2;width:32px;height:32px}
+.transfer b{overflow:hidden;font-weight:normal;white-space:nowrap;text-overflow:ellipsis}
+.transfer small{font-size:12px;white-space:nowrap}
+.transfer button{grid-row:1/span 2;grid-column:4}
+.transfer progress{grid-row:2;grid-column:2/4}
+.transfer .wrong{grid-row:2;grid-column:2/4;margin:0;font-size:12px}
+.transfer .file-action{grid-row:3;grid-column:2/4;justify-self:start}
+.adding .form{min-height:0;padding:10px 14px}
+.library tr.selected :is(td,small){background:var(--accent);color:white}
+.library tr.selected :is(button,.file-action){color:#111}
+pre.text{position:absolute;inset:0;margin:0;overflow:auto;background:white;color:#111;font-family:"Courier New",Courier,monospace;font-size:var(--read,13px);text-align:left}
+
+/* Two parts of a window, with a bar that moves. The page gives --split, in pixels. */
+.split{display:grid;grid-template-columns:var(--split,220px) 7px minmax(0,1fr);height:100%}
+.split>.pane{min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;background:white}
+.splitter{border-inline:1px solid #111;background:#aaa;box-shadow:inset 1px 0 white;cursor:ew-resize;touch-action:none}
+:is(.splitter,.divider):focus-visible{outline:2px solid var(--ring);outline-offset:1px;position:relative;z-index:2}
+
+/* A day, a week of seven days, a month */
+.span{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:7px 11px;border-bottom:1px solid #888;background:var(--sheet)}
+.span h2{flex:1;margin:0 6px;font-size:15px}
+.span button{min-width:0;min-height:26px}
+:is(.span,.toolbar) button[aria-pressed=true]{background:white;box-shadow:inset 1px 1px #444,inset 2px 2px #bbb;font-weight:bold}
+.week .event+.event{border-top:1px solid #777}
+.week td:has(.event+.event) .event{height:auto;min-height:26px}
+.week th small{display:block;font-weight:normal}
+.week.full{min-width:760px}
+.week.full th{padding:0 7px}
+.week.full :is(th,td):first-child{width:62px}
+.day.week{min-width:0}
+[aria-current=date]{position:relative;font-weight:bold}
+th[aria-current=date]{background:white;box-shadow:inset 0 3px var(--accent),inset -1px 0 #666}
+.event{overflow-wrap:break-word}
+.event small{display:block;font-weight:normal;font-size:12px}
+.event[data-state=waiting]{outline:1px dashed #111;outline-offset:-4px}
+.event[data-state=no]{text-decoration:line-through}
+.event:focus-visible{outline:2px solid var(--ring);outline-offset:-3px}
+.month{table-layout:fixed}
+.month th{padding:6px 7px}
+.month td{height:var(--week,82px);padding:2px;border:1px solid #a3a3a3;background:white;vertical-align:top}
+.month td.other{background:#e2e2e2}
+.month .date{display:block;min-width:24px;height:24px;padding:0 5px;border:none;background:none;box-shadow:none;text-align:left}
+.month [aria-current=date] .date{border:2px solid #111;font-weight:bold}
+.month .event{height:24px;padding:3px 5px;overflow:hidden;font-weight:normal;white-space:nowrap;text-overflow:ellipsis}
+.month .event+.event{margin-top:1px}
+.month .others{display:block;width:100%;min-width:0;height:24px;padding:0 5px;border:none;background:none;box-shadow:none;font-size:12px;text-align:left;text-decoration:underline}
+.agenda{margin:0;padding:0;list-style:none}
+.agenda h3{margin:0;padding:8px 14px;border-bottom:1px solid #999;background:#dadada;font-size:14px}
+.agenda .event{height:auto;min-height:30px;padding:8px 14px;border-bottom:1px solid #999}
+
+/* What the board says to everybody, and what a window says at its top */
+.banner{display:flex;align-items:center;flex:none;flex-wrap:wrap;gap:7px 12px;padding:8px 12px;border-bottom:1px solid #111;background:#fff6c9;box-shadow:inset 5px 0 #111;color:#111;
+  line-height:1.4}
+.banner p{flex:1 1 220px;margin:0 0 0 6px}
+.banner button{min-height:26px}
+.banner[data-kind=calm]{background:#ededed;box-shadow:inset 5px 0 #777}
+#notice{position:absolute;top:27px;left:0;right:0;z-index:8900;border-block:1px solid #111}
+#notice:empty{display:none}
+#notice.banner{border-bottom:1px solid #111}
+
+/* Nothing here yet, being fetched, went wrong */
+.empty,.fault{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:150px;padding:22px 26px;text-align:center;line-height:1.45}
+.empty p,.fault p{max-width:46ch;margin:0}
+.fault::before{content:"!";width:34px;height:34px;clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:#a11212;color:white;
+  font:bold 24px/34px Arial,sans-serif;text-align:center}
+.busy{display:flex;align-items:center;justify-content:center;gap:12px;min-height:90px;padding:18px}
+.busy i{display:flex;gap:4px}
+.busy i::before,.busy i::after,.busy i b{content:"";width:9px;height:9px;border:1px solid #111;background:white;animation:tick 1.2s steps(1) infinite}
+.busy i b{animation-delay:.4s}
+.busy i::after{animation-delay:.8s}
+@keyframes tick{0%{background:#111}33%{background:white}}
+[aria-busy=true]{cursor:progress}
+
+/* A line of talk */
+.chatlog .line{display:grid;grid-template-columns:64px minmax(0,112px) minmax(0,1fr) auto;gap:0 9px;padding:3px 0}
+.line>button:last-child{align-self:start;min-width:24px;min-height:24px}
+.line>.bare{padding:0 5px}
+.line time{white-space:nowrap;color:#4a4a4a;font-size:12px;line-height:inherit}
+.line .byline{align-self:start;justify-self:start;line-height:inherit;max-width:100%;overflow:clip visible;font-weight:bold;text-align:left;text-decoration:none;text-overflow:ellipsis}
+.line .byline:is(:hover,:focus-visible){text-decoration:underline}
+.line p{margin:0;line-height:inherit}
+.line.selected{background:#e6e6ef}
+.chatlog:focus-visible{outline-offset:-3px}
+.bar b .byline{font-weight:inherit;text-decoration:none}
+.bar b .byline:is(:hover,:focus-visible){text-decoration:underline}
+.form .rooms{flex:none;max-height:102px;overflow:auto;border:1px inset #777;background:white}
+.form .rooms.grow{flex:1;max-height:none;min-height:120px}
+.form .row{min-height:0;padding:0}
+.form .row .glyph{width:19px;height:19px}
+.form .sort{min-height:0;padding:1px 4px 4px 7px}
+.line.mine .byline::after{content:" (you)";font-weight:normal}
+:lang(fr) .line.mine .byline::after{content:" (moi)"}
+:lang(ko) .line.mine .byline::after{content:" (나)"}
+.line[data-state=waiting] p{font-style:italic}
+.chatlog .said{color:#444;font-style:italic}
+/* It takes its own place, so it covers no line. */
+.form .fresh{align-self:center;flex:none;margin:-4px 0}
+.portrait{display:block;flex:none;width:64px;height:64px;border:1px solid #111;background:white;object-fit:cover}
+.shown{display:block;max-width:100%;max-height:320px;margin:8px 0;border:1px solid #777}
+
+/* Telemetry. A strip has its name and its scale, a column that nobody counted has stripes, and the last one, still running, is open. */
+.telling{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ranges{display:flex;flex-wrap:wrap;gap:6px}
+.ranges+button{margin-left:auto}
+.ranges[hidden]+button{margin-left:auto}
+.figures{display:flex;flex-wrap:wrap;gap:10px 34px;margin:0}
+.figures dd{margin:2px 0 0;font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.figures small{margin-left:9px;font-size:13px}
+.plot{position:relative}
+.plot svg{display:block;fill:var(--ink)}
+.plot text{font-size:13px;font-variant-numeric:tabular-nums}
+.plot .name{font-weight:bold}
+.plot :is(.name,.tag){paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.plot .ground{fill:white}
+.plot .stripe{fill:#8a8a8a}
+.plot line{stroke:#111;shape-rendering:crispEdges}
+.plot .half{stroke:#c4c4c4}
+.plot .release{stroke-dasharray:4 3}
+.plot .main{fill:var(--accent)}
+.plot .bad{fill:#a11212}
+.plot .other{fill:#5a5a5a}
+.plot .running{fill:white;stroke:var(--accent)}
+.plot .bad.running{stroke:#a11212}
+.plot .spot{fill:none;stroke:#111;stroke-width:2px}
+.hand{position:absolute;cursor:crosshair;touch-action:pan-y}
+.graph .caption{min-height:1.45em;margin:4px 0 0;padding-left:60px;user-select:text}
+.telling table{font-variant-numeric:tabular-nums;user-select:text}
+.telling :is(td,th){padding:6px 10px;overflow-wrap:anywhere}
+.telling :is(td,th):not(:first-child){text-align:right;overflow-wrap:normal}
+.telling td:not(:first-child){white-space:nowrap}
+.telling tr+tr>td{border-top:1px solid #d5d5d5}
+.tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start;gap:16px}
+.named td small{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}
+  .busy i::before{background:#111}
+}
+/* High contrast of the system: its colours replace ours, so what was a background becomes a line. */
+@media (forced-colors:active){
+  :focus-visible,button.default:focus-visible{outline:3px solid Highlight}
+  .default{outline:2px solid ButtonText}
+  .row.selected,.leaf.selected,[aria-selected=true]>.leaf,.cell.selected>span,.suggest [aria-selected=true],.icon-bank [aria-pressed=true] span{forced-color-adjust:none;background:Highlight;
+    color:HighlightText}
+  .active .title{forced-color-adjust:none;background:Highlight;color:HighlightText}
+  .library tr.selected,.line.selected{outline:2px solid Highlight;outline-offset:-2px}
+  .tab[aria-selected=true],.event[aria-pressed=true],:is(.span,.toolbar) button[aria-pressed=true]{border:2px solid Highlight}
+  .badge::before,.twist::before,.signal,progress,.status::before{forced-color-adjust:none}
+  .banner,.window{border:2px solid CanvasText}
+  .plot svg{forced-color-adjust:none}
+  .plot{padding:4px;background:var(--sheet);color:#111}
+}
+
+/* Who shared a file: the name stays on one line beside a long description. */
+@media (min-width:700px){
+  .library :is(th,td):nth-child(3){max-width:180px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}

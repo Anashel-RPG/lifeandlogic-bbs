@@ -1,0 +1,7 @@
+/* follows: simple
+   Office: a grey desk, blue title bars, three boxes at the right of the title. The square values of base.css are its own. */
+#stage.office{background:#828282}
+:where(.office) .tab{margin-right:0;border-radius:3px 3px 0 0;background:#c0c0c0}
+:where(.office) .tab[aria-selected=true]{background:var(--sheet)}
+:where(.office) progress::-webkit-progress-value{background:repeating-linear-gradient(90deg,var(--accent) 0 9px,white 9px 11px)}
+:where(.office) progress::-moz-progress-bar{background:repeating-linear-gradient(90deg,var(--accent) 0 9px,white 9px 11px)}

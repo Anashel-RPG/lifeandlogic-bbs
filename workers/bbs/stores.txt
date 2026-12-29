@@ -1,0 +1,157 @@
+# where | kind | what it is | who reads it | how long | what an erase does with it
+Board.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Room.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Conference.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Directory.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Index.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Desk.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | no end | stays: a code that says nothing of anybody
+Person.sign/<code> | mark | that something of this object failed and the Watch was told. It goes when all is well | the object itself, so that it tells once | until an erase | self
+PrintIndex.person | row | which member an address belongs to, by the print of the address | the sign-in | until an erase | prints
+Tries.tries/ | state | what is counted, with times and nothing else, under the print of a network or of an address, under the number of a member, or for everybody. The object empties itself | the counted doors | 31 days | stays: each count ends by itself, and a print or a number names nobody
+ll-bbs-copies/copies/<account>/<class>/<name>/ | copy | the copy of the night of each object | the operator, to bring an object back after a loss | 30 days | stays: it leaves by itself after 30 days
+Person.agent | state | the key that casts a vote for the agent of the member, sealed by the portal: only the portal opens it. « Disconnect » and a second agent take it away | the Worker, for a vote and for the member's own marks. No page and no copy of the account ever holds it | until an erase | agent
+Person.agent-ask | state | a connection on its way: its proof, the session that asked, and where the member was | the Worker, when the person comes back | 10 minutes | self
+Person.agent-vote | state | the one vote that was pressed before the agent was there | the Worker, once, when the person comes back | 10 minutes | self
+Person.agent-ending | state | the keys that the portal still has to end | the job of the outbox, until the portal has answered | until an erase | agent
+Board.branches | mark | the conferences that everybody may see: name, purpose, last number. Written by each conference | the tree of every page, the public pages | no end | stays: it names no person
+Board.rooms | mark | the open rooms and how many people are in each one | the tree of every page | no end | stays: it names no person
+Board.notices | mark | the last 50 notices of the operator to everybody | every page, through the face of the board | no end | stays: it names no person
+Board.news | mark | what the open lines have not heard yet: a kind and an id, gone once told | the job « news » | no end | stays: it names no person
+Board.owed | mark | work owed to the lobbies, and on opening day to the first conferences | the outbox | no end | stays: it names no person
+Board.v | mark | the version of the tree | every page | no end | stays: it names no person
+Board.bell | mark | when the lobbies were told, and how many lines were open | the job « news » | no end | stays: it names no person
+Board.settings | mark | the two switches of the console: sign-ups, first posts that wait | the sign-in, the conferences, the console | no end | stays: it names no person
+Board.opened | mark | when the opening day was asked for and whether the bulletin boards were queued | the board itself | no end | stays: it names no person
+Board.release | mark | the last release that the open pages were told | the board itself | no end | stays: it names no person
+Board.ceiling/peak | mark | the busiest second of the day | the log of the night | no end | stays: it names no person
+Board.ceiling/said | mark | the last day when half of a ceiling was told | the log of the night | no end | stays: it names no person
+Board.dress | mark | the colours of the board and the line of its splash screen, by the operator | every page, with the tree | no end | stays: it names no person
+Room.lines | record | one line of talk: its number, who said it, its text, its time, and what the operator decided | the room, and the operator for one reported line | 30 days | rooms
+Room.members | row | the number of each member who has a place in a private room | the room, at each question | until an erase | rooms
+Room.asks | state | an invitation that waits: who asks, who is asked | the room, when somebody says yes | 30 days | rooms
+Room.here | state | who is in the room now, when a place that fell ends, who fell silent, and who does not show that they are online | the room, for its list of people | until an erase | rooms
+Room.about | record | the name of the room, what it is about, whether it is private, who made it | the room, at each question | until an erase | rooms
+Room.last | mark | the number of the last line | the room, for the next line | no end | stays: a number that says nothing of anybody
+Room.ended | mark | when the room ended | the room, so that it never opens again | no end | stays: a date that says nothing of anybody
+Room.entry:erased | mark | the number of an account that ended, with no name | the room alone, so that nothing late writes the person again | no end | stays: a number that names nobody
+Person.invitations | record | an invitation to a room: who asks, the room, the answer | the member, in Chat and in their MailBox | 30 days | self
+Person.chats | row | the private rooms where this member has a place | the member, in the list of their rooms | until an erase | self
+Person.talks | state | the rooms and the conferences where each session opened a line | the member's object, when a session ends | until an erase | self
+Room.owed | state | an invitation that has not reached the object of the person invited yet, by its number | the room, at its next ring | until an erase | rooms
+Room.ceiling/peak | mark | the busiest second of the day | the room, for its report of the night | no end | stays: it names no person
+Room.ceiling/said | mark | the day when the room last said that it is almost full | the room, for its report of the night | no end | stays: it names no person
+Conference.about | record | what the conference is: its name, its description, its parent, who sees it, who made it. After its end, only that it ended | its readers, the board's tree | until an erase | conferences
+Conference.now | mark | the version of its lists, the last number given and how many posts can be read | the edge copies, the lobby | no end | stays: it names no person
+Conference.rights | record | the role of each member who has one of their own, and who gave it, until it is taken back | each act, the controllers | until an erase | conferences
+Conference.inside | mark | the conferences inside this one, until one leaves | the tree, the end of a conference | no end | stays: it names no person
+Conference.posts | record | the posts, with the marks of their files. The text leaves 30 days after a removal or a refusal, and at once when the conference ends | its readers | until an erase | conferences
+Conference.acts | row | what was done with each post, and by whom. It leaves with the text of the post | the History of a post | until an erase | conferences
+Conference.heads | row | whose names the board wrote in a post, over a message that was sent on. It leaves with the text of the post | the visit of an erase | until an erase | conferences
+Conference.taken | mark | the messages that their author took back before they arrived | the arrival of a post | until an erase | conferences
+Conference.entry:erased | mark | the number of an account that ended, with no name | the conference alone, so that nothing late writes the person again | no end | stays: a number that names nobody
+Conference.quotes:<member>:<post> | state | what somebody who left wrote in one discussion, while their words leave the quotes of the others. It leaves with the last page | the visit of an erase | until an erase | conferences
+Conference.owed | state | what the conference owes, until it is sent: the tree, the places on the Desktops, the search, the author, the log | the job of the outbox | until an erase | conferences
+Conference.ceiling/peak | mark | the busiest second of the day | the measure of the night | no end | stays: it names no person
+Conference.ceiling/said | mark | the last day when half of a ceiling was told | the measure of the night | no end | stays: it names no person
+Conference.asks | row | who asked to join the BBS of a member, until somebody answered or they changed their mind | those who run it, the copy of an account | until an erase | conferences
+Conference.notices | record | what the operators announced here, twenty at most, and who wrote it | its readers | until an erase | conferences
+Person.dates | record | the dates that a member made, and those where they are invited with their answer | the calendar, the Desktop, the copy of the account | until an erase | self
+Person.guests | record | the guests of the dates that a member made: number, name, answer, when they hear of it | the date, the copy of the account | until an erase | self
+Person.dates-pace | state | how many invitations may leave now | the pace of the invitations | until an erase | self
+Conference.dates | record | the shared dates of a conference, with the number and the name of who made each one. They end with the conference | the calendar of who may read there | until an erase | conferences
+Person.settings | record | what the member chose in Settings, with the drawings of their Desktop | the page, the Directory's line, the sign-in | until an erase | self
+Person.layouts | record | the places of the windows, for each look and each size of screen | the page when it opens | until an erase | self
+Person.desk_icons | record | where the member put each icon of the Desktop, for each size of grid | the Desktop | until an erase | self
+Person.shortcuts | record | the shortcuts that the member put on the Desktop | the Desktop | until an erase | self
+Person.seats | view | the conferences where the member has a place of their own | the Desktop, the search | until an erase | self
+Person.marks | record | how far the member has read each conference | the Desktop, for the unread flags | until an erase | self
+Person.notices_read | record | the announcements that the member read in each conference | the window of a conference, for the unread flags | until an erase | self
+Person.first_reads | record | when the member read each post for the first time | the History of a post | until an erase | self
+Person.home | record | the number of the BBS that the member made, until it ends or somebody else runs it | the Desktop, the door that makes one | until an erase | self
+Person.uploads | row | each file that the member sent or is sending: its name, its size, its print, its place | the drafts, the letters, the profile, the space that is used | until an erase | files
+Person.upload_parts | state | the parts that the bucket has of an upload that is open | the upload that goes on after a cut | until an erase | files
+Person.lent | state | the letters with files that left for somebody, until that person or that conference has them, so that no file stays for a letter that never came | the clock, a day later | until an erase | files
+Conference.download_counts | mark | how many times a file of a post was downloaded, with no name. It ends with the conference | the File Library | no end | stays: a count that says nothing of anybody
+ll-bbs-files/files/ | record | each file once, as it was sent, under a number that says nothing | who has the letter, the post, the draft or the profile that shows it | until an erase | files
+ll-bbs-files/shut/ | mark | the print of each file that was sealed for the law, so that the same bytes open nowhere and are not taken again | every download and every new file | no end | stays: a print that says nothing of anybody
+ll-bbs-files/holds/ | state | who has each file: one empty mark for each letter, post and member | the end of a file, when the last one lets go | until an erase | files
+ll-bbs-files/late/ | state | the place of an upload that was stopped, looked at again a day later in case its last bytes landed after | the clock, and the second visit of an erase | until an erase | files
+Person.copy | state | where the copy of the account stands: its number, its date, its size, its last day | the window Copy of my account, the job that writes it | 7 days | self
+Person.copy_files | state | the files that the copy takes, with the place of each one | the job that writes the copy | 7 days | self
+Person.copy_pieces | state | the pieces of the copy, in order | the download of the copy | 7 days | self
+Person.cameBack | mark | when this object last came back from a copy, so that its end asks every place that the board can name | the job of the end | until an erase | self
+Person.leaving | state | where the end of the account stands: the number of the receipt, what each visit removed, the reason that an operator gave, and the name until the operator's log has lost it | the job of the end, the receipt | until an erase | self
+Person.entry:erased | mark | the number of an account that ended, with two dates and counts, and no name | the object itself, so that nothing late writes the person again | no end | stays: a number that names nobody
+ll-bbs-files/exports/<member>/<copy>/ | view | the copy of an account, in pieces | the member, signed in for less than 12 hours | 7 days | exports
+ll-bbs-files/receipts/ | mark | the receipt of an account that ended: a number of its own, dates and counts | whoever has the number | no end | stays: it names nobody
+Person.letters | record | each letter that this member sent, received or keeps as a draft, with its addresses, its text, the names of its files, and whose names the board wrote over a message that was sent on. It leaves 30 days after it went in the trash | this member's MailBox, their search, and the operator for a letter that was reported | until an erase | letters-files
+Person.letter_words | view | the words of those letters and of their files, from which no text can be read back. They leave with the letter | the search of this member | until an erase | self
+Person.named | view | which people each letter names, by their number. It leaves with the letter | the end of an account, to take the name out | until an erase | self
+Person.arrived | mark | the numbers of the letters that arrived, with no word of them. A number leaves 90 days after its letter | the arrival of a letter, so that none comes twice | until an erase | self
+Person.folders | record | the folders that this member made in the MailBox. One leaves 30 days after it went in the trash | this member's MailBox | until an erase | self
+Person.copies | record | to whom each letter went, blind copies too, and how each copy ended. It leaves with the letter | the author alone, in the letter, its History and the answer to Unsend | until an erase | self
+Person.mail_history | row | when a letter was made, sent, first read, downloaded, answered or taken back, and by whom. It leaves with the letter | the author, and each receiver for what they did themselves | until an erase | self
+Person.drafts | record | what is written and not sent yet, with the names still being typed. It leaves when it is sent or thrown away | this member alone, on each of their devices | until an erase | letters-files
+Person.sent | mark | the numbers of the drafts that were sent or thrown away, with no word of them | the send button, so that the same draft never leaves twice | until an erase | self
+Person.correspondents | view | the people this member wrote with, and the day of the last letter | the addresses that the page suggests to this member | until an erase | people
+Person.mail-pace | state | how many letters may leave now, and the numbers of the new people of the last day | the sending of a letter alone | until an erase | self
+Person.mail-words | mark | how far the words of the letters are made again, after a copy came back | the task that makes them | until an erase | self
+Person.mail-joining | mark | that the words of letters that left are still being joined out of the index | the task that joins them | until an erase | self
+Desk.cases | record | a report that was judged or waits: what was reported, who wrote it, who reported it, the decision and its reason. The words and the name of its author leave with the author, and the note and the name of its reporter leave with the reporter. The number, the decision and the reason stay, with no name | the operators, one case at a time; the reporter sees the decision | until an erase | desk
+Desk.cases.item | record | the words of a report and its files, with the names and the notes. The days run from the last decision, and a report that nobody decided stays whole | the operators, one case at a time | 180 days | desk
+Desk.cases.box | record | a sealed item, closed with a key of the board: the whole message, its author, where it was sent, the names of its files, the notes of the reports. The days begin on the day after the notice to the police | the police, by the one copy that an operator gives; no page shows it | 21 days | stays: sealed for the law
+Desk.reports | record | each report: who made it, when, the reason, the note | its author, in Reports and in the copy of their account; the operators see the count | until an erase | desk
+Desk.log | trail | what each operator and the board itself did: the time, the number of the member, the act, the reason. The name of a member who left is covered in each reason | the operators, in the log of the console | no end | stays: operator's log, which names a member by a number
+Desk.stands | record | the last suspension or bar of a member: the reason, its end, the prints of a barred address. It leaves with the member, but for the number and the prints of a barred address, which stay until an operator lifts the bar | the desk, to carry it out and to undo it | until an erase | desk
+Desk.notices | mark | the notices to every member: the text and how far their delivery is | every member | no end | stays: words of the operator that say nothing of anybody
+Desk.waits | mark | how many posts wait for an approval in each conference, while some wait, and the name of each private conference that nobody runs any more | the operators | no end | stays: a count that says nothing of anybody
+Desk.seated | state | the operators who opened the console in the last month | the desk, to tell their page of a new report | 30 days | desk
+Desk.settings | mark | the two switches of the console as the last operator left them | the desk, which owes them to the board | no end | stays: a setting that says nothing of anybody
+Desk.owed | mark | what the desk owes until it is sent: items to close, messages, suspensions, the end of an account, letters to the operators | the job of the outbox | no end | stays: numbers, and the reason that an operator typed for an erase. Both leave with the work
+Desk.calls | mark | the times of the last letters about reports, one hour of them | the desk, which sends five in an hour | no end | stays: times that say nothing of anybody
+Desk.ceiling/peak | mark | the busiest second of the day | the log of the night | no end | stays: it names no person
+Desk.ceiling/said | mark | the last time that the desk said it was near its ceiling | the measure of the night | no end | stays: it names no person
+Desk.entry:erased | mark | the number of an account that ended, with no name | the desk alone, so that a second visit writes nobody again | no end | stays: a number that names nobody
+Access.entries | mark | the operators, as « Operator 1 », with the counters of their sessions. The secret `OPERATORS` says who comes in | the operators' gate, at each request | no end | stays: a number, and no name
+Access.prints | mark | the prints of the operators' addresses | the operators' gate, at a sign-in | no end | stays: a print, and no address
+Access.access_lines | trail | who gave or took a place in the list of the operators | the operators | no end | stays: operator's log, which holds prints and no address
+Watch.alerts | mark | what fails on the board now: a code, a count, a time. It leaves a quarter of an hour after its repair | the operators, in the console and by email | no end | stays: codes that say nothing of anybody
+Watch.letters | mark | the letters of alert to the operators, for a month | the mail service | no end | stays: codes that say nothing of anybody
+Watch.once | mark | the reports of trouble already counted, for a month | the watch alone | no end | stays: random numbers
+Watch.began | mark | when the watch began | the watch alone, so that a missing copy is not told in the first days | no end | stays: a date that says nothing of anybody
+Watch.census | mark | the census of the night: the last night that was told, and while it goes on, its place in the two buckets and the sums so far. The place is one name of a copy or of a file, where the number of a member can be, and it goes as soon as the two buckets are read | the watch alone, which goes on after a cut | no end | stays: a date and sums that name nobody. The place, where a number can be, leaves with the work, and a new night writes over it
+Person.profile | record | the place, the text and the number of the picture of My Profile | every member who opens the profile, the Directory's line | until an erase | self
+Person.profile-held | record | the place, the text and the number of the picture of a profile that a report for the law closed, until the police have the notice or the operator gives it back | the object itself, to give the profile back when the report was a mistake; no page shows it | until an erase | self
+Person.here | state | whether a page of this member is open now, gone when the last page closes | the profile and the Directory, when the member chose to show it | until an erase | self
+Person.blocks | record | the people that this member blocked, with the name and the date of that day, until the member unblocks them | this member's own pages, the mail, the chat | until an erase | self
+Directory.names | record | every name that is taken, and for 30 days the names that a member left | the Directory alone, when somebody chooses a name | until an erase | directory
+Directory.people | view | name, place, chat and online mark of the members who are listed now | every member, in the Directory | until an erase | directory
+Directory.words | view | the words of those names, without capitals and accents | the search of the Directory | until an erase | directory
+Directory.owed | state | what the Directory still has to tell its neighbours | the Directory alone | until an erase | directory
+Directory.ceiling/peak | mark | the busiest second of the day | the log of the night | no end | stays: it names no person
+Directory.ceiling/said | mark | the last day when half of a ceiling was told | the log of the night | no end | stays: it names no person
+Directory.entry:erased | mark | the number of an account that ended, with no name | the Directory alone, so that nothing late writes the person again | no end | stays: a number that names nobody
+Index.places | row | which post holds the words of the same number: its conference, its number and its author's number, while the post can be read | the search | until an erase | words
+Index.words | view | the words of the posts that can be read, with no text to read back | the search | until an erase | words
+Index.sources | mark | the conferences whose words are here, and how far their posts were asked again | the job that builds the index | no end | stays: it names no person
+Index.owed | mark | empty: the index owes nothing to anybody | the job of the outbox | no end | stays: it names no person
+Index.joining | mark | that the pages of the index are being joined, so that removed words leave them | the job that joins them | no end | stays: it names no person
+Index.entry:erased | mark | the number of an account that ended, with no name | the index alone, so that a post that arrives late is not found | no end | stays: a number that names nobody
+Index.ceiling/peak | mark | the highest measure of the day, against the ceilings of the settings | the job that watches the ceilings | no end | stays: it names no person
+Index.ceiling/said | mark | the last ceiling that was told to the operator | the job that watches the ceilings | no end | stays: it names no person
+Person.facts | record | the name, the standing, the language, the zone, the day of joining, and the reason of a suspension | every door, and the operator | until an erase | self
+Person.agreed | record | the days when the member said yes to the age and to the rules | the member's copy of the account, and the operator when somebody asks | until an erase | self
+Person.arrival | state | the language and the last request of somebody who has not chosen a name | the alarm that ends an unfinished account | 30 days | self
+Person.hold | state | what the list of operators gave at the sign-in, by prints | the gate of the operator, at each request | until an erase | self
+Person.sessions | state | the sessions, by the print of their secret: device, first time, last time, end | the gate, and the Session Status | 90 days | self
+Person.arrivals | state | the browser of a session, by the print of its mark | the sign-in | 90 days | self
+Person.again | state | the sessions that a new one replaces, by their prints and with the word that each one hears, until the first use of the new one | the gate, at each request | until an erase | self
+Person.brought | state | the link that made each session, both by their prints | the sign-in, and the sign-out | until an erase | self
+Person.listed | state | the print of the address, which finds it in the two lists of the operator | the choice of a name, and the letters | until an erase | self
+Person.tries/ | mark | the times of the links that left for this address in one day | the letters | until an erase | self
+Person.links | state | the links that were sent, by the print of their secret | the sign-in | 24 hours | self
+Person.ways | record | the address of the member, sealed. The key is in another Worker | the letters | until an erase | self
+Person.prints | row | the prints of the address that lead to this member | the erase, and a barred address | until an erase | prints
+Person.traces | row | the places outside where this member left something, by number | the erase | until an erase | self
+Person.owed | state | the work owed to others, by number | the alarm | until an erase | self
+PrintIndex.person | row | a print of an address, and the number that has it. A barred address leads to a number that nobody has | the sign-in | until an erase | prints

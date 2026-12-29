@@ -1,0 +1,181 @@
+// follows: simple
+// The words of the reports and of the operator's windows in Korean.
+import { number } from '../../kit/words';
+import type { Pack } from '../types';
+
+const REFUSED = {
+  old: '이 항목의 본문은 BBS에서 사라져 되돌릴 수 없습니다. 신고는 종결할 수 있습니다.',
+  barred: '이용 금지된 회원입니다. 이용 정지로 바꾸면 주소가 다시 열립니다. 그렇게 하려면 먼저 “회원” 창에서 이용 금지를 해제하세요.',
+  kept: '운영자인 회원입니다. 먼저 BBS 운영자 목록에서 이 주소를 빼세요.',
+} as const;
+const THING: Readonly<Record<string, string>> = { post: '글', letter: '개인 메시지', line: '채팅 줄', profile: '프로필', file: '파일', other: '항목' };
+const thing = (kind: string | undefined): string => THING[kind ?? ''] ?? THING['other']!;
+const cases = (n: number): string => `신고 ${number(n)}건`, members = (n: number): string => `회원 ${number(n)}명`, requests = (n: number): string => `요청 ${number(n)}건`, errors = (n: number): string => `오류 ${number(n)}건`;
+const inAll = (n: number): string => `파일 ${number(n)}개`;
+const EACH = { hour: '1분', day: '15분', days: '하루' } as const;
+
+export const ops: Pack['ops'] = {
+  REASON: {
+    spam: '스팸 또는 광고', harass: '괴롭힘 또는 위협', hate: '혐오', illegal: '불법 콘텐츠', copyright: '저작권',
+    child: '아동의 성적이거나 폭력적인 이미지', underage: '16세 미만인 사람', other: '다른 이유',
+  },
+  REFUSED,
+  THING,
+  REPORT: {
+    title: '신고', welcome: '환영 화면의 그림', reason: '이유', what: '있었던 일', cancel: '취소', send: '신고 보내기', sending: '신고를 보내는 중…',
+    promise: 'BBS 운영자가 신고를 읽습니다. 상대방에게는 누가 신고했는지 알리지 않습니다.',
+    child: '이 항목은 모든 사람에게 바로 닫히고 운영자가 경찰에 알립니다. 복사하지 말고 누구에게도 보내지 마세요. 지금 위험에 처한 아이가 있으면 911이나 지금 있는 곳의 긴급 전화로 연락하세요.',
+    sure: '아동 이미지 신고', sureText: '아동의 성적이거나 폭력적인 이미지를 신고하려고 합니다. 이 항목은 모든 사람에게 바로 닫히고 운영자가 경찰에 알립니다. 다른 문제라면 돌아가서 다른 이유를 고르세요.',
+    back: '돌아가기', yes: '이 신고 보내기',
+    choose: '이유를 고른 다음 신고를 보내세요.',
+    nothing: '여기에는 신고할 것이 없습니다. 글이나 메시지, 채팅 줄, 파일, 프로필을 연 다음 “신고…” 명령을 고르세요.',
+    by: (kind: string, who: string, where = ''): string => `${who} 님의 ${thing(kind)}${where ? ` · ${where}` : ''}`,
+    untitled: '(제목 없음)', received: '신고 접수', number: '번호', sent: '보낸 때', later: '운영자의 답변은 “신고 내역” 창에 나타납니다.', all: '신고 내역 열기', done: '완료',
+    unsent: '신고를 보내지 않았습니다', unsentText: '창을 닫으면 쓴 내용이 사라집니다.', keep: '계속 쓰기', discard: '버리기',
+  },
+  REPORTS: {
+    title: '신고 내역', label: '내 신고 내역', number: (n: string): string => `신고 ${n}`, about: '이유', sent: '보낸 때', answer: '답변',
+    waiting: '답변 대기 중', answered: '답변 완료', none: '운영자가 이 신고를 종결했습니다.', older: '이전 신고',
+    order: (n: number, more: boolean): string => `${cases(n)}${more ? ' 초과' : ''}, 최신순`,
+  },
+  CONSOLE: {
+    title: '운영자 콘솔',
+    members,
+    online: (n: number): string => `온라인 ${number(n)}명`, letters: (n: string, most: string): string => `오늘 보낸 이메일 ${most}통 중 ${n}통`,
+    tabs: '처리할 일', open: '결정할 신고', closed: '결정한 신고', pending: '승인할 글',
+    sealed: '경찰을 위해 봉인', acts: '운영자의 작업', order: '최신순', most: '관리자가 없는 게시판부터, 그다음 글이 많은 순',
+    unled: '관리자 없음', name: '“관리자 없음” 표시가 있는 게시판은 운영하는 사람이 없습니다. 게시판을 열고 누군가에게 이 역할을 주세요.',
+    reason: '이유', what: '신고된 것', number: '번호', at: '접수', conference: '게시판', waits: '대기',
+    by: (kind: string, who: string): string => `${who} 님의 ${thing(kind)}`, profile: (who: string): string => `${who} 님의 프로필`, times: cases,
+    messages: (n: number): string => `글 ${number(n)}개`, older: '이전 신고', noneDecided: '아직 결정한 신고가 없습니다.',
+    settings: 'BBS 설정', signUps: '새 회원 가입 허용', holdNew: '새 회원의 첫 글은 승인을 받은 뒤 공개',
+    why: '기록에 남길 이유', save: '설정 저장', undo: '되돌리기', saving: '설정을 저장하는 중…', saved: '설정을 저장했습니다.', needWhy: '이유를 쓰세요. 내 이름과 함께 기록에 남습니다.',
+    shut: '방문자에게 가입이 닫혔다고 표시됩니다. 회원은 전과 같이 이용합니다.', opened: '16세 이상이면 누구나 계정을 만들 수 있게 됩니다.',
+    held: '새 회원의 첫 글은 승인자를 기다립니다.', free: '새 회원의 글이 바로 나타납니다.',
+  },
+  VERDICT: {
+    nothing: { label: '신고 종결', more: '항목은 그대로 남습니다.', act: '신고 종결', done: '조치 없이 종결함' },
+    shows: { label: '신고를 종결하고 항목 공개', more: '모든 사람이 항목을 다시 볼 수 있고 작성자는 이유를 받습니다.', act: '종결하고 항목 공개', done: '항목을 다시 공개함' },
+    fold: { label: '항목 접기', more: '다른 회원에게는 그 자리에 한 줄만 보이고 열 수 없습니다. 작성자는 이유를 받습니다.', act: '항목 접기', done: '항목을 접음' },
+    line: { label: '채팅 줄 접기', more: '채팅방에서 아무도 이 줄을 읽을 수 없게 됩니다. 작성자는 이유를 받습니다.', act: '채팅 줄 접기', done: '채팅 줄을 접음' },
+    restore: { label: '항목 다시 공개', more: '모든 사람이 다시 볼 수 있고 작성자는 이유를 받습니다.', act: '항목 공개', done: '항목을 다시 공개함' },
+    remove: { label: '항목 내리기', more: '아무도 읽을 수 없게 됩니다. 작성자는 이유가 적힌 메시지를 받습니다.', act: '항목 내리기', done: '항목을 내림' },
+    whole: {
+      label: '이 파일이 든 글 또는 메시지 내리기', more: '본문과 다른 파일까지 아무도 읽을 수 없게 됩니다. 작성자는 이유가 적힌 메시지를 받습니다.',
+      act: '전체 내리기', done: '전체를 내림',
+    },
+    suspend: {
+      label: '회원 이용 정지', more: '모든 기기에서 바로 로그아웃되고 이유를 읽게 됩니다. 글과 메시지는 남습니다.', act: '이용 정지', done: '회원을 이용 정지함',
+    },
+    ban: {
+      label: '회원 이용 금지', more: '계정이 닫히고 그 주소로는 다시 가입할 수 없습니다. 이유는 이메일로 갑니다.', act: '이용 금지', done: '회원을 이용 금지함',
+    },
+    free: {
+      label: '항목 되돌리기', more: '잘못된 신고일 때 고르세요. 항목이 다시 열리고 신고는 결정을 기다립니다.', act: '항목 되돌리기', done: '항목을 되돌림',
+    },
+    seal: {
+      label: '경찰을 위해 항목 봉인', more: '운영자를 포함한 모든 사람에게 바로 닫히고 사본은 증거로 보관됩니다. 되돌릴 수 없습니다.', act: '항목 봉인', done: '항목을 봉인함',
+    },
+  },
+  SHORT: { words: '이유를 몇 마디로 쓰세요.' },
+  DAYS: [['1', '1일'], ['3', '3일'], ['7', '7일'], ['30', '30일'], ['90', '90일'], ['none', '기한 없음']],
+  CASE: {
+    title: '사건', reported: cases, head: (n: string): string => `신고 ${n}`, about: '대상', at: '접수', by: '신고한 사람', times: '신고 횟수', note: '신고 내용', state: '상태',
+    open: '결정 대기', closed: '결정됨', sealed: '봉인됨', folded: '접힘', close: '닫기', again: '다시 결정',
+    within: (what: string, where: string): string => `${what} · ${where}`, item: '신고된 항목',
+    before: '그 앞', after: '그 뒤', gone: '항목이 더 이상 존재하지 않습니다. 신고는 여기에 남습니다.',
+    untitled: '(제목 없음)', download: '내려받기', downloadIt: (name: string): string => `“${name}” 내려받기`,
+    decision: '결정', days: '기간', why: '이유', choose: '결정', needChoice: '먼저 결정을 고르세요.',
+    reads: { both: '신고한 사람과 작성자가 모두 이 이유를 받습니다.', reporter: '신고한 사람이 이 이유를 받습니다.',
+      nobody: '이 이유는 기록에 남습니다. 신고한 사람은 항목이 봉인되었다는 내용만 읽습니다.' },
+    needWhy: '이유를 쓰세요.',
+    deciding: '결정을 적는 중…', decided: '결정을 내렸고 신고한 회원이 답변을 받았습니다.',
+    aged: '신고 내용은 결정하고 180일 뒤에 BBS에서 사라졌습니다.',
+    withheld: '다른 사건과 함께 경찰을 위해 봉인된 항목입니다.', closeIt: '이 신고는 종결할 수 있습니다.', meanwhile: '그사이 경찰을 위해 항목이 봉인되었습니다. 지금 보이는 것이 현재 사건입니다.',
+    newer: '그사이 다른 신고가 들어왔습니다. 지금 보이는 것이 현재 사건입니다.', over: '법정 기한이 끝나 봉인된 항목을 폐기했습니다.',
+    sealedNow: '항목을 봉인했습니다. 이 창의 단계를 따르세요.', freed: '항목이 다시 열렸습니다. 이제 신고를 결정하세요.', written: '통지를 기록에 남겼습니다.',
+  },
+  SEALED: {
+    facts: '봉인된 항목', told: '경찰 통지', notYet: '아직', ends: '보관 기한', file: (n: number, all: number): string => (all === 1 ? '파일' : `파일 ${n}`),
+    given: '사본 전달', print: (p: string): string => `SHA-256 값 ${p}`,
+    checked: (when: string): string => `이 단계는 ${when} 기준으로 법과 대조해 확인했습니다. 법률 자문이 아닙니다.`, close: '닫기',
+    mistake: '잘못 보낸 신고', mistakeText: '항목은 닫혀 있고 경찰 통지를 적기 전까지 본문은 제자리에 있습니다. 잘못된 신고라는 것을 알게 되면 항목을 되돌리세요. '
+      + '신고한 회원에게 물어보되 항목에 무엇이 보이는지는 묻지 마세요.',
+    known: '알게 된 경위', knownHint: '내 이름과 함께 기록에 남습니다.', needKnown: '잘못된 신고라는 것을 어떻게 알았는지 쓰세요.', free: '항목 되돌리기',
+    freeSure: '이 항목을 되돌릴까요?', freeText: '항목을 볼 수 있던 모든 사람에게 다시 보입니다. 확신이 없으면 닫힌 상태로 두고 경찰에 알리세요.', keep: '닫힌 상태로 두기',
+    police: '경찰 통지', day: '날짜', time: '시간', words: '통지한 곳', wordsHint: '경찰 기관과 그곳의 사건 번호를 쓰세요. 법정 기한은 이 통지부터 시작되고 항목은 더 이상 되돌릴 수 없습니다.',
+    write: '사건에 통지 적기', needDay: '통지한 날짜와 시간을 넣으세요. 지금보다 늦을 수 없습니다.', needWords: '통지한 경찰 기관을 쓰세요.',
+    copy: '경찰에 줄 사본', once: 'BBS는 이 사본을 파일 하나로 한 번만 줍니다. 파일은 절대 열지 마세요. 경찰관이 요청할 때 사본을 둘 기기에서 받으세요.',
+    asked: '요청한 사람', askedHint: '내 이름과 함께 기록에 남습니다.', needAsked: '사본을 요청한 경찰관의 이름을 쓰세요.',
+    take: '하나뿐인 사본 저장', retake: '같은 사본 저장',
+    broken: (hour: string): string => `내려받기가 중단되었으면 ${hour} 전에 같은 사본을 다시 저장하세요. 시도할 때마다 기록에 남습니다.`, copying: '사본을 준비하는 중…',
+    short: '누구인지 몇 마디로 쓰세요.',
+    saved: '사본을 이 기기의 다운로드로 보내고 있습니다. 도착했는지 확인하세요. 사본의 지문값은 이 창에 있습니다.',
+    first: '먼저 경찰 통지를 적으세요.', already: '이미 전달한 사본입니다. 사본을 받은 운영자만 한 시간 동안 다시 저장할 수 있습니다.',
+  },
+  MEMBERS: {
+    title: '회원', label: '회원', order: '이름순',
+    search: '이름', name: '이름', seen: '마지막 접속', reports: '신고', standing: '계정', suspend: '이용 정지…', unsuspend: '이용 정지 또는 금지 해제…',
+    ban: '이용 금지…', erase: '계정 삭제…', unbar: '금지된 주소…',
+    shown: (n: number, more: boolean): string => `${more ? '처음 ' : ''}${members(n)}`, more: '회원 더 보기',
+    standings: { new: '가입 전', member: '회원', suspended: '이용 정지', leaving: '탈퇴 중', barred: '이용 금지' },
+  },
+  ACT: {
+    suspend: { title: '회원 이용 정지', act: '이용 정지',
+      text: (who: string): string => `${who} 님은 모든 기기에서 바로 로그아웃되고 이유를 읽게 됩니다. 글, 메시지, 파일은 남고 계정 사본을 받거나 계정을 삭제할 수 있습니다.` },
+    unsuspend: { title: '계정 다시 열기', act: '계정 열기', text: (who: string): string => `${who} 님은 바로 다시 로그인할 수 있습니다. 메시지, 파일, 설정은 그대로 있습니다.` },
+    ban: { title: '회원 이용 금지', act: '이용 금지', text: (who: string): string => `${who} 님의 계정이 닫히고 그 주소로는 다시 가입할 수 없습니다. 이유는 이메일로 갑니다.` },
+    erase: { title: '계정 삭제', act: '삭제…',
+      text: (who: string): string => `16세 미만인 사람의 경우처럼 사실을 확인한 뒤에 하세요. ${who} 님의 계정이 영구히 끝납니다. 그 전에 한 번 더 묻습니다.` },
+    sure: { title: '이 계정을 영구히 삭제할까요?', act: '영구 삭제', keep: '계정 유지',
+      text: (who: string, num: string): string => `${who} 님(${num})의 프로필, 메일함, 파일, 설정이 삭제됩니다. `
+        + '다른 사람이 받은 메시지는 남고 보낸 사람은 “탈퇴한 회원”으로 표시됩니다. '
+        + '답글이 있는 글은 “작성자가 내린 글”로 바뀝니다. 되돌릴 수 없습니다.' },
+    days: '기간', why: '이유', cancel: '취소', needWhy: '이유를 쓰세요. 기록에 남고 해당 회원이 읽을 수 있습니다.', doing: '잠시 기다려 주세요…', number: '번호', close: '닫기',
+    nobody: '이 번호의 회원이 없습니다. “회원” 창을 열고 거기에서 고르세요.',
+    refused: { barred: REFUSED.barred, kept: REFUSED.kept, self: '자기 계정에는 할 수 없는 작업입니다.', gone: '이미 끝난 계정입니다. 바꿀 것이 남아 있지 않습니다.',
+      'suspend-first': '먼저 회원을 이용 정지하세요. 계정은 이용 정지된 뒤에만 삭제할 수 있습니다.',
+      sealed: '이 회원의 항목이 경찰을 위해 봉인되어 있습니다. 계정은 법정 기한이 끝날 때까지 남습니다.' },
+    done: { suspend: (who: string): string => `${who} 님을 이용 정지했습니다.`, unsuspend: (who: string): string => `${who} 님의 계정을 다시 열었습니다.`,
+      ban: (who: string): string => `${who} 님을 이용 금지했습니다.`, erase: (who: string): string => `${who} 님의 계정을 삭제하는 중입니다.` },
+  },
+  UNBAR: {
+    title: '금지된 주소', head: '금지된 주소',
+    text: '계정이 끝난 뒤에도 주소는 금지된 상태로 남습니다. 금지를 해제하려면 여기에 주소를 입력하세요. 금지된 적이 없는 주소에도 같은 답이 나오므로 바르게 입력했는지 확인하세요.',
+    email: '주소', act: '금지 해제', needEmail: '이메일 주소를 끝까지 입력하세요.', needWhy: '이유를 쓰세요. 주소 없이 내 이름과 함께 기록에 남습니다.',
+    close: '닫기', done: '금지된 주소였다면 이제 해제되었습니다.',
+  },
+  NOTICE: {
+    title: '모두에게 알림', text: '알림', mail: '모든 메일함에도 넣기', send: '모두에게 보내기', cancel: '취소',
+    need: '먼저 알림을 쓰세요.', sending: '알림을 보내는 중…', done: '알림을 보냈습니다.',
+    now: '지금 있는 사람과 나중에 들어오는 사람 모두의 화면 위쪽에 나타나고 닫을 때까지 남습니다. 내 이름과 함께 기록에 남습니다.',
+    unsent: { title: '보내지 않고 나갈까요?', text: '이 창에 입력한 내용을 보내지 않았습니다.', leave: '보내지 않음' },
+    up: '지금 화면에 있는 알림', down: '알림 내리기', taking: '알림을 내리는 중…', gone: '알림을 내렸습니다.',
+  },
+  LOG: { title: '기록', label: '운영자의 작업', order: '최신순', at: '때', who: '사람', what: '작업과 이유', more: '이전 기록' },
+  TELEMETRY: {
+    title: '텔레메트리', pages: '텔레메트리 항목', range: '범위', ranges: { hour: '1시간', day: '하루', days: '90일' }, refresh: '새로 고침', asking: '잠시 기다려 주세요…', fresh: '수치가 최신 상태입니다.',
+    at: (when: string): string => `${when} 기준`, since: (when: string): string => `${when}부터 집계`, busy: '요청이 많은 순', heaviest: '용량이 큰 순',
+    nobody: '아직 집계된 요청이 없습니다.',
+    requests: '요청', errors: '오류', half: '보통 걸리는 시간', slow: '가장 느린 10%가 시작되는 시간', halfShort: '보통', slowShort: '느린 10%',
+    ways: '들어오는 길, 요청이 많은 순', way: '들어오는 길', doors: { page: 'BBS의 페이지', none: '존재하지 않는 주소', other: '알 수 없음' },
+    openLines: '열려 있는 바탕 화면의 연결은 닫힐 때 집계됩니다.',
+    now: '지금', today: '오늘', uncounted: '집계 안 됨', striped: '줄무늬: 집계 안 됨.', quiet: '요청이 없습니다.',
+    column: (n: number, bad: number): string => `${requests(n)}, ${errors(bad)}`, release: (tags: string): string => `릴리스 ${tags}.`,
+    busiest: (range: keyof typeof EACH, when: string, n: number): string => `요청이 가장 많은 ${EACH[range]}: ${when}, ${requests(n)}.`,
+    graph: (range: keyof typeof EACH, first: string): string => `${first}부터 지금까지 ${EACH[range]} 단위의 요청과 오류.`, allErrors: (n: number): string => `모두 ${errors(n)}.`,
+    releases: (all: string): string => `릴리스: ${all}.`, releaseAt: (tag: string, when: string): string => `${tag} (${when})`,
+    hand: { hour: '1분 구간', day: '15분 구간', days: '하루 구간' },
+    objects: '객체', object: '클래스', many: '객체 수', held: '보관 행', calls: '호출', read: '읽은 행', wrote: '쓴 행',
+    census: '야간 사본으로 셉니다. 끝난 계정도 17일까지는 포함될 수 있습니다.', nextNight: '객체 수와 보관 행은 다음 야간 집계 때 나옵니다.',
+    noCopy: (names: readonly string[]): string => `야간 사본이 없어 셀 수 없는 클래스: ${names.join(', ')}.`,
+    night: (day: string): string => `${day} 야간 집계`, noNight: '아직 야간 집계가 없습니다',
+    files_: '파일', files: '회원의 파일', copies: '야간 사본', nextFiles: '파일은 밤에 집계합니다. 수치는 다음 야간 집계 때 나옵니다.', inFiles: inAll,
+    number: '파일 수', weight: '용량', purpose: '용도', type: '형식', copyOf: '사본의 대상', nights: '밤', weights: '최근 90일 밤마다 잰 회원 파일과 사본의 용량.',
+    purposes: { posts: '글', letters: '개인 메시지', loose: '보내지 않았거나 프로필에 있음', marks: '표식', accounts: '계정 사본', receipts: '확인서', other: '기타' },
+    types: { png: 'PNG', jpeg: 'JPEG', gif: 'GIF', webp: 'WebP', txt: '텍스트', pdf: 'PDF', zip: 'ZIP', mp3: 'MP3', wav: 'WAV', mp4: 'MP4', other: '기타', unread: '읽을 수 없음' },
+    grew: (day: string, a: string, b: string, c: string, d: string): string => `${day} 이후 용량 변화: 파일 ${a} → ${b}, 사본 ${c} → ${d}.`,
+    nightly: (files: string, n: number, copies: string, m: number): string => `회원의 파일 ${files} (${inAll(n)}), 사본 ${copies} (${inAll(m)})`,
+  },
+  VIEW: { busy: '잠시 기다려 주세요…', again: '다시 시도' },
+};

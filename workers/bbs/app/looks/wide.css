@@ -1,0 +1,56 @@
+/* follows: simple
+   More room than the model: the stage fills the screen, windows keep their size, nothing is scaled. Then the finger on a tablet. */
+@container (min-width:960px){
+  .grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+  .text{max-width:92ch}
+  .icon-bank{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+}
+@media (pointer:coarse) and (min-width:700px){
+  #menubar{height:44px}
+  #notice{top:46px}
+  #ground{top:44px}
+  #menubar button{padding-inline:14px}
+  #menu .cmd{min-height:44px}
+  .title,:where(.stripes) .title{height:44px}
+  .titlebutton,:where(.early) .titlebutton{position:relative;width:26px;height:26px;min-height:0;margin:0 9px}
+  .titlebutton::before,:where(.stripes) .titlebutton::before{content:"";position:absolute;inset:-9px}
+  :where(.stripes) .titlebutton{flex-basis:20px;width:20px;height:20px;margin:0 12px}
+  :where(.stripes) .titlebutton::before{inset:-13px}
+  :where(.stripes) .titlebutton[data-go=zoom]::after{width:9px;height:9px}
+  :where(.stripes) .titlebutton[data-go=shade]::after{top:8px}
+  .window.small{height:52px!important}
+  :where(.stripes) .window.shaded{height:47px!important}
+  .tool,:where(.stripes) .tool{width:44px;height:44px}
+  .tool .glyph{width:28px;height:28px}
+  #palette{grid-template-columns:repeat(2,44px);width:99px}
+  .early #ground{right:110px}
+  #palette .grip{height:30px}
+  .row,.cols,.leaf{height:44px}
+  .twist{width:44px;height:44px}
+  [aria-expanded]>.leaf>.twist::before{top:16px;left:16px}
+  button,.form button,.file-action,.library :is(button,.file-action),.tab,.tab[aria-selected=true],.span button,.banner button{min-height:44px}
+  .span button{min-width:44px}
+  .form :is(input,select),:is(.form,.text,.paper) .choice,.form .choices .choice{min-height:44px}
+  .form>.choice{margin-block:0}
+  :is(.form,.text,.paper) .choice input{width:22px;height:22px;min-height:0}
+  .summary button.bare{display:inline-flex;align-items:center;margin-block:0;padding-block:0}
+  .byline,.line .byline{min-height:0}
+  .byline::before{inset:-15px -4px}
+  [data-win=directory] .facts .byline::before{inset-inline:-14px}
+  [data-win=access] tr[data-item]>td{height:44px}
+  .bottom{height:26px}
+  .bottom>i,:where(.stripes) .bottom>i{position:relative;height:25px;width:26px;overflow:visible}
+  .bottom>i::before{content:"";position:absolute;inset:-18px 0 0 -18px}
+  .sort{min-height:44px;height:100%;margin-bottom:0;padding-block:1px}
+  .divider{position:relative;height:16px}
+  .divider::before{content:"";position:absolute;inset:-28px 0 0}
+  .splitter{width:16px}
+  .split{grid-template-columns:var(--split,240px) 16px minmax(0,1fr)}
+  .month .event,.month .date,.month .others{min-height:26px}
+  .week td:has(.event+.event) .event{min-height:44px}
+  .suggest li{min-height:44px;align-items:center}
+  .form .names input,.name,.form .name button{min-height:44px;height:44px}
+  .form .name button{width:44px}
+  .name button::before{inset:16px}
+  .name span{line-height:42px}
+}

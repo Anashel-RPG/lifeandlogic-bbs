@@ -1,0 +1,16 @@
+Person.facts | record | the name, the standing, the language, the zone, the day of joining, and the reason of a suspension | every door, and the operator | until an erase | self
+Person.agreed | record | the days when the member said yes to the age and to the rules | the member's copy of the account, and the operator when somebody asks | until an erase | self
+Person.arrival | state | the language and the last request of somebody who has not chosen a name | the alarm that ends an unfinished account | 30 days | self
+Person.hold | state | what the list of operators gave at the sign-in, by prints | the gate of the operator, at each request | until an erase | self
+Person.sessions | state | the sessions, by the print of their secret: device, first time, last time, end | the gate, and the Session Status | 90 days | self
+Person.arrivals | state | the browser of a session, by the print of its mark | the sign-in | 90 days | self
+Person.again | state | the sessions that a new one replaces, by their prints and with the word that each one hears, until the first use of the new one | the gate, at each request | until an erase | self
+Person.brought | state | the link that made each session, both by their prints | the sign-in, and the sign-out | until an erase | self
+Person.listed | state | the print of the address, which finds it in the two lists of the operator | the choice of a name, and the letters | until an erase | self
+Person.tries/ | mark | the times of the links that left for this address in one day | the letters | until an erase | self
+Person.links | state | the links that were sent, by the print of their secret | the sign-in | 24 hours | self
+Person.ways | record | the address of the member, sealed. The key is in another Worker | the letters | until an erase | self
+Person.prints | row | the prints of the address that lead to this member | the erase, and a barred address | until an erase | prints
+Person.traces | row | the places outside where this member left something, by number | the erase | until an erase | self
+Person.owed | state | the work owed to others, by number | the alarm | until an erase | self
+PrintIndex.person | row | a print of an address, and the number that has it. A barred address leads to a number that nobody has | the sign-in | until an erase | prints

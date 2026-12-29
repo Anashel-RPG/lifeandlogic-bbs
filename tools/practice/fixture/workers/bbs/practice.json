@@ -1,0 +1,1 @@
+{ "host": "next.example.com", "standIn": "ll-bbs-stand-in-next", "routes": [], "crons": [], "vars": { "HOSTS": "fixture.next.example.com" } }

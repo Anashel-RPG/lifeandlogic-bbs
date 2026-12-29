@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "target": "ES2024", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2024"], "types": ["@cloudflare/workers-types", "@cloudflare/vitest-plugin/types"],
+    "strict": true, "noUncheckedIndexedAccess": true, "noImplicitOverride": true, "noEmit": true, "skipLibCheck": true, "resolveJsonModule": true,
+    "verbatimModuleSyntax": true, "erasableSyntaxOnly": true, "allowImportingTsExtensions": true
+  },
+  "files": ["test/kit/words.test.ts", "test/kit/page.d.ts"],
+  "include": ["workers/*/src", "test"],
+  "exclude": ["test/*-page", "test/kit", "test/shell", "test/looks", "test/tongues", "test/people/picks.test.ts", "test/search/trail.test.ts"]
+}

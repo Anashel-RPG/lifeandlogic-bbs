@@ -1,0 +1,6 @@
+{
+  "host": "bbs-next.example.com",
+  "standIn": "ll-bbs-stand-in-next",
+  "routes": [],
+  "crons": []
+}

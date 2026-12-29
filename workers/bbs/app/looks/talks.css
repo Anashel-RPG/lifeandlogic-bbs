@@ -1,0 +1,198 @@
+/* follows: simple
+   A conference: its discussions, the message beside them, and the name that a tool shows. The last sheet, so its measures win over those of the lists. */
+/* Only this content gives the scroll to its children. */
+.conference{display:flex;flex-direction:column;overflow:clip}
+.places{flex:none;height:var(--split,111px);max-height:55%;overflow:auto;overscroll-behavior:contain}
+/* More than four folders: every line of them shows. */
+.places:has(>:nth-child(5)){height:var(--split,auto)}
+:where(.conference)>.divider{flex:none}
+.correspondence{display:grid;flex:1;min-height:0;grid-template-columns:var(--split,62%) 5px minmax(0,1fr)}
+.single{grid-template-columns:minmax(0,1fr)}
+.mail-list{display:flex;flex-direction:column;min-height:0}
+.scroll{position:relative;min-width:0;min-height:0;overflow:auto;overscroll-behavior:contain;background:white}
+.mail-rows{flex:1;scroll-padding-top:22px}
+.mail-rows :where(.list>div:first-child){position:sticky;top:0;z-index:1}
+.order{flex:none;gap:3px;padding:3px 12px 3px 7px;border-bottom:1px solid #888;background:var(--sheet);box-shadow:inset 0 1px white}
+.order :is(.joined>button,button:not(.bare)){min-height:24px;padding:3px 9px}
+.order button:where([aria-pressed=true]){background:white;box-shadow:var(--sunk);font-weight:bold}
+.order>label{display:flex;align-items:center;min-height:24px}
+.order>:where(label:first-child){margin-right:8px}
+.joined{display:flex}
+.joined>button{border-radius:0}
+.joined>button+button{margin-left:-1px}
+.refresh{display:grid;place-items:center;width:26px;height:24px;margin-right:6px;cursor:pointer}
+.refresh :where(.glyph){width:18px;height:18px}
+.turning :where(.glyph){animation:turn .5s linear infinite}
+@keyframes turn{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.turning :where(.glyph){animation:none;opacity:.5}}
+.order input{accent-color:var(--ink);flex:none}
+@media (min-width:700px){
+  .open-filter,.pick-order{display:none}
+  .places{grid-template-columns:repeat(auto-fit,minmax(144px,1fr));padding-inline:12px;row-gap:10px}
+  .mail-rows :where(.cols,.row){min-width:0;grid-template-columns:40px 21% 68px minmax(0,1fr) 19%}
+  .nested :where(.cols,.row){grid-template-columns:48px 22% 68px minmax(0,1fr) max(88px,15%)}
+}
+
+/* A thread hangs in the margin before the name. */
+span:has(>.branch),span:has(>.older-line){overflow:visible;padding-block:0}
+.branch{display:flex;align-items:center;margin-left:-55px;height:25px}
+.branch :where(.glyph){margin-right:13px}
+.indent{flex:none;width:24px}
+.arrow{display:grid;place-items:center;flex:none}
+.arrow::before{content:"";border:4px solid transparent;border-left:6px solid currentColor;border-right:0}
+:where([aria-expanded=true]) .arrow::before{transform:rotate(90deg)}
+.stem{position:relative;flex:none;width:20px;height:100%}
+.stem:where([data-joint])::after{content:"";position:absolute;inset:0 -19px 50% 12px;border:solid currentColor;border-width:0 0 1px 1px;opacity:.5}
+.stem:where([data-through])::before{content:"";position:absolute;inset:0 auto 0 12px;border-left:1px solid;opacity:.5}
+.stem:where([data-joint]){margin-right:24px}
+.answers{display:flex;align-items:center;gap:12px}
+.answers em{font-style:normal;opacity:.8}
+/* The line that brings older messages. Its plus stands on the line of the thread. */
+.older-line{display:flex;align-items:center;position:relative;font-size:10px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;cursor:pointer}
+.older-line :where(.plus,.words){opacity:.5}
+:where(.older:hover,.older:focus-visible,.older.selected) .older-line :where(.plus,.words),.older-line:where(:hover,:focus-visible) :where(.plus,.words){opacity:1}
+.plus{flex:none;position:relative;width:9px;height:9px;border:1px solid;background:linear-gradient(currentColor,currentColor) center/5px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 5px no-repeat}
+:where(.older) .older-line{height:25px;margin-left:-55px}
+:where(.older) .older-line>.plus{position:absolute;left:8px;background-color:var(--surface);outline:2px solid var(--surface)}
+.row.older .words{padding:0;overflow:visible}
+.row.older>span:nth-child(2){grid-column:2/-1}
+.row.older>span:nth-child(n+3){display:none}
+span:has(>.answers){padding-block:0}
+
+/* The field of the filter, at the end of the tools or on a line of its own, with its proposals under it. */
+.filter{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:12px}
+:where(.window)>.filter{flex:none;margin:0;padding:3px 9px;background:var(--sheet)}
+.query-box{position:relative}
+.query{width:214px;height:24px;min-height:0;padding:2px 26px 2px 6px;font-size:13px}
+.clear-box{position:absolute;inset:0 0 0 auto}
+.erase{width:24px;height:100%;min-height:0;padding:0;text-align:center;font-weight:bold}
+.proposals{right:0;left:auto;width:max(214px,min(340px,calc(100vw - 24px)));min-width:0;max-height:min(420px,60vh);padding:0;z-index:30}
+:where(.window>.filter) .proposals{right:auto;left:0}
+.proposals b{display:block;padding:5px 8px;background:var(--sheet)}
+.proposal{display:flex;align-items:center;gap:8px;min-height:24px;padding:3px 8px;font-size:13px;line-height:18px;cursor:default}
+.proposal:is(:hover,[aria-selected=true]){background:var(--accent);color:white}
+.proposal :where(.glyph){flex:none;width:16px;height:16px}
+.proposal span{min-width:0;overflow-wrap:anywhere}
+.proposal small{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* The reading pane has its own measure, independent of the window. */
+.reading{container-type:inline-size}
+.envelope{position:relative;grid-template-columns:62px minmax(0,1fr);gap:5px 10px;min-height:54px;padding:9px 16px}
+.sender{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.sender time{font-size:12px}
+.reading .text{padding:10px 16px;line-height:1.4}
+.reading .text>p:last-child{margin-bottom:0}
+.earlier{border-top:1px solid #aaa;background:#f4f5f7;color:var(--quiet);line-height:1.3}
+/* One message of the conversation. All of it goes to its row in the list. */
+.remark{padding:8px 16px 9px;border-bottom:1px solid #d5d7db;cursor:pointer}
+.remark:hover{background:white;color:var(--ink)}
+.remark p{margin:0}
+.remark .text{padding:0;line-height:inherit}
+.remark .text>p{margin:0}
+.remark .text>*+*{margin-top:5px}
+.remark-head{display:flex;align-items:baseline;gap:9px;margin-bottom:2px;font-size:12px}
+.remark-head .byline{font-weight:bold;text-decoration:none}
+.remark-head .byline:where(:hover,:focus-visible){text-decoration:underline}
+.goto{font-size:12px;cursor:pointer}
+:is(.goto,.reply-here){position:relative}
+.bare:is(.goto,.reply-here)::before{inset:-5px}
+.reply-here{margin-left:auto;font-size:12px;color:var(--accent);text-decoration:underline;cursor:pointer}
+.earlier>.older-line{gap:9px;width:100%;padding:0 16px;height:30px}
+.answer-here{padding:10px 16px;color:var(--ink);background:var(--sheet);border-block:1px solid #888}
+.answer-here textarea{display:block;width:100%;margin:6px 0}
+[aria-busy=true]{cursor:progress}
+
+.tool-label{position:fixed;inset:var(--top) auto auto var(--left);margin:0;max-width:100vw;max-height:100vh;
+  padding:4px 9px;border:1px solid var(--ink);background:#fffbe0;color:var(--ink);font-size:12px;pointer-events:none}
+
+/* The announcements share the bottom of the window. The last column is for the corner that resizes it. */
+.bulletins{--line:24px;display:grid;grid-template-columns:auto 1fr auto auto;grid-template-rows:var(--line) minmax(0,1fr);height:auto;max-height:calc(40% + var(--line));
+  background:var(--sheet);font-size:13px}
+.bulletins>i{grid-area:1/4/3/5;align-self:end}
+.bulletins>span{grid-area:1/3;align-self:center;background:none;font-size:11px}
+.notice-strip{display:flex;align-items:center;gap:8px;height:100%;padding-inline:8px;touch-action:none;cursor:ns-resize}
+.closed>.notice-strip{cursor:pointer}
+.notice-strip .glyph{width:19px;height:19px}
+.notice-strip small{font-size:12px}
+.show-all{justify-self:start;height:100%;padding-inline:12px;text-decoration:underline;font-size:12px}
+.notices{grid-area:2/1/3/5;height:var(--height,calc(var(--shown,2)*var(--line)));min-height:var(--line);background:var(--notice,#fffbe0);color:#111;box-shadow:inset 0 1px #222}
+.bulletins:not(.closed)>i{z-index:1}
+.notice-line{display:grid;grid-template-columns:22px 120px minmax(0,1fr) auto;align-items:center;gap:6px;width:100%;height:var(--line);overflow:clip;padding-inline:8px 24px;color:inherit;text-align:left}
+.notice-line[data-state=unread]{font-weight:bold}
+.notice-line.selected{background:var(--accent);color:white}
+.notice-line>span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.notice-line time{font-weight:normal;font-size:12px}
+.pins{position:relative;height:16px}
+.pins .signal{top:1px;right:auto;left:2px}
+.notices .notice-body{padding:6px 14px 10px 36px}
+.notice-body>.text{padding:0}
+.notice-body h2{margin:0;font-size:16px}
+.notice-from{margin:2px 0 12px;color:#555;font-size:12px}
+
+/* A finger on a large screen. */
+@media (pointer:coarse) and (min-width:700px){
+  .bulletins{--line:44px;font-size:15px}
+  .order :is(.joined>button,button:not(.bare)),.order>label{min-height:44px}
+  .order input{width:22px;height:22px;min-height:0}
+  .refresh{width:44px;height:44px;margin-right:0}
+  .mail-rows{scroll-padding-top:44px}
+  .branch,:where(.older) .older-line{height:44px}
+  .earlier>.older-line{height:44px}
+  button:is(.goto,.reply-here){min-height:0}
+  .bare:is(.goto,.reply-here)::before{inset:-16px -9px}
+  .query{height:44px;padding-right:46px}
+  .erase{width:44px}
+  .proposal{min-height:44px}
+}
+
+@media (max-width:699.98px){
+  :where(.summary):has(+.conference)>div,:where(.summary):has(+.conference)>b{display:inline-block}
+  .places{height:var(--split,114px);max-height:36%}
+  /* One row over the messages. A button opens the filter in its place, and another one holds the order: the headings and the two ways of the discussions. */
+  .mail-rows{scroll-padding-top:0}
+  .mail-rows .cols,.order>:is(.choice,.joined),.order>.filter,.filter>label{display:none}
+  .order{gap:6px;padding:3px 7px;justify-content:flex-start}
+  .order>.open-filter{display:flex;flex:none;align-items:center;gap:7px;min-width:0}
+  .open-filter :where(.glyph){width:24px;height:24px}
+  .pick-order{flex:0 1 auto;height:44px;min-width:60px;padding:0 30px 0 11px;appearance:none;border:1px solid #111;text-overflow:ellipsis;cursor:pointer;
+    background:conic-gradient(from -45deg at 50% 100%,#111 90deg,#0000 0) right 11px center/12px 6px no-repeat #c0c0c0;box-shadow:var(--raised)}
+  :where(.stripes) .pick-order{border-radius:4px;background-color:#ddd;box-shadow:inset 1px 1px white,inset -1px -1px #777,inset 2px 2px #eee,inset -2px -2px #aaa}
+  .filtering>.filter{display:flex;flex:1 1 130px;min-width:0;margin:0}
+  .filtering>:is(.open-filter,.refresh){display:none}
+  .order>button:not(.bare){flex:none;min-height:44px;padding-inline:9px}
+  .refresh{flex:none;width:44px;height:44px;margin:0 0 0 auto}
+  .refresh :where(.glyph){width:24px;height:24px}
+  .older-line{font-size:12px}
+  :where(.older) .older-line{height:32px;margin-left:0}
+  :where(.older) .older-line>.plus{position:static;margin-right:8px}
+  .row.older{min-height:44px}
+  :where(.order)>.grow{display:none}
+  .branch{margin-left:-44px;height:26px}
+  .branch :where(.glyph){margin-right:14px}
+  /* The arrow of a discussion takes the place of its letter. The pennant of what is unread stays beside it. */
+  .branch :where(.arrow){margin-right:-44px;top:10px;left:-4px;padding-bottom:20px}
+  .arrow::before{border-width:7px;border-left-width:11px}
+  .branch :where(.arrow+.glyph){margin:0 13px 0 5px}
+  .branch .arrow+.glyph img{display:none}
+  .indent{width:5px;margin:0}
+  .branch :where(.indent+.glyph){margin-right:13px}
+  .stem{width:8px;margin:0}
+  .stem::before,.stem::after{display:none}
+  .answers{gap:5px}
+  .answers em{font-size:14px}
+  span:has(>.answers){overflow:visible;padding-block:1px}
+  .filter{font-size:16px}
+  .query-box{flex:1}
+  .query{width:100%;height:44px;padding-right:46px;font-size:16px}
+  .erase{width:44px}
+  .proposals{right:auto;left:0;width:calc(100vw - 14px)}
+  .bulletins{--line:44px;font-size:16px}
+  .bulletins>span{padding-inline:8px;font-size:14px}
+  .bulletins:not(.closed)>span{display:none}
+  .notice-line{grid-template:1fr 1fr/20px minmax(0,1fr) auto;gap:0 6px;padding:2px 12px 2px 8px}
+  .notice-line .pins{grid-row:1/3;align-self:center}
+  .notice-line>span:nth-child(3){grid-area:2/2/3/4}
+  .notice-line>time{grid-area:1/3}
+  .proposal{min-height:44px;font-size:16px}
+  .proposal small{font-size:14px}
+}

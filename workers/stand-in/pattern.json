@@ -1,0 +1,82 @@
+{
+  "worker": "ll-bbs-stand-in-next",
+  "alias": "the stand-in of the outside",
+  "company": "life-and-logic",
+  "live": false,
+  "purpose": "Plays the mail service, the vault and the portal for the practice place.",
+  "reason": "The product has no test path, so what it calls must be played by another Worker.",
+  "leak": "Invented letters to invented people, and votes that count nowhere.",
+  "first": "Nothing is waiting.",
+  "patterns": {
+    "one-check": {
+      "state": "follows",
+      "at": "../../package.json:11",
+      "words": "\"check\": \"node hub-core/check/run.mjs\""
+    },
+    "worker-card": {
+      "state": "follows",
+      "at": "../../package.json:12",
+      "words": "\"card\": \"node hub-core/check/cards.mjs"
+    },
+    "library-version": {
+      "state": "partly",
+      "at": "../../package.json:8",
+      "words": "\"#hub-core/*\": \"./hub-core/*.ts\"",
+      "note": "Its files come from one commit of the library, each one with its print. No tag exists.",
+      "move": "small"
+    },
+    "practice-place": {
+      "state": "partly",
+      "at": "src/index.ts:74",
+      "words": "standIn([{ host: 'api.resend.com'",
+      "note": "It is the outside of the practice place. tools/practice starts the place itself.",
+      "move": "small"
+    },
+    "caller-rights": {
+      "state": "follows",
+      "at": "src/index.ts:48",
+      "words": "export const CALLERS = { hand:"
+    },
+    "own-secret": {
+      "state": "follows",
+      "at": "src/index.ts:16",
+      "words": "secretRing('ll-bbs-stand-in', { 1: env.SEED }, 1)"
+    },
+    "checked-input": {
+      "state": "follows",
+      "at": "src/index.ts:34",
+      "words": "await readText(request, MOST)"
+    },
+    "quiet-errors": {
+      "state": "follows",
+      "at": "src/index.ts:51",
+      "words": "throw new Refused('CLOSED')"
+    },
+    "object-base": {
+      "state": "follows",
+      "at": "src/office.ts:18",
+      "words": "export class PostOffice extends Ballots"
+    },
+    "numbered-steps": {
+      "state": "follows",
+      "at": "src/office.ts:19",
+      "words": "static override readonly STEPS"
+    },
+    "what-is-kept": {
+      "state": "follows",
+      "at": "src/office.ts:25",
+      "words": "endRows(this.ctx.storage.sql, ['letters', 'calls'])"
+    }
+  },
+  "classes": {
+    "PostOffice": {
+      "kind": "registry",
+      "ceiling": {
+        "calls": 200,
+        "past": "A test waits longer for its letter.",
+        "proof": "computed",
+        "on": "2026-12-25"
+      }
+    }
+  }
+}

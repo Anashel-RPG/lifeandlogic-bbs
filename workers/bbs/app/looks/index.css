@@ -1,0 +1,13 @@
+/* follows: simple
+   The style of the whole page, in the order that decides between two rules of the same weight. */
+@import "./base.css";
+@import "./controls.css";
+@import "./stripes.css";
+@import "./office.css";
+@import "./early.css";
+@import "./phone.css";
+@import "./wide.css";
+@import "./paper.css";
+@import "./dress.css";
+@import "./talks.css";
+@import "./portal.css";

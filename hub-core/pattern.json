@@ -1,0 +1,467 @@
+{
+ "rules": [
+  "record",
+  "row",
+  "view",
+  "home",
+  "need",
+  "shape",
+  "door",
+  "binding",
+  "apart",
+  "intake",
+  "quiet",
+  "vault",
+  "owner",
+  "queue",
+  "ceiling",
+  "edge",
+  "setting",
+  "place",
+  "rule",
+  "simple",
+  "shared",
+  "release",
+  "undo",
+  "proof"
+ ],
+ "patterns": [
+  "access-list",
+  "alerts",
+  "caller-rights",
+  "change-between-waits",
+  "checked-input",
+  "clean-release",
+  "client-apart",
+  "copies-to-one",
+  "copy-and-restore",
+  "counted-door",
+  "door-list",
+  "heavy-file",
+  "judge-once",
+  "library-version",
+  "lines-that-sleep",
+  "live-line",
+  "log-lines",
+  "new-worker",
+  "numbered-steps",
+  "object-base",
+  "object-classes",
+  "older-client",
+  "one-check",
+  "one-gate",
+  "one-holder",
+  "one-owner-one-object",
+  "one-view-screen",
+  "own-secret",
+  "page-errors",
+  "page-files",
+  "page-headers",
+  "person-session",
+  "practice-place",
+  "private-door",
+  "quiet-errors",
+  "record-shapes",
+  "runtime-tests",
+  "same-site",
+  "sealed-person",
+  "ship-in-order",
+  "sign-in-link",
+  "split-before-full",
+  "vendor-key",
+  "version-and-check",
+  "way-back",
+  "what-is-kept",
+  "work-owed",
+  "worker-card"
+ ],
+ "modules": {
+  "check/apart": {
+   "question": "Does any route, key or list let one client reach the data of another?",
+   "pattern": "client-apart",
+   "since": "0.9.0"
+  },
+  "check/bites": {
+   "question": "Would a test fail if this rule were broken?",
+   "pattern": "runtime-tests",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/card": {
+   "question": "What does this Worker own, which patterns does it follow, and is its card true?",
+   "pattern": "worker-card",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/cards": {
+   "question": "How is the card of a Worker compared with its code, with one command?",
+   "pattern": "worker-card",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/copies": {
+   "question": "Is this function already written somewhere else, and do the two answer the same?",
+   "pattern": "copies-to-one",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/cut": {
+   "question": "What does an object keep when the machine stops at this exact line?",
+   "pattern": "runtime-tests",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/kept": {
+   "question": "Does every kind of thing that we store say how long it stays and who erases it?",
+   "pattern": "what-is-kept",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/knock": {
+   "question": "Does every route of this Worker refuse a stranger?",
+   "pattern": "door-list",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/lines": {
+   "question": "Which mistakes does a simple search of the text find, and what does each one say?",
+   "pattern": "one-check",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/rules": {
+   "question": "Which mistakes does the check of a commit refuse?",
+   "pattern": "one-check",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/run": {
+   "question": "How do I check the whole commit with one command?",
+   "pattern": "one-check",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/stores": {
+   "question": "Does each bucket, class and queue have one Worker that writes to it?",
+   "pattern": "one-holder",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "check/version": {
+   "question": "Which version of the library does this project hold, and which repairs does it lack?",
+   "pattern": "library-version",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "door/caller": {
+   "question": "Which of our Workers is calling, and what may it ask?",
+   "pattern": "caller-rights",
+   "since": "0.9.0"
+  },
+  "door/count": {
+   "question": "How many times may a stranger or an account do this, and who counts?",
+   "pattern": "counted-door",
+   "since": "0.9.0"
+  },
+  "door/input": {
+   "question": "Is this body, query or address of the shape that the route expects?",
+   "pattern": "checked-input",
+   "since": "0.9.0"
+  },
+  "door/list": {
+   "question": "Who may call each route of this Worker, and what happens to an address that is not in the list?",
+   "pattern": "door-list",
+   "since": "0.9.0"
+  },
+  "door/origin": {
+   "question": "Did this request come from our own page?",
+   "pattern": "same-site",
+   "since": "0.9.0"
+  },
+  "door/private": {
+   "question": "How does one of our Workers ask another one, and read its refusal?",
+   "pattern": "private-door",
+   "since": "0.9.0"
+  },
+  "door/refusal": {
+   "question": "What do we tell the caller when something fails, and what do we keep for ourselves?",
+   "pattern": "quiet-errors",
+   "since": "0.9.0"
+  },
+  "door/release": {
+   "question": "What does the server do with a page or an app that is older than the release?",
+   "pattern": "older-client",
+   "since": "0.9.0"
+  },
+  "limit": {
+   "question": "How long may this wait last, and who stops it?",
+   "pattern": "object-base",
+   "since": "0.9.0"
+  },
+  "log": {
+   "question": "How do I write one line that lets us follow a request, with nothing private in it?",
+   "pattern": "log-lines",
+   "since": "0.9.0"
+  },
+  "log/alerts": {
+   "question": "What wakes a person, and how do we say it once?",
+   "pattern": "alerts",
+   "since": "0.9.0"
+  },
+  "object/base": {
+   "question": "What does every object need: its steps, its jobs and its one alarm?",
+   "pattern": "object-base",
+   "since": "0.9.0"
+  },
+  "object/ceiling": {
+   "question": "How full is this object, and when does it become many?",
+   "pattern": "split-before-full",
+   "since": "0.9.0"
+  },
+  "object/copy": {
+   "question": "Where is the copy of this object, and how do I load it back?",
+   "pattern": "copy-and-restore",
+   "since": "0.9.0"
+  },
+  "object/erase": {
+   "question": "How is one person or one client erased everywhere, with a proof?",
+   "pattern": "what-is-kept",
+   "since": "0.9.0"
+  },
+  "object/lines": {
+   "question": "How does an object keep a thousand open lines while it sleeps?",
+   "pattern": "lines-that-sleep",
+   "since": "0.9.0"
+  },
+  "object/name": {
+   "question": "What is the name of the object that owns this client, this person or this thing?",
+   "pattern": "one-owner-one-object",
+   "since": "0.9.0"
+  },
+  "object/once": {
+   "question": "Has this thing been done already?",
+   "pattern": "judge-once",
+   "since": "0.9.0"
+  },
+  "object/tables": {
+   "question": "Which tables does this object hold, with its search indexes and what they make for themselves?",
+   "pattern": "copy-and-restore",
+   "since": "0.9.0"
+  },
+  "object/wait": {
+   "question": "How long do we wait before the next try?",
+   "pattern": "work-owed",
+   "since": "0.9.0"
+  },
+  "outbox": {
+   "question": "How is what we owe to someone never lost, and tried again?",
+   "pattern": "work-owed",
+   "since": "0.9.0"
+  },
+  "page/closing": {
+   "question": "Why did this live line close, and may the page open it again?",
+   "pattern": "live-line",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "page/files": {
+   "question": "How do the files of a page change without breaking a page that is open?",
+   "pattern": "page-files",
+   "since": "0.9.0"
+  },
+  "page/first": {
+   "question": "What does a person see when the page itself does not start?",
+   "pattern": "page-errors",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "page/headers": {
+   "question": "What may this page load, who may put it in a frame, and how long is it kept?",
+   "pattern": "page-headers",
+   "since": "0.9.0"
+  },
+  "page/live": {
+   "question": "How does a page stay on a live line, and catch up after a cut?",
+   "pattern": "live-line",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "page/request": {
+   "question": "How does a page ask the server, and what does it do when the answer is late or refused?",
+   "pattern": "one-view-screen",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "page/screen": {
+   "question": "What does a screen show while it waits, when it is empty and when it fails?",
+   "pattern": "one-view-screen",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "record/heavy": {
+   "question": "How does a large file go to a bucket and come back without filling the memory?",
+   "pattern": "heavy-file",
+   "since": "0.9.0"
+  },
+  "record/shapes": {
+   "question": "How do I read a record that an older release wrote?",
+   "pattern": "record-shapes",
+   "since": "0.9.0"
+  },
+  "release/back": {
+   "question": "How does a release go back, and what stays from it?",
+   "pattern": "way-back",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/classes": {
+   "question": "What does this release change in the classes of objects, and may it ship?",
+   "pattern": "object-classes",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/computer": {
+   "question": "What does the gate take from this computer, and what does it lack?",
+   "pattern": "one-gate",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/gate": {
+   "question": "What must be true before this release goes live, and who said yes?",
+   "pattern": "one-gate",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/leaks": {
+   "question": "Does what we ship hold a name, a key or a path that must stay here?",
+   "pattern": "clean-release",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/live": {
+   "question": "Is the release that we shipped the one that answers?",
+   "pattern": "version-and-check",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/order": {
+   "question": "Which Worker ships first when two change together?",
+   "pattern": "ship-in-order",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/practice": {
+   "question": "How does a product run whole on Cloudflare with no client and no real vendor?",
+   "pattern": "practice-place",
+   "since": "0.9.0",
+   "outside": true
+  },
+  "release/version": {
+   "question": "Which version of our code answers?",
+   "pattern": "version-and-check",
+   "since": "0.9.0"
+  },
+  "session/access": {
+   "question": "Is this person on the list of this client, and with which rights?",
+   "pattern": "access-list",
+   "since": "0.9.0"
+  },
+  "session/link": {
+   "question": "How does a person sign in with a link in a letter?",
+   "pattern": "sign-in-link",
+   "since": "0.9.0"
+  },
+  "session/person": {
+   "question": "Who is signed in, and how is that session closed everywhere?",
+   "pattern": "person-session",
+   "since": "0.9.0"
+  },
+  "steps": {
+   "question": "How do the tables of an object change?",
+   "pattern": "numbered-steps",
+   "since": "0.9.0"
+  },
+  "vault/person": {
+   "question": "How are the private things of a person sealed, and erased by one key?",
+   "pattern": "sealed-person",
+   "since": "0.9.0"
+  },
+  "vault/ring": {
+   "question": "How do I compare, sign or seal with a secret of ours, and change it without closing the door?",
+   "pattern": "own-secret",
+   "since": "0.9.0"
+  },
+  "vault/vendor": {
+   "question": "How do I call a vendor with a key that nobody sees?",
+   "pattern": "vendor-key",
+   "since": "0.9.0"
+  }
+ },
+ "releases": [
+  {
+   "version": "0.9.0",
+   "kind": "adds",
+   "modules": [
+    "check/apart",
+    "check/bites",
+    "check/card",
+    "check/cards",
+    "check/copies",
+    "check/cut",
+    "check/kept",
+    "check/knock",
+    "check/lines",
+    "check/rules",
+    "check/run",
+    "check/stores",
+    "check/version",
+    "door/caller",
+    "door/count",
+    "door/input",
+    "door/list",
+    "door/origin",
+    "door/private",
+    "door/refusal",
+    "door/release",
+    "limit",
+    "log",
+    "log/alerts",
+    "object/base",
+    "object/ceiling",
+    "object/copy",
+    "object/erase",
+    "object/lines",
+    "object/name",
+    "object/once",
+    "object/tables",
+    "object/wait",
+    "outbox",
+    "page/closing",
+    "page/files",
+    "page/first",
+    "page/headers",
+    "page/live",
+    "page/request",
+    "page/screen",
+    "record/heavy",
+    "record/shapes",
+    "release/back",
+    "release/classes",
+    "release/computer",
+    "release/gate",
+    "release/leaks",
+    "release/live",
+    "release/order",
+    "release/practice",
+    "release/version",
+    "session/access",
+    "session/link",
+    "session/person",
+    "steps",
+    "vault/person",
+    "vault/ring",
+    "vault/vendor"
+   ]
+  }
+ ]
+}

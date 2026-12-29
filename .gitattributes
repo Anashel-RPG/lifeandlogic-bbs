@@ -1,0 +1,6 @@
+# Every copy has the same bytes on every system: the printed registers are compared letter by letter.
+* text=auto eol=lf
+*.png binary
+*.webp binary
+*.woff2 binary
+*.ico binary
