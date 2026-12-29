@@ -1,67 +1,44 @@
 # Life and Logic BBS
 
-> Traduction du [texte anglais](../../README.md). En cas de différence, l’anglais fait foi.
+> Traduction du [texte anglais](../../README.md). Si les deux textes diffèrent, suivez le texte anglais.
 
-![La couverture du guide du propriétaire, avec un ordinateur compact des années 1990 qui montre le BBS](pictures/cover.png)
+![Un ordinateur des années 1990 qui affiche le Bureau de Life and Logic BBS, sur la couverture du guide du propriétaire](pictures/cover.png)
 
 ## Ce que c’est
 
-Life and Logic BBS est un babillard électronique comme ceux des années 1990 et il s’ouvre dans un navigateur Web. Chaque membre y trouve un Bureau avec une Boîte aux lettres, des discussions, des salons de clavardage, un calendrier, un répertoire des membres et une bibliothèque de fichiers. Les fenêtres se déplacent, les icônes attendent un double-clic et les Nouvelles arrivent à l’Accueil.
+Life and Logic BBS est un babillard électronique dans le style des années 1990, qui fonctionne dans un navigateur Web. Les membres y ont un Bureau avec leur courrier, des discussions, des salons de clavardage, un calendrier partagé, un répertoire des membres et une bibliothèque de fichiers. Vous déplacez les fenêtres avec la souris et vous double-cliquez sur les icônes pour les ouvrir, comme sur un ordinateur de cette époque.
 
-![Le Bureau d’un membre, avec l’Accueil ouvert et un drapeau sur chaque endroit qui a du nouveau](pictures/screen-desktop.png)
+![Le Bureau d’Alex Grant. Des drapeaux rouges signalent le courrier, les discussions et les nouvelles qu’Alex n’a pas encore lus](pictures/screen-desktop.png)
 
-Vous pouvez le visiter sans compte et lire les discussions ouvertes à tous. Pour participer, vous donnez une adresse courriel et le BBS vous envoie un lien. Il n’y a aucun mot de passe à retenir.
+Tout le monde peut lire les discussions publiques sans compte. Pour écrire, vous donnez votre adresse courriel et vous ouvrez le lien de connexion que le BBS vous envoie. Il n’y a pas de mot de passe à retenir.
 
-- **Discuter.** Chaque babillard a ses propres droits : qui lit, qui écrit, qui approuve et qui s’occupe de l’endroit.
-- **Écrire.** Historique montre qui a lu une lettre. Annuler l’envoi redemande les copies aux lecteurs qui ne les ont pas classées dans un dossier.
-- **Avoir sa place.** Un membre peut ouvrir son propre BBS, choisir son apparence et décider qui entre.
-- **Lire partout.** Le BBS fonctionne sur un téléphone ou avec le clavier seul et montre les pages enregistrées quand le réseau est coupé.
-- **Choisir sa langue.** Les fenêtres et les courriels parlent anglais, français et coréen. Le français et le coréen sont des traductions et l’anglais fait foi.
-- **Veiller sur le BBS.** La [télémétrie](#la-télémétrie-vous-dit-comment-va-votre-bbs) montre aux exploitants si le BBS est fréquenté, rapide ou plein, sans nommer personne.
-- **Partir.** Un membre peut télécharger une copie de son compte ou le supprimer. [Certaines données restent](../data.md#what-stays) (en anglais).
+- **Participer aux discussions.** Les discussions se passent dans des babillards. La personne responsable d’un babillard décide qui peut le lire, qui peut y écrire et qui approuve les messages.
+- **Envoyer des messages privés.** L’Historique vous indique quand chaque personne a ouvert votre message. Si vous l’avez envoyé par erreur, Annuler l’envoi le reprend à tous ceux qui ne l’ont pas classé dans un dossier.
+- **Créer votre propre BBS.** Chaque membre peut ouvrir un BBS plus petit à l’intérieur du BBS principal, avec sa page d’accueil, son apparence et ses babillards, et décider qui peut s’y joindre.
+- **L’utiliser où vous voulez.** Le BBS fonctionne sur un téléphone, avec le clavier seul, et en français, en anglais ou en coréen. Si vous perdez la connexion, vous pouvez encore lire les pages que votre navigateur a enregistrées.
+- **Repartir avec vos données.** Vous pouvez télécharger une copie de votre compte et vous pouvez le supprimer. [Quelques données restent après une suppression](../data.md#what-stays) (en anglais).
 
-Vous pouvez aussi en faire fonctionner un vous-même. Le BBS se trouve chez Cloudflare, une entreprise qui loue de l’espace sur des ordinateurs partout dans le monde. Vous n’avez donc aucune machine à acheter ni à garder allumée.
+Vous pouvez aussi héberger tout le BBS pour votre propre communauté. Il fonctionne chez [Cloudflare](https://www.cloudflare.com), une entreprise qui héberge des sites Web et des programmes, et vous n’avez donc pas besoin d’un serveur à la maison. Un petit BBS devrait coûter environ 5 $ par mois, plus le nom de domaine.
 
-## Choisir votre guide
+## Trouver le bon guide
 
-| Vous êtes | Commencez ici |
+| Ce que vous voulez faire | Où aller |
 |---|---|
-| Une personne curieuse qui veut le voir | [Faire fonctionner le BBS sur votre ordinateur](#faire-fonctionner-le-bbs-sur-votre-ordinateur). C’est gratuit et sans compte. |
-| Une personne qui découvre Cloudflare et qui veut son propre BBS | [Votre propre BBS étape par étape](cloudflare.md). Ce guide explique chaque mot quand il arrive. |
-| Une personne qui se demande comment tout cela tient ensemble | [Comment fonctionne le BBS](how-it-works.md), en images. |
-| Une personne qui s’occupe d’un BBS | [Le guide de l’exploitant](operator.md) pour le travail de tous les jours et [Télémétrie](telemetry.md) pour les chiffres. |
-| Un développeur | [Architecture](../architecture.md), puis [les guides des secteurs](../areas/README.md) (en anglais). |
-| Une personne qui traduit les guides | [Traduire les guides](../translating.md) (en anglais), avec les consignes à donner à un modèle d’OpenAI. |
-| Une personne qui revient après un temps | [L’aide-mémoire](cheat-sheet.md), avec les commandes sur une page. |
-| Une personne arrêtée par un mot | [Le glossaire](glossary.md). |
+| Essayer le BBS | [Faites-le fonctionner sur votre ordinateur](#faire-fonctionner-le-bbs-sur-votre-ordinateur), avec des membres et des messages d’exemple. C’est gratuit et vous n’avez pas besoin d’un compte Cloudflare. |
+| Héberger un BBS pour la première fois | [Votre propre BBS, étape par étape](cloudflare.md). En dix étapes, vous reliez un domaine, vous essayez votre BBS et vous l’ouvrez aux membres. |
+| Comprendre comment il fonctionne | [Comment fonctionne le BBS](how-it-works.md) suit un message à partir du moment où quelqu’un clique sur Envoyer. |
+| Vous occuper d’un BBS au quotidien | [Le guide de l’exploitant](operator.md) traite des membres, des signalements, des sauvegardes et des mises à jour. |
+| Vérifier les erreurs, la vitesse et l’espace utilisé | [Télémétrie](telemetry.md) explique chaque graphique et ce qu’il faut faire quand un chiffre semble faux. |
+| Modifier le code | Commencez par [l’architecture](../architecture.md), puis trouvez les fichiers de chaque fonction dans [les guides par secteur](../areas/README.md) (en anglais). |
+| Traduire les guides | [Le guide de traduction](../translating.md) (en anglais) contient les consignes à donner à un modèle d’OpenAI et une liste de vérification pour la personne qui relit son travail. |
+| Retrouver une commande | [L’aide-mémoire](cheat-sheet.md) les réunit toutes sur une page. |
+| Chercher le sens d’un mot | [Le glossaire](glossary.md) |
 
-[Toute la documentation](contents.md) tient dans une seule table des matières.
-
-## La télémétrie vous dit comment va votre BBS
-
-![La page Requêtes de la fenêtre Télémétrie, avec cinq notes numérotées](pictures/telemetry-window.png)
-
-Un BBS à vous soulève trois questions. Les gens arrivent-ils à s’en servir ? Est-il rapide ? Qu’est-ce qui se remplit ? Les exploitants ont une fenêtre qui y répond. Il n’y a rien à installer et aucune autre entreprise que Cloudflare n’y participe.
-
-| Page | Ce que vous apprenez | Quand elle vous aide |
-|---|---|---|
-| **Requêtes** | Combien de visites, combien d’échecs et combien de temps ont pris les réponses, pour l’heure, le jour ou 90 jours | Quelqu’un dit que le BBS est lent |
-| **Objets** | Combien de travail fait chaque partie du BBS | Vous vous demandez de quoi se compose votre facture de Cloudflare |
-| **Fichiers** | Le poids des photos, des sons, des documents et des copies de nuit | Vous planifiez les trois prochains mois |
-
-Une marque sur le graphique montre chaque nouvelle version. Vous voyez ainsi si une mise en ligne a changé quelque chose.
-
-**Le visiteur n’y perd aucun temps.** Le comptage commence quand la réponse est déjà partie.
-
-![Un échange en neuf étapes : le visiteur reçoit la page et le programme de comptage compte la visite seulement ensuite](pictures/sequence-visit.png)
-
-**Elle compte des visites et jamais des personnes.** Le programme de comptage garde l’étiquette de la porte d’entrée, le résultat et le temps. Il ne lit jamais les noms, les adresses courriel, les messages, les noms de fichiers, les adresses réseau ou les pays.
-
-[Le guide de la télémétrie](telemetry.md) explique chaque chiffre, propose une vérification de cinq minutes pour chaque semaine et indique quoi faire quand un chiffre semble faux. Pour voir la fenêtre dès maintenant, connectez-vous au BBS d’essai ci-dessous avec l’adresse `operator@example.test`.
+[L’index de la documentation](contents.md) donne la liste de toutes les pages.
 
 ## Faire fonctionner le BBS sur votre ordinateur
 
-Vous avez besoin de deux programmes gratuits : [Node.js](https://nodejs.org) version 24, qui fait fonctionner le BBS, et [git](https://git-scm.com), qui va le chercher. Ouvrez un terminal, la fenêtre où vous tapez des commandes (Terminal sur un Mac, PowerShell sous Windows), et entrez ces lignes une à la fois.
+Installez [Node.js](https://nodejs.org) 24 et [Git](https://git-scm.com). Les deux sont gratuits. Ouvrez ensuite Terminal sur un Mac, ou PowerShell sous Windows, et lancez ces commandes une à la fois.
 
 ```
 git clone https://github.com/Anashel-RPG/lifeandlogic-bbs.git board
@@ -70,68 +47,100 @@ npm ci
 node tools/practice.mjs
 ```
 
-La première ligne copie le BBS dans un dossier nommé `board`. La deuxième entre dans ce dossier. La troisième va chercher les pièces dont le BBS a besoin. La dernière ouvre un BBS d’essai avec des membres inventés et rien ne quitte votre ordinateur.
+Les deux premières commandes copient le projet dans un dossier nommé `board` et vous y amènent. `npm ci` installe les modules dont il a besoin. La dernière commande démarre un BBS d’essai sur votre ordinateur, avec des membres et des discussions d’exemple.
 
 ### Lire une discussion
 
-1. Laissez le terminal ouvert. Suivez la ligne `Open` jusqu’au BBS temporaire sur `localhost`, ce qui veut dire votre propre ordinateur. Le navigateur vous avertit au sujet du certificat, parce que le BBS vient de le créer pour cette visite. Acceptez cet avertissement seulement pour cette adresse locale.
-2. Choisissez **Se connecter…**, écrivez `alex@example.test` et appuyez sur **Envoyer le lien**.
-3. Regardez le terminal. Le courriel y arrive, avec un lien. Ouvrez le lien le plus récent pour cette adresse dans le même navigateur. Si aucun lien ne paraît, vérifiez l’attente indiquée sur la carte de connexion avant de redemander. Une confirmation accuse réception de la demande. Elle ne garantit pas un nouveau courriel.
-4. Double-cliquez sur **Babillards** et ouvrez **Harbour Watch**. Ouvrez **Beacon test schedule**. Jo Park y demande qui peut écouter depuis le vieux quai. Ouvrez **Re: Beacon test schedule** pour lire la réponse de Mara Chen. Servez-vous du crayon pour écrire un message.
-5. Choisissez **Aide → Guide d’utilisation** pour les autres fenêtres. Choisissez **Fichier → Se déconnecter** pour changer de membre.
+1. Laissez le terminal ouvert. Copiez l’adresse qui suit le mot `Open` et collez-la dans votre navigateur. Le navigateur vous avertit qu’il ne reconnaît pas le certificat, parce que le BBS d’essai l’a créé lui-même sur votre ordinateur. Acceptez cet avertissement pour cette adresse `localhost` seulement.
+2. Cliquez sur **Se connecter…**, entrez `alex@example.test` et cliquez sur **Envoyer le lien**.
+3. Retournez au terminal, où le BBS d’essai affiche ses courriels. Ouvrez le lien de connexion dans le même navigateur. Si aucun lien ne paraît, la fenêtre de connexion vous dit quand vous pourrez en demander un autre.
+4. Double-cliquez sur **Babillards**, puis sur **Harbour Watch**. Ouvrez « Beacon test schedule », une question de Jo Park, un des membres d’exemple. La réponse de Mara Chen est juste en dessous. Cliquez sur le crayon pour écrire votre propre message.
+5. Pour obtenir de l’aide avec les autres fenêtres, choisissez **Aide → Guide d’utilisation**. Pour vous connecter au nom d’un autre membre, choisissez d’abord **Fichier → Se déconnecter**.
 
-![La fenêtre Harbour Watch : les messages à gauche et le message de Jo Park à droite](pictures/screen-conference.png)
+![Le babillard Harbour Watch, avec la liste des messages à gauche et la question de Jo Park ouverte à droite](pictures/screen-conference.png)
 
 | Adresse d’exemple | Membre |
 |---|---|
-| `operator@example.test` | Night Desk peut ouvrir **Services → Console de l’exploitant**. |
+| `operator@example.test` | Night Desk, l’exploitant. Ce compte peut ouvrir **Services → Console de l’exploitant**. |
 | `alex@example.test` | Alex Grant |
 | `mara@example.test` | Mara Chen |
 | `jon@example.test` | Jon Bell |
 | `jo@example.test` | Jo Park |
 | `lea@example.test` | Lea Klein |
 
-Ctrl+C arrête le BBS et supprime les fichiers temporaires. Utilisez `node tools/practice.mjs --empty` pour commencer sans les membres et les discussions d’exemple. Tout le monde peut s’y inscrire et `operator@example.test` en est l’exploitant. Utilisez `node tools/practice.mjs --port 8443` pour choisir un port.
+Appuyez sur Ctrl+C dans le terminal pour arrêter le BBS. Ses fichiers sont alors supprimés et vous repartez à neuf chaque fois.
 
-Si vous prévoyez de changer le code, lancez aussi `npm test`. Comptez environ cinq minutes. Certains tests interrompent le BBS exprès et vous verrez peut-être « uncaught exception », « NOSENTRY » ou « console warning ». Vérifiez que les résultats des tests et les derniers tests des feuilles de style indiquent `fail 0`.
+Deux options peuvent vous aider. `node tools/practice.mjs --empty` démarre un BBS sans membres ni messages, où vous pouvez vous inscrire avec n’importe quelle adresse et où `operator@example.test` est encore l’exploitant. `node tools/practice.mjs --port 8443` vous permet de choisir le port.
 
-## Installer le BBS dans votre propre compte
+## Héberger votre propre BBS
 
-![Le chemin vers votre propre BBS, en dix étapes](pictures/set-up.png)
+![Les dix étapes entre un compte Cloudflare vide et un BBS ouvert](pictures/set-up.png)
 
-[Votre propre BBS étape par étape](cloudflare.md) vous mène d’un compte Cloudflare vide à un BBS ouvert. Ce guide dit à quoi sert chaque étape, ce que vous devriez voir et quoi faire quand vous voyez autre chose. Si vous connaissez déjà Cloudflare, [le guide de l’exploitant](operator.md#mettre-un-bbs-en-ligne) donne les mêmes étapes en version courte. Un nouveau BBS est fermé au départ. Vous pouvez donc en faire le tour avant que quelqu’un d’autre y entre.
+[Votre propre BBS, étape par étape](cloudflare.md) s’adresse à une personne qui n’a jamais utilisé Cloudflare. Chaque étape vous dit ce qu’il faut taper, ce que vous devriez voir et quoi faire si vous voyez autre chose. Si vous connaissez déjà Cloudflare, prenez [la version courte dans le guide de l’exploitant](operator.md#mettre-un-bbs-en-ligne).
 
-## Comment circulent les données
+Un nouveau BBS est fermé au public. Vous et vos invités êtes les seuls à pouvoir vous y inscrire, ce qui vous laisse le temps d’en faire le tour et de tout préparer avant l’ouverture.
 
-![Le parcours des données : le navigateur, la réception, les classeurs et la réserve](pictures/data-plane.png)
+## Voir comment va votre BBS
 
-Chaque requête arrive à un seul programme, `ll-bbs`, qui travaille comme la réception d’un bureau. Derrière lui, chaque membre, chaque babillard et chaque salon a son propre petit classeur, avec un seul commis qui est le seul à y écrire. Les photos et les copies de nuit vont dans une réserve. Un deuxième programme envoie les courriels de connexion et un troisième compte les visites une fois qu’elles sont terminées.
+![La page Requêtes de la fenêtre Télémétrie, avec des notes qui expliquent comment la lire](pictures/telemetry-window.png)
 
-[Comment fonctionne le BBS](how-it-works.md) suit un message à travers cette image. [Architecture](../architecture.md) donne la version exacte et [Capacité](../capacity.md) estime ce que 100 000 membres en demanderaient. Ces deux pages sont en anglais.
+Si vous vous occupez d’un BBS, la fenêtre Télémétrie vous montre s’il fonctionne bien. Elle fait partie du projet et utilise votre propre compte Cloudflare. Vous n’avez donc à vous inscrire à aucun autre service. Ouvrez-la avec **Services → Console de l’exploitant → Télémétrie**.
 
-## La carte du code
+| Page | Ce qu’elle montre | Quand la regarder |
+|---|---|---|
+| **Requêtes** | Le nombre de requêtes, les erreurs et les temps de réponse de la dernière heure, du dernier jour ou des 90 derniers jours | Quelqu’un vous dit que le BBS est lent |
+| **Objets** | Le nombre de fois où chaque partie du BBS, comme le courrier, les babillards ou le clavardage, lit et écrit des données | Vous voulez savoir ce qui fait monter votre facture de Cloudflare |
+| **Fichiers** | L’espace occupé par les photos, les sons, les documents et les sauvegardes de la nuit | Vous prévoyez vos coûts de stockage |
 
-| Dossier | Ce qu’il contient |
+Une ligne en tirets sur le graphique marque chaque nouvelle version du BBS. Vous pouvez ainsi comparer les erreurs et les temps de réponse avant et après une mise à jour.
+
+Le BBS répond toujours d’abord au visiteur. La télémétrie compte la requête ensuite, sans le faire attendre.
+
+![Ce qui se passe quand quelqu’un ouvre une discussion : la page arrive d’abord, puis la télémétrie compte la requête](pictures/sequence-visit.png)
+
+Pour chaque requête, la télémétrie note quelle sorte de page ou d’action a été demandée, si la demande a réussi et combien de temps elle a pris. Elle ne lit pas les noms, les adresses courriel, les messages, les noms de fichiers, les adresses réseau ni les pays.
+
+[Le guide de la télémétrie](telemetry.md) propose une vérification de cinq minutes à faire chaque semaine. Pour essayer la fenêtre maintenant, démarrez le BBS d’essai et connectez-vous avec l’adresse `operator@example.test`.
+
+## Comment il est construit
+
+![Le parcours d’une requête, du navigateur au BBS, à ses données et à ses fichiers](pictures/data-plane.png)
+
+Le BBS se compose de plusieurs Workers de Cloudflare, des programmes qui fonctionnent dans les centres de données de cette entreprise.
+
+- `ll-bbs` répond au navigateur. Il vérifie qui fait la demande et ce que cette personne a le droit de faire.
+- `ll-bbs-seal` chiffre les adresses courriel et envoie les courriels du BBS.
+- `ll-bbs-telemetry` compte les requêtes, si vous l’activez.
+
+Chaque membre, chaque babillard et chaque salon a son propre Durable Object, une petite base de données qui traite un changement à la fois. Deux personnes ne peuvent donc pas écraser les changements l’une de l’autre. Les photos, les documents et les sauvegardes de la nuit sont conservés dans R2, le stockage de fichiers de Cloudflare.
+
+[Comment fonctionne le BBS](how-it-works.md) explique tout cela en images. [L’architecture](../architecture.md) donne les détails techniques et [l’étude de capacité](../capacity.md) estime ce que coûterait un BBS de 100 000 membres. Ces deux dernières pages sont en anglais.
+
+## S’y retrouver dans le code
+
+| Chemin | Ce qu’il contient |
 |---|---|
-| [`workers/bbs/src`](../../workers/bbs/src) | le BBS : un dossier pour chaque secteur, comme `mail`, `conf`, `chat` et `files` |
-| [`workers/bbs/app`](../../workers/bbs/app) | la page : les fenêtres, les menus, les trois apparences |
-| [`workers/bbs/doors.txt`](../../workers/bbs/doors.txt) | chaque porte d’entrée enregistrée, avec son droit et son compte |
-| [`workers/bbs/stores.txt`](../../workers/bbs/stores.txt) | le registre de ce que le BBS conserve et efface |
-| [`workers/seal`](../../workers/seal) | un deuxième Worker, qui scelle les adresses courriel et envoie les courriels |
-| [`workers/telemetry`](../../workers/telemetry) | les comptes et les graphiques pour les exploitants |
-| [`workers/stand-in`](../../workers/stand-in) | le service de courriel, le coffre-fort et le portail de l’essai |
-| [`hub-core`](../../hub-core) | la partie d’une bibliothèque partagée que ce BBS utilise, copiée telle quelle, avec sa version et l’empreinte de chaque fichier : portes d’entrée, limites, copies de nuit, mises en ligne |
-| [`test`](../../test) | les tests du serveur et de la page |
-| [`tools`](../../tools) | le lieu d’essai, les essais d’acceptation, la recherche de clés, les dessins |
+| [`workers/bbs/src`](../../workers/bbs/src) | Le code du serveur, avec un dossier par fonction, comme `mail`, `conf`, `chat` et `files` |
+| [`workers/bbs/app`](../../workers/bbs/app) | Le code qui fonctionne dans le navigateur : les fenêtres, les menus et les trois thèmes visuels |
+| [`workers/bbs/doors.txt`](../../workers/bbs/doors.txt) | La liste des routes, que le code appelle « doors », avec la permission que chacune exige |
+| [`workers/bbs/stores.txt`](../../workers/bbs/stores.txt) | La liste de tout ce que le BBS conserve, avec qui peut le lire et comment il est supprimé |
+| [`workers/seal`](../../workers/seal) | Le Worker qui chiffre les adresses courriel et envoie les courriels du BBS |
+| [`workers/telemetry`](../../workers/telemetry) | Le Worker qui compte les requêtes et prépare les graphiques |
+| [`workers/stand-in`](../../workers/stand-in) | Des remplaçants pour le service de courriel, les clés enregistrées et un site Web relié, pour qu’un BBS d’essai n’envoie jamais un vrai courriel |
+| [`hub-core`](../../hub-core) | Une bibliothèque de code commun pour les routes, les limites, les sauvegardes et les mises en ligne, copiée ici avec son numéro de version et une somme de contrôle pour chaque fichier |
+| [`test`](../../test) | Les tests du code du serveur et du navigateur |
+| [`tools`](../../tools) | Le BBS d’essai, les tests d’acceptation, la recherche de clés exposées et les scripts qui dessinent les images |
 
 ## Sécurité
 
-[SECURITY.md](../../SECURITY.md) dit comment signaler un défaut en privé, ce qui protège les membres et ce que le BBS ne fait pas. Les messages privés ne sont pas chiffrés de bout en bout.
+[La politique de sécurité](../../SECURITY.md) (en anglais) explique comment signaler une vulnérabilité en privé, comment les membres sont protégés et où cette protection s’arrête. Les messages privés ne sont pas chiffrés de bout en bout.
 
 ## Contribuer
 
-[CONTRIBUTING.md](../../CONTRIBUTING.md) dit comment le code est écrit et ce qu’il faut lancer avant d’envoyer un changement. Les [130 fonctions](../features.md) de la version 1 sont dans une liste avec leurs tests et celles de [ROADMAP.md](../../ROADMAP.md) sont ouvertes à tous. La page [Histoire](../history.md) raconte d’où vient la liste.
+[Le guide de contribution](../../CONTRIBUTING.md) explique comment le code est organisé et ce qu’il faut lancer avant d’envoyer un changement. La version 1 compte [130 fonctions](../features.md), présentées chacune avec son test. Si vous cherchez quelque chose à construire, choisissez une idée dans [la feuille de route](../../ROADMAP.md). [La page Histoire](../history.md) explique d’où vient la liste des fonctions. Toutes ces pages sont en anglais.
+
+Après avoir modifié le code, lancez `npm test`. Il faut compter environ cinq minutes. Certains tests font échouer le BBS exprès, et des messages comme « uncaught exception » sont donc normaux. Ce qui compte, c’est le résumé de chaque groupe de tests, qui ne devrait montrer aucun échec.
 
 ## Licence
 
-Le code est sous [licence MIT](../../LICENSE). Les dessins et Harbour System sont sous [CC BY 4.0](../../LICENSE-ART). Le Guide d’utilisation utilise aussi EB Garamond, sous [SIL Open Font License](../../workers/bbs/app/guide/type/OFL.txt). Les [crédits des dessins](../../ART.md) donnent les sources. [NOTICE](../../NOTICE) nomme les propriétaires des produits de l’époque.
+Le code est sous [licence MIT](../../LICENSE). Les images et la police Harbour System sont sous licence [CC BY 4.0](../../LICENSE-ART). Le Guide d’utilisation utilise aussi la police EB Garamond, sous [SIL Open Font License](../../workers/bbs/app/guide/type/OFL.txt). [Les crédits des images](../../ART.md) indiquent par qui ou avec quoi chaque image a été faite, et [NOTICE](../../NOTICE) nomme les propriétaires des marques mentionnées dans le projet.

@@ -2,7 +2,7 @@
 
 This page explains how to translate the guides with an OpenAI model, in ChatGPT or in Codex, and how to check the result. You don’t need to have done it before. The method works for any language, and with other assistants too.
 
-The main guides already exist in [French](fr/README.md) and [Korean](ko/README.md). No native Korean speaker has read the Korean pages yet, and a note at the top of each one says so. The English pages were rewritten on December 29, 2026, and neither translation has been updated since.
+The main guides already exist in [French](fr/README.md) and [Korean](ko/README.md). Both were rewritten on December 29, 2026, to follow the new English pages. No native speaker has read the new text yet in either language. A note at the top of each Korean page says so.
 
 **On this page:** [What to translate](#what-to-translate) · [When to put it online](#when-to-put-it-online) · [Before you start](#before-you-start) · [Step 1: the words](#step-1-agree-on-the-words) · [Step 2: the pages](#step-2-translate-the-pages) · [Step 3: the drawings](#step-3-translate-the-drawings) · [Step 4: the automatic check](#step-4-run-the-automatic-check) · [Step 5: a reader](#step-5-give-it-to-a-reader) · [Keep it up to date](#keep-it-up-to-date)
 
