@@ -1,40 +1,41 @@
 # Public pages and shared links
 
-Follow a shared board link. A visitor can read the plain page when the conference grants access. The same address can open a Desktop window.
+Somebody follows a shared link to a conference. If the conference is open to visitors, they can read it as a plain page without an account. The same address can also open a window on the Desktop.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [public/doors.ts](../../workers/bbs/src/public/doors.ts) and [public/shell.ts](../../workers/bbs/src/public/shell.ts) | The handlers select the page and the shell lays its words into HTML. |
-| [words/links.ts](../../workers/bbs/src/words/links.ts) | It maps familiar names to board numbers. |
-| [shell/rules.ts](../../workers/bbs/app/shell/rules.ts) | It matches a path to a window and builds the return path. |
-| [sign/card.ts](../../workers/bbs/app/sign/card.ts) | It sends the destination with a link request and restores it on return. |
+| [public/doors.ts](../../workers/bbs/src/public/doors.ts) and [public/shell.ts](../../workers/bbs/src/public/shell.ts) | Choose the page and build its HTML |
+| [words/links.ts](../../workers/bbs/src/words/links.ts) | Links the readable names in addresses to the numbers of conferences |
+| [shell/rules.ts](../../workers/bbs/app/shell/rules.ts) | Finds the window for an address, and builds the address to return to |
+| [sign/card.ts](../../workers/bbs/app/sign/card.ts) | Sends that address with the request for a sign-in link, and opens it when the person comes back |
 
-## Data owner
+## Stored data
 
-Public pages own no member records. `Board.branches` supplies the list of boards. `Conference` owns the description and `Conference.posts`. See the [store register](../../workers/bbs/stores.txt#L43-L57).
+Public pages don’t store anything about members. The list of conferences comes from `Board.branches`, and the description and posts come from `Conference`. See the [register](../../workers/bbs/stores.txt#L43-L57).
 
-## Doors
+## Routes
 
-The open routes include `GET /conferences`, `GET /c/:id`, `GET /c/:id/:n` and their named board pages. The table also lists the public papers, window previews and sign-in page. See the [door table](../../workers/bbs/doors.txt#L132-L161).
+They’re open to everybody. They include `GET /conferences`, `GET /c/:id`, `GET /c/:id/:n` and the pages with a readable name. The [list](../../workers/bbs/doors.txt#L132-L161) also has the pages of text, the window previews and the sign-in page.
 
-## From the click to the store
+## What happens when somebody follows a link
 
-1. Open `/board/introduce-yourself`. The public handler resolves the name to `c-arrivals` and checks the public tree.
-2. To build a fresh page, it asks the conference for its visitor view and posts. The shell returns HTML with `/c/c-arrivals` as the board’s own path.
-3. The browser maps the path to a conference window. When a member action requires sign-in, the card sends the return path with the request. The [link](sign.md) brings the reader back to the selected window.
+1. They open `/board/introduce-yourself`. The board finds that this name belongs to the conference `c-arrivals`, and checks that it’s in the public tree.
+2. If the page has to be built, the board asks the conference for its posts, as a visitor would see them. The HTML gives `/c/c-arrivals` as the conference’s own address.
+3. The browser opens the conference window that matches the address. If the person then does something that needs an account, the sign-in card sends the address with the request. The [sign-in link](sign.md) brings them back to the same window.
 
-## Protection
+## Access and errors
 
-An unknown board name gives a missing page. A tree entry alone never grants access to a post. A page without an app window can display its text without loading the app.
+An unknown name gives a “not found” page. Being in the tree doesn’t give anybody access to a post, because the conference checks that itself. A page that has no window can show its text without loading the app.
 
 ## Tests
 
-[public/pages.test.ts](../../test/public/pages.test.ts) checks names, missing pages and languages. [shell/rules.test.ts](../../test/shell/rules.test.ts) checks the return path.
+[public/pages.test.ts](../../test/public/pages.test.ts) covers names, missing pages and languages. [shell/rules.test.ts](../../test/shell/rules.test.ts) covers the address to return to.
 
 ## Where to start a change
 
-For another shared address, start with the names and compare the server route with the shell match. For new text see [Words](words.md).
+- To add an address, start in `words/links.ts`, then check that the server and the page both recognize it.
+- To change text, see [Board text and Help](words.md).
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

@@ -1,40 +1,41 @@
 # Conferences and Community
 
-Open a discussion from **Bulletin Boards**. Use **About This Board** to read the description and **Permissions** to inspect roles. **Community** lists the member boards you can find.
+Members open a conference from **Bulletin Boards**. **About This Board** shows its description and **Permissions** shows its roles. **Community** lists the BBSs created by members.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [conf/list.ts](../../workers/bbs/app/conf/list.ts) and [home/community.ts](../../workers/bbs/app/home/community.ts) | These windows draw discussions and the member board list. |
-| [conf/doors.ts](../../workers/bbs/src/conf/doors.ts) and [conf/homes.ts](../../workers/bbs/src/conf/homes.ts) | These files handle conferences and the entry, folders and appearance of a member’s BBS. |
-| [conf/rules.ts](../../workers/bbs/src/conf/rules.ts) and [conf/conference.ts](../../workers/bbs/src/conf/conference.ts) | The rules compute access. The object keeps the description and individual grants. |
-| [conf/copies.ts](../../workers/bbs/src/conf/copies.ts) and [conf/posts.ts](../../workers/bbs/src/conf/posts.ts) | These files choose a suitable copy or read the posts themselves. |
+| [conf/list.ts](../../workers/bbs/app/conf/list.ts) and [home/community.ts](../../workers/bbs/app/home/community.ts) | Draw the list of messages and the list of members’ BBSs |
+| [conf/doors.ts](../../workers/bbs/src/conf/doors.ts) and [conf/homes.ts](../../workers/bbs/src/conf/homes.ts) | Handle conferences, and the welcome page, folders and look of a member’s BBS |
+| [conf/rules.ts](../../workers/bbs/src/conf/rules.ts) and [conf/conference.ts](../../workers/bbs/src/conf/conference.ts) | Work out what a person can do. The object holds the description and the roles given to individual people |
+| [conf/copies.ts](../../workers/bbs/src/conf/copies.ts) and [conf/posts.ts](../../workers/bbs/src/conf/posts.ts) | Use a shared copy of the posts when there is one, or read the posts from the conference |
 
-## Data owner
+## Stored data
 
-`Conference` owns `Conference.about`, `Conference.rights`, `Conference.posts` and requests to join. A member’s BBS uses a conference with home settings. See the [store register](../../workers/bbs/stores.txt#L43-L57).
+`Conference` holds `Conference.about`, `Conference.rights`, `Conference.posts` and the requests to join. A member’s BBS is a conference with extra settings. See the [register](../../workers/bbs/stores.txt#L43-L57).
 
-## Doors
+## Routes
 
-`GET /api/conferences/:id` and its posts can take visitor requests. Changing rights and using `/api/homes` require `member`. Creating a conference or BBS counts `make-conference`. See the [door table](../../workers/bbs/doors.txt#L44-L73).
+Visitors can use `GET /api/conferences/:id` and read its posts if the conference allows it. Changing roles and using `/api/homes` require `member`. Creating a conference or a BBS is limited by the counter `make-conference`. See the [list](../../workers/bbs/doors.txt#L44-L73).
 
-## From the click to the store
+## What happens when a member opens a conference
 
-1. Open a conference in list view. The window asks `GET /api/conferences/:id/posts` with the selected sort and folder.
-2. The door identifies the reader. If there is no suitable shared copy, the conference applies its roles and reads the saved posts. Open a row to read its permitted contents.
-3. In Community, [kit/store.ts](../../workers/bbs/app/kit/store.ts) combines the tree and the member’s seats. A board that accepts requests can show a card without activity. An invitation-only board stays outside the shared tree.
+1. The window asks for `GET /api/conferences/:id/posts`, with the folder and the sort order.
+2. The route identifies the reader. If there’s no shared copy that this reader can use, the conference applies its roles and reads the posts. Opening a message asks for its text, if the reader is allowed to see it.
+3. In Community, [kit/store.ts](../../workers/bbs/app/kit/store.ts) combines the public tree with the conferences the member belongs to. A BBS that accepts requests to join can appear without its activity. An invitation-only BBS isn’t in the public tree.
 
-## Protection
+## Access and errors
 
-A named role can raise or lower a member’s default rights. A new conference can let members contribute while visitors see nothing. Visitors need public reading rights and cannot download attachments. A private board with a controller can be invisible even to an operator.
+A role given to one person can allow more or less than the general role. In a new conference, members can write and visitors see nothing. If a conference is open to visitors, they can read its messages but can’t download the attachments. A private conference that has a controller can be hidden even from an operator.
 
 ## Tests
 
-[conf/rights.test.ts](../../test/conf/rights.test.ts) compares a visitor, a member, a suspended reader and an operator. Check the missing-board response too.
+[conf/rights.test.ts](../../test/conf/rights.test.ts) compares what a visitor, a member, a suspended member and an operator can do. When you change access, check the answer for a conference that doesn’t exist too.
 
 ## Where to start a change
 
-Start with the role calculation for permission changes. For a Community listing check the branch in the object and then the page’s combined list.
+- For permissions, start with the calculation of roles in `conf/rules.ts`.
+- For what Community lists, check the entry in `Board`, then the list that the page builds.
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

@@ -1,101 +1,116 @@
 # Data
 
-Start with the record below. The [board register](../workers/bbs/stores.txt) gives readers, lifetimes and erase actions for tables, entries and bucket paths. The [stand-in](../workers/stand-in/stores.txt) and [telemetry](../workers/telemetry/stores.txt) have separate registers. [Assembly](../CONTRIBUTING.md#generated-lists) removes identical lines. Two descriptions of `PrintIndex.person` refer to the same lookup, including the special case of a barred address.
+This page lists what the board stores about its members, where, and for how long. It also explains what happens when a member copies or deletes their account.
 
-## Where the data of a member is
+The tables use the names from the code. `Person`, `Conference` and `Room`, for example, are Durable Objects, the small databases described in [How the board works](how-it-works.md#where-the-data-is-kept). For the complete list, with every reader and what a deletion removes, see the registers of [the board](../workers/bbs/stores.txt), [the stand-in](../workers/stand-in/stores.txt) and [Telemetry](../workers/telemetry/stores.txt). A script [builds the board’s register](../CONTRIBUTING.md#generated-lists) from the lists in each folder.
+
+**On this page:** [What the board stores about a member](#what-the-board-stores-about-a-member) · [Email addresses](#email-addresses) · [Files](#files) · [Private messages](#private-messages) · [Copy an account](#copy-an-account) · [Delete an account](#delete-an-account) · [What stays](#what-stays) · [Sealed cases](#sealed-cases) · [After a recovery](#after-a-recovery) · [What the logs leave out](#what-the-logs-leave-out)
+
+## What the board stores about a member
 
 | What | Where | How long |
 |---|---|---|
-| Name, language, time zone, day of joining | `Person` | until the erase |
-| Email address | `Person`, sealed. The secret that opens it is in the Worker `seal` | until the erase |
-| Profile, settings, places of the windows, shortcuts, read marks | `Person` | until the erase |
-| Sessions, with the device and the times | `Person`, by the print of their secret | 90 days. A visit in the last 30 days gives 90 more, from that visit |
-| Sign-in links | `Person`, by the print of their secret | Up to 24 hours. Signing out removes that session’s link. Ending another active session or suspending the account clears outstanding links. |
-| Private messages, drafts, folders | `Person`, one copy for each reader | until the erase. The trash is emptied after 30 days |
-| Posts | the `Conference` where they were written | until the erase, or 30 days after somebody removes them |
-| Announcements | the `Conference` where they were written | until somebody removes them. In the BBS of a member they leave with the account of their author, and elsewhere they stay under no name |
-| Lines of talk | the `Room` | The cleanup job removes lines after 30 days and trims a busy room to its latest 200,000 lines. |
-| Dates and answers | `Person`, and the `Conference` that shares them | until the erase |
-| Files | the bucket `FILES`, under a number that says nothing | while a draft, letter, post, profile, BBS welcome or case still holds them |
-| Name in the Directory | `Directory`. A member is listed only if they ask for it | until the erase |
-| Words of the posts, for the search | `Index` | as long as the post can be read |
-| Reports and decisions | `Desk` | the words, the names and the files, for 180 days after the last decision. The numbers of the members, until the erase. [What stays](#what-stays) says the rest |
-| Portal connection | `Person.agent` holds a sealed handle. `Person.agent-ending` tracks disconnections. | Disconnecting or replacing the agent ends the active link. Pending work stays until the portal answers. On a board with no portal, it stays until the erase. |
-| Counts against abuse | `Tries`, under the print of a network or of an address, or under the number of a member | 31 days at most |
-| Links sent to one address | `Person.tries/` | The count covers one day. An erase clears the record. |
-| Copy of the account that a member asked for | the bucket `FILES` | 7 days |
-| Live night copies | the bucket `COPIES` | 30 days |
+| Name, language, time zone and the day they joined | `Person` | Until the account is deleted |
+| Email address | `Person`, encrypted. The secret that decrypts it is in the Worker `seal` | Until the account is deleted |
+| Profile, settings, window positions, shortcuts and what they’ve read | `Person` | Until the account is deleted |
+| Sessions, with the device and the times | `Person`, by the print of their secret | 90 days. A visit in the last 30 days gives 90 more, counted from that visit |
+| Sign-in links | `Person`, by the print of their secret | Up to 24 hours. Signing out removes the link of that session. Ending another active session, or suspending the account, removes all the links that are waiting |
+| Private messages, drafts and folders | `Person`, with one copy for each reader | Until the account is deleted. The trash is emptied after 30 days |
+| Posts | The `Conference` where they were written | Until the account is deleted, or 30 days after somebody removes them |
+| Announcements | The `Conference` where they were written | Until somebody removes them. In a member’s BBS, they’re deleted with their author’s account. Elsewhere, they stay without a name |
+| Chat lines | The `Room` | 30 days. A busy room keeps only its latest 200,000 lines |
+| Calendar dates and answers | `Person`, and the `Conference` that shares them | Until the account is deleted |
+| Files | The bucket `FILES`, under a number that reveals nothing | As long as a draft, message, post, profile, BBS welcome page or case uses them |
+| Name in the Directory | `Directory`. Members are listed only if they ask to be | Until the account is deleted |
+| Words of the posts, for search | `Index` | As long as the post can be read |
+| Reports and decisions | `Desk` | The text, names and files, for 180 days after the last decision. The member numbers, until the account is deleted. [What stays](#what-stays) lists the rest |
+| Portal connection | `Person.agent` holds an encrypted key. `Person.agent-ending` follows the disconnections | Disconnecting or replacing the agent ends the connection. Work that is still waiting stays until the portal answers, or until the account is deleted if the board has no portal |
+| Counts that prevent abuse | `Tries`, under the print of a network or an address, or under a member’s number | 31 days at most |
+| Links sent to one address | `Person.tries/` | One day. Deleting the account clears it |
+| The copy of an account that a member asked for | The bucket `FILES` | 7 days |
+| Nightly backups of the live board | The bucket `COPIES` | 30 days |
 
-The [counts](architecture.md#what-is-counted) include release tags and times, the start of collection and identifiers that prevent a second addition of the same sum. The sweep removes those identifiers after an hour and release records 180 days after last use. The saved totals contain no member names or numbers, addresses, countries, message text or file names.
+A *print* is a code calculated from a value, such as an address. The board can compare two prints, but it can’t turn one back into the address.
 
-An account whose owner never chose a name is erased 30 days after the last recorded link request.
+[Telemetry](architecture.md#what-is-counted) stores totals, the versions of the board and when they ran, the time when counting began, and a number for each batch so it isn’t added twice. The batch numbers are deleted after an hour, and the versions 180 days after they were last used. The totals contain no member names or numbers, addresses, countries, message text or file names.
+
+If somebody asks for a link but never chooses a name, their account is deleted 30 days after the last request.
 
 ## Email addresses
 
-The member record holds a sealed address. The operator and invitation lists contain addresses in plain text. The practice post office keeps sample mail. For each member address, `seal` produces a sealed form and a lookup print. Only `seal` opens the sealed form. The board uses the print to find the member at the next sign-in. When a letter must leave, the board gives the sealed form to `seal`, which opens it and sends the letter. See [service access](../SECURITY.md#service-access) for the settings that protect this operation.
+A member’s address is stored encrypted. The lists of operators and invited people hold addresses in plain text. On the practice board, the stand-in keeps the sample emails.
+
+For each address, the Worker `seal` produces an encrypted version and a print. The board uses the print to find the member the next time they sign in. To send an email, the board gives the encrypted version to `seal`, the only Worker that can decrypt it. [Service access](../SECURITY.md#service-access) lists the settings that protect this step.
 
 ## Files
 
-The board decides the type of a file from its first bytes. It accepts PNG, JPEG, GIF, WebP, TXT, PDF, ZIP, MP3, WAV and MP4. An unknown or conflicting extension can prevent an upload. The board supplies a missing extension and corrects an image extension that names another image type. It stores the bytes it receives. Before a photo leaves the device, the page tries to remove camera metadata such as the place, date and model. When the page cannot read a photo, the photo leaves as it is and the page says so. Other files keep their metadata. A video can still include the filming location.
+The board accepts PNG, JPEG, GIF, WebP, TXT, PDF, ZIP, MP3, WAV and MP4. It recognizes the type from the first bytes of the file. If the extension is unknown or doesn’t match, the upload can be refused. The board adds a missing extension, and corrects the extension of an image that names another image type.
 
-Each [download](areas/files.md) checks the record that shows the file. Only the owner opens a draft attachment. The operator can open a file in an unsealed report through the desk. The desk logs that access except for profile files.
+The board stores the bytes it receives. Before a photo leaves the device, the page tries to remove what the camera wrote in it, such as the place, the date and the model. If the page can’t read a photo, the photo is sent as it is and the page says so. Other files keep this information, so a video can still show where it was filmed.
+
+For each [download](areas/files.md), the board checks that the person can see the message or page that contains the file. Only the owner can open a file attached to a draft. An operator can open a file in a report that isn’t sealed, and the desk logs it, except for profile files.
 
 ## Private messages
 
-Private messages have no end-to-end encryption. No screen of the operator lists them. A reported message opens for the operator alone, without the rest of the conversation, and the opening is written in the log. A post of a hidden conference and a line of a private room open the same way.
+Private messages aren’t end-to-end encrypted. The operator has no screen that lists them. If a member reports a message, the operator can open that message only, without the rest of the conversation, and it’s written in the log. The same goes for a post in a hidden conference and a line in a private room.
 
-## The copy of an account
+## Copy an account
 
-A member requests a copy in [Settings](areas/leave.md). Downloading the result requires a sign-in within the last 12 hours. It is one ZIP file with a page that a person can read, `index.html`, the same content for a program, `data.json`, and the files of the member. For a connected agent the account includes the connection date. The portal handle stays out of the ZIP.
+A member asks for a copy in [Settings](areas/leave.md). To download it, they must have signed in within the last 12 hours. The copy is a ZIP file that contains a page to read (`index.html`), the same content for a program to use (`data.json`), and the member’s files. If an agent is connected, the copy gives the date of the connection but leaves out its key.
 
-## The erase
+## Delete an account
 
-A member deletes their account in Settings. They must have signed in less than 12 hours ago, and they type their name to confirm.
+A member deletes their account in Settings. They must have signed in within the last 12 hours, and they type their name to confirm.
 
-1. In one write, the account is marked as erased, all its sessions end, and the visits below are owed.
-2. The board tries to send a last letter with the receipt number. A temporary failure allows retries for up to a day from the request. The visits proceed meanwhile.
-3. Each visit takes one page at a time. The board retries a place that does not answer.
-4. The first clearing of the member object waits for the visits that need its contents. It keeps the visit list, the prints and portal details for later work and the sealed address while the letter waits.
-5. Each place gets another visit a day later. Finding more to remove schedules another visit.
-6. The board updates the [receipt](areas/leave.md) in `FILES` with dates and counts by store. It drops the temporary visit list when the work ends.
+1. The board marks the account as deleted, ends all its sessions and lists the places to clean up. All of this is saved in one operation.
+2. It tries to send a last email with a receipt number. If the email service has a temporary problem, the board can keep trying for up to a day after the request. The cleanup goes on in the meantime.
+3. It cleans up each place, one page of records at a time. If a place doesn’t answer, the board tries it again.
+4. The member’s own database is cleared once the other places no longer need it. Until then, it keeps the list of places, the prints and the portal details. It also keeps the encrypted address while the email is waiting.
+5. A day later, the board goes through every place again. If it finds something more to remove, it plans another round.
+6. It updates the [receipt](areas/leave.md) in `FILES` with the dates and the number of records removed. When the work is finished, it deletes the list of places.
 
-| Place | What the visit removes |
+| Place | What is removed |
 |---|---|
-| `agent` | the portal connection, including any unfinished exchange |
-| `letters-files` | the member’s references to files in letters and drafts |
-| `prints` | the prints of the address, so that the same person can join again as a new member |
-| `conferences` | the text, the files and the name of each post, the places in private conferences, the shared dates |
-| `rooms` | the lines of talk, the places in rooms, the line of the Desktop |
-| `people` | the name and the number in the messages, the dates and the blocks of other members |
-| `directory` | the name and its words |
-| `words` | the words of the posts |
-| `desk` | the name, the words and the notes in the reports |
-| `files` | the files and the uploads in progress |
-| `exports` | the copies of the account |
+| `agent` | The portal connection, including any exchange that wasn’t finished |
+| `letters-files` | The member’s links to the files in their messages and drafts |
+| `prints` | The prints of the address, so the same person can join again as a new member |
+| `conferences` | The text, files and name of each post, the member’s access to private conferences, and the shared dates |
+| `rooms` | The chat lines, the member’s access to rooms, and the connection of their Desktop |
+| `people` | The name and number in other members’ messages, dates and block lists |
+| `directory` | The name, and the words used to find it |
+| `words` | The words of the posts |
+| `desk` | The name, the text and the notes in the reports |
+| `files` | The files, and the uploads in progress |
+| `exports` | The copies of the account |
 
-A post that has answers keeps its place, and says « Message removed by its author ». A message that somebody already received belongs to its reader and is signed « Former member ».
+A post that has replies keeps its place and says « Message removed by its author ». A message that somebody already received belongs to that person, and is signed « Former member ».
 
 ## What stays
 
-- A conference or chat room keeps its title until it ends. The founder’s name leaves. A conference loses its description when the departing member wrote it.
-- The receipt, with a number of its own, dates and counts. It has no end date.
-- The operator's log, which names members by a number. It has no end date.
-- The number of a report, its dates, the reason chosen, the decision and the reason given for it, with no name. They have no end date. A name inside a reason becomes the number of the member, or “Former member” once the account has ended.
-- The number of the account, with no name, in the emptied object of the member, the Directory, the search, the desk, and the conferences and rooms that the erase visited. Nothing late then writes the person again. It has no end date.
-- The counts against abuse, for 31 days at most.
-- The print of an address that the operator barred, until the operator opens it again.
-- An item [sealed for the law](#sealed-cases), with the surrounding message and its files, until the sealed case expires.
-- The print of a file sealed for the law has no expiry date. It closes other copies of the same file and names nobody. Reversing a mistaken hold can [release the print](../workers/bbs/src/ops/work.ts) when no other sealed case needs it.
-- Live night copies made before the erase, until each copy reaches 30 days.
+- The title of a conference or chat room, until it ends. The founder’s name is removed. The description is removed too if the departing member wrote it.
+- The receipt, with its own number, the dates and the counts. It has no end date.
+- The operator’s log, which refers to members by number. It has no end date.
+- For each report, its number, its dates, the reason chosen, the decision and the operator’s reason, without a name. They have no end date. A name inside a reason is replaced by the member’s number, or by “Former member” once the account has ended.
+- The number of the account, without a name, in the emptied `Person`, the Directory, the search index, the desk, and the conferences and rooms that were cleaned up. It prevents anything that arrives late from recreating the member. It has no end date.
+- The counts that prevent abuse, for 31 days at most.
+- The print of an address that an operator barred, until the operator lets it back in.
+- An item [sealed for the law](#sealed-cases), with the message around it and its files, until the sealed case expires.
+- The print of a file sealed for the law, which has no end date. It blocks other copies of the same file and names nobody. If the item was sealed by mistake, the print [can be removed](../workers/bbs/src/ops/work.ts) when no other sealed case needs it.
+- Nightly backups of the live board made before the deletion, until each one is 30 days old.
 
 ## Sealed cases
 
 The desk counts 21 full days starting the day after the notice to the police. It schedules removal for the later of the end of those days and one day after the operator records the date. A late entry still leaves a day to take the copy. The operator can [correct the notice date](operator.md#an-item-that-may-harm-a-child) while the box exists. The expiry job releases the files and clears the box, names and notes. The case number and log remain.
 
-## Recovery
+## After a recovery
 
-During [recovery](operator.md#copies), the accounts erased since that night must be given to it. The object then erases them again. A restored member record can lack visits made since the copy. A later erase checks conferences and rooms in the tree and all members. Check hidden conferences and private rooms separately if the member first entered them in that interval. A copy of the desk has one limit: the name of somebody who left can stay in a reason that an operator typed about another member, because only the reports of that copy tell the desk which name to cover.
+A backup can bring back something that was deleted after it was made. When you [restore an object](operator.md#backups), give it the list of accounts deleted since that night, and it deletes them again.
 
-## What never leaves in a log
+Two limits remain:
 
-The [technical log](../hub-core/log.ts) accepts short codes, numbers, dates and route patterns. Its field checks exclude sentences and email addresses. A request log uses the matched pattern without the query string.
+- A restored member record may not know about conferences and rooms that the member entered after the backup. If the member later deletes their account, the board checks every conference and room in its list, and every member. Check hidden conferences and private rooms yourself if the member first entered them after the backup.
+- In a restored desk, the name of a person who left can stay inside a reason that an operator wrote about somebody else. The desk only knows which names to hide from the reports in that backup.
+
+## What the logs leave out
+
+The [technical log](../hub-core/log.ts) only accepts short codes, numbers, dates and route patterns. Its checks refuse sentences and email addresses. For a request, it writes the pattern of the address, without anything the visitor typed after the question mark.

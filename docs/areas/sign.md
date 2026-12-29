@@ -1,40 +1,42 @@
 # Connect and sign in
 
-Choose **Connect…**, enter an address and select **Send the link**. Open the letter’s link in the same browser. A new member chooses a name before using the Desktop.
+A person chooses **Connect…**, types their email address and selects **Send the link**. They open the link from the email in the same browser. New members then choose a name before they can use the Desktop.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [sign/card.ts](../../workers/bbs/app/sign/card.ts) and [sign/login.ts](../../workers/bbs/app/sign/login.ts) | The card asks for a letter. Login reads the address fragment. |
-| [sign/arrival.ts](../../workers/bbs/app/sign/arrival.ts) | It submits the link and handles a retry or a return to the card. |
-| [sign/doors.ts](../../workers/bbs/src/sign/doors.ts) and [sign/enter.ts](../../workers/bbs/src/sign/enter.ts) | The doors register the requests. The entry code looks up the address and sets the cookie. |
-| [sign/person.ts](../../workers/bbs/src/sign/person.ts) | It records the link request and opens the session. |
+| [sign/card.ts](../../workers/bbs/app/sign/card.ts) and [sign/login.ts](../../workers/bbs/app/sign/login.ts) | The sign-in card asks for the email. `login.ts` reads the part of the address that comes after `#` |
+| [sign/arrival.ts](../../workers/bbs/app/sign/arrival.ts) | Sends the link to the board, and handles a new attempt or a return to the card |
+| [sign/doors.ts](../../workers/bbs/src/sign/doors.ts) and [sign/enter.ts](../../workers/bbs/src/sign/enter.ts) | Receive the requests, look up the address and set the cookie |
+| [sign/person.ts](../../workers/bbs/src/sign/person.ts) | Records the request for a link, and opens the session |
 
-## Data owner
+## Stored data
 
-`PrintIndex.person` maps an address print to a member. `Person` owns `Person.links`, `Person.sessions` and the work to send a letter. `Tries` counts requests. See the [store register](../../workers/bbs/stores.txt#L142-L157).
+`PrintIndex.person` finds the member from the print of an address. `Person` holds the links in `Person.links`, the sessions in `Person.sessions` and the email that has to be sent. `Tries` counts the requests. See the [register](../../workers/bbs/stores.txt#L142-L157).
 
-## Doors
+## Routes
 
-`POST /sign-in/ask` counts `ask-link` and `POST /sign-in` counts `use-link`. Neither requires an existing session. `POST /api/join` needs `self`. Session management and the personal line require `member`. See the [door table](../../workers/bbs/doors.txt#L3-L10).
+`POST /sign-in/ask` is limited by the counter `ask-link`, and `POST /sign-in` by `use-link`. Neither needs a session. `POST /api/join` requires `self`, the right of a person over their own account. Managing sessions and opening the personal live connection require `member`. See the [list](../../workers/bbs/doors.txt#L3-L10).
 
-## From the click to the store
+## What happens when a person signs in
 
-1. Send the link passes the address, language and return path. For an eligible request the board finds the member by print. The member object records work to send a link.
-2. Open the link. The browser’s first request omits the fragment. Login reads it and Arrival sends it in the body of `POST /sign-in`.
-3. The handler reads the link and prepares a session. The member object spends the link and saves the session in one change. The response sets a cookie and returns the next destination.
+1. **Send the link** sends the email address, the language and the address to return to. If this person can join, the board finds the member from the print of the email address, and the member’s object prepares the email.
+2. The person opens the link. The browser doesn’t send the part after `#` when it asks for the page. `login.ts` reads it, and `arrival.ts` sends it in the body of `POST /sign-in`.
+3. The board reads the link and prepares a session. In one change, the member’s object marks the link as used and saves the session. The answer sets a cookie and says which page to open.
 
-## Protection
+## Access and errors
 
-The board checks the return path. A link for an ended account cannot open a session. If the link expires, return to the card. For a missing letter, check the [delivery guide](../operator.md#when-a-sign-in-letter-does-not-arrive).
+The board checks the address to return to. The link of a deleted account can’t open a session. If a link has expired, the person goes back to the card and asks for another one. If the email doesn’t arrive, see [the operator’s guide](../operator.md#when-a-sign-in-email-doesnt-arrive).
 
 ## Tests
 
-[sign/sign-in.test.ts](../../test/sign/sign-in.test.ts) checks the first visit and the letter. [sign/session.test.ts](../../test/sign/session.test.ts) checks session access and expiry.
+[sign/sign-in.test.ts](../../test/sign/sign-in.test.ts) covers the first visit and the email. [sign/session.test.ts](../../test/sign/session.test.ts) covers access and the end of a session.
 
 ## Where to start a change
 
-Start with Arrival for link handling and the member object for session lifetime. Check [public links](public.md) when changing the return path.
+- For links, start in `sign/arrival.ts`.
+- For how long a session lasts, start in the member’s object.
+- If you change the address to return to, check the [public links](public.md) too.
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

@@ -1,41 +1,43 @@
-# Bulletin Boards and live changes
+# Bulletin Boards and live updates
 
-Open **Bulletin Boards** to see the conference tree and open rooms. Leave it open while a conference changes. Its entry can move without a full reload.
+**Bulletin Boards** shows the tree of conferences and the open chat rooms. If you leave it open while a conference changes, its entry moves without reloading the whole list.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [desk/board.ts](../../workers/bbs/app/desk/board.ts) and [kit/lines.ts](../../workers/bbs/app/kit/lines.ts) | The window watches the tree. The line helper reads lobby updates. |
-| [board/doors.ts](../../workers/bbs/src/board/doors.ts) and [board/copies.ts](../../workers/bbs/src/board/copies.ts) | The route selects the reader’s version of the cached tree. |
-| [board/board.ts](../../workers/bbs/src/board/board.ts) and [board/tree.ts](../../workers/bbs/src/board/tree.ts) | The main object records changes and builds the tree. |
-| [board/lobby.ts](../../workers/bbs/src/board/lobby.ts) and [board/hall.ts](../../workers/bbs/src/board/hall.ts) | The lobby code selects a connection and sends the changes it may hear. |
+| [desk/board.ts](../../workers/bbs/app/desk/board.ts) and [kit/lines.ts](../../workers/bbs/app/kit/lines.ts) | The window displays the tree, and the live connection receives the updates |
+| [board/doors.ts](../../workers/bbs/src/board/doors.ts) and [board/copies.ts](../../workers/bbs/src/board/copies.ts) | Choose the version of the tree that this reader can see, from a shared copy if possible |
+| [board/board.ts](../../workers/bbs/src/board/board.ts) and [board/tree.ts](../../workers/bbs/src/board/tree.ts) | Record the changes and build the tree |
+| [board/lobby.ts](../../workers/bbs/src/board/lobby.ts) and [board/hall.ts](../../workers/bbs/src/board/hall.ts) | Keep the Desktops connected and send each one the changes it’s allowed to see |
 
-## Data owner
+## Stored data
 
-The `board` instance of `Board` owns `Board.branches`, `Board.rooms` and the tree version `Board.v`. Lobby instances hold connections. Individual marks belong to the member. See the [store register](../../workers/bbs/stores.txt#L16-L28).
+The object `Board` named `board` holds the conferences in `Board.branches`, the open rooms in `Board.rooms` and the version of the tree in `Board.v`. The other `Board` objects are lobbies, which only hold connections. What each person has read is in their own `Person`. See the [register](../../workers/bbs/stores.txt#L16-L28).
 
-## Doors
+## Routes
 
-`GET /api/desk/board` is open. `GET /api/lobby` requires `member` and a current session. See the [door table](../../workers/bbs/doors.txt#L130-L131).
+`GET /api/desk/board` is open to everybody. `GET /api/lobby` requires `member` and a current session. See the [list](../../workers/bbs/doors.txt#L130-L131).
 
-## From the click to the store
+## What happens when a conference changes
 
-1. Open the window. If the page lacks a tree, [kit/store.ts](../../workers/bbs/app/kit/store.ts) asks for it. On a cache miss the main object reads the branches and rooms.
-2. A change to a listed conference reaches the board through [conf/conference.ts](../../workers/bbs/src/conf/conference.ts). The main object updates the branch and tells the lobbies.
-3. Each lobby checks its connections and sends a `board` message. The page applies supplied moves. If the version still trails, it asks for a fresh tree after a delay. A private change can prompt a new Desktop read.
-4. The window redraws from the tree, seats and read marks.
+1. The window opens. If the page doesn’t have a tree yet, [kit/store.ts](../../workers/bbs/app/kit/store.ts) asks for one. If there’s no shared copy, `board` reads its conferences and rooms.
+2. Something changes in a listed conference. [conf/conference.ts](../../workers/bbs/src/conf/conference.ts) tells `board`, which updates its entry and informs the lobbies.
+3. Each lobby goes through its connections and sends a `board` message. The page applies the changes it contains. If its version is still behind, it asks for a new tree after a delay. A change in a private conference can make the page read the Desktop again.
+4. The window is redrawn from the tree, the conferences the member belongs to and what they’ve read.
 
-## Protection
+## Access and errors
 
-Visitors get the public selection. Private updates depend on the places recorded for the connection. The board records work for a lobby that fails to answer.
+Visitors only receive public conferences. The updates of a private conference go to the connections of its members. If a lobby doesn’t answer, the board saves the update and tries again.
 
 ## Tests
 
-[board/lobby.test.ts](../../test/board/lobby.test.ts) checks admission, distribution and notices. [board/tree.test.ts](../../test/board/tree.test.ts) checks repeated reads.
+[board/lobby.test.ts](../../test/board/lobby.test.ts) covers who can connect, how updates are sent, and notices. [board/tree.test.ts](../../test/board/tree.test.ts) covers repeated reads.
 
 ## Where to start a change
 
-Start with the tree builder for a missing branch and the lobby sender for a missing update. For the rights behind a branch see [conferences](conf.md).
+- If a conference is missing from the tree, start in `board/tree.ts`.
+- If an update doesn’t arrive, start in `board/lobby.ts`.
+- For who can see a conference, see [Conferences](conf.md).
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

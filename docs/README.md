@@ -1,68 +1,68 @@
-# Life and Logic BBS documentation
+# Documentation
 
-![The cover of the owner’s guide, with a compact computer from the 1990s showing the board](pictures/cover.png)
+![A 1990s computer showing the Life and Logic BBS Desktop, on the cover of the owner’s guide](pictures/cover.png)
 
-Choose the line that sounds like you. Each guide starts from the beginning and leads to the next one.
+## Where to start
 
-| You want to | Read |
+| What you want to do | Where to go |
 |---|---|
-| See the board for the first time | [Run it on your own computer](../README.md#run-it-on-your-own-computer) |
-| Put a board online, and you are new to Cloudflare | [Your own board, step by step](cloudflare.md) |
-| Understand what happens behind the windows | [How the board works](how-it-works.md) |
+| Try the board for the first time | [Run it on your own computer](../README.md#run-it-on-your-own-computer) |
+| Host a board, even if you’re new to Cloudflare | [Your own board, step by step](cloudflare.md) |
+| Understand what happens when you click Send | [How the board works](how-it-works.md) |
 | Read the graphs and know what to do about them | [Telemetry](telemetry.md) |
-| Look after a board from day to day | [The operator’s guide](operator.md) |
-| Find a command again | [Cheat sheet](cheat-sheet.md) |
-| Look up a word | [Glossary](glossary.md) |
-| Have the guides in another language | [Translate the guides](translating.md) |
-| Change the code | [Architecture](architecture.md), then [the area index](areas/README.md) |
+| Run a board day to day | [The operator’s guide](operator.md) |
+| Find a command | [The cheat sheet](cheat-sheet.md) |
+| Look up a word | [The glossary](glossary.md) |
+| Translate the guides | [The translation guide](translating.md) |
+| Change the code | [The architecture](architecture.md), then [the area guides](areas/README.md) |
 
 The rest of this page lists every document.
 
-## Using and running the board
+## Use and run a board
 
-| Document | Reader | Where to begin |
-|---|---|---|
-| [Project guide](../README.md) | A first-time member | Sign in and read the reply in Harbour Watch. |
-| [History](history.md) | A reader familiar with older boards | Follow the change from a telephone line to a Desktop. |
-| [Version 1 features](features.md) | A member or tester | Find the window, feature number and check. |
-| [Roadmap](../ROADMAP.md) | A planner | Look up a request by area and number. |
-| [Your own board, step by step](cloudflare.md) | A newcomer to Cloudflare | Read what it costs, then follow the ten steps. |
-| [How the board works](how-it-works.md) | Anybody | Look at the four kinds of people, then follow one message. |
-| [Telemetry](telemetry.md) | An operator | Open the Requests page beside the numbered picture. |
-| [Cheat sheet](cheat-sheet.md) | Anybody who types the commands | Find the line that says what you want to do. |
-| [Translate the guides](translating.md) | A translator, with an OpenAI model | Settle the list of words, then try one page. |
-| [Glossary](glossary.md) | Anybody | Look up the word that stopped you. |
-| [Operator’s guide](operator.md) | An operator | Compare local, practice and live settings before a release. |
-| [Security](../SECURITY.md) | A reporter or maintainer | Report a fault privately or check service access. |
-| [Data](data.md) | A member or privacy reviewer | Find a record, then check what survives an erase. |
-| [Capacity](capacity.md) | An operator estimating demand | Compare the assumed day with your usage before reading the monthly estimate. |
+| Document | What it covers |
+|---|---|
+| [Project README](../README.md) | What the board is, and how to try it with sample members |
+| [Your own board, step by step](cloudflare.md) | The cost, then ten steps from an empty Cloudflare account to an open board |
+| [How the board works](how-it-works.md) | People, roles, storage and the journey of one message, in pictures |
+| [Operator’s guide](operator.md) | Settings, daily tasks, reports, updates, backups and faults |
+| [Telemetry](telemetry.md) | How to read the Requests, Objects and Files pages |
+| [Cheat sheet](cheat-sheet.md) | Every command, address and Cloudflare name on one page |
+| [Glossary](glossary.md) | The words used in the project and what they mean |
+| [Version 1 features](features.md) | The 130 features, the window where you find each one, and its test |
+| [Roadmap](../ROADMAP.md) | Ideas that nobody has built yet, by area and number |
+| [Data](data.md) | What the board stores, for how long, and what stays after an account is deleted |
+| [Security](../SECURITY.md) | How to report a vulnerability privately, and how members are protected |
+| [Capacity](capacity.md) | Estimated usage and cost for a board with 100,000 members |
+| [Translation guide](translating.md) | How to translate these guides with an OpenAI model and have the result checked |
+| [History](history.md) | Bulletin boards, from telephone lines to a Desktop with windows |
 
-## Changing the board
+## Change the board
 
-| Document | Reader | Where to begin |
-|---|---|---|
-| [Architecture](architecture.md) | A developer | Find the writer of a record and follow a request. |
-| [Area index](areas/README.md) | A contributor | Match the window to one of the 16 guides and find the shared files. |
-| [Contributing](../CONTRIBUTING.md) | A contributor | Follow a draft change and choose the checks. |
-| [Page kit](../workers/bbs/app/kit/README.md) | A screen author | Start with the MailBox example. |
-| [Looks](../workers/bbs/app/looks/README.md) | A designer | Check the sheet order and the stage. |
-| [Art credits](../ART.md) | A publisher | Check the drawings, typefaces and licences. |
-| [Art commands](../tools/art/README.md) | An artist | Check the required originals before rebuilding. |
-| [Art sources](../tools/art/PROVENANCE.md) | A maintainer | Trace the sheets, corrections and derived pictures. |
-| [Fault form](../.github/ISSUE_TEMPLATE/fault.md) | A reporter | Give steps and results without personal data. |
-| [Feature form](../.github/ISSUE_TEMPLATE/feature.md) | A requester | Describe the task and the result you need. |
-| [Pull request](../.github/pull_request_template.md) | A contributor or reviewer | Identify the change and record the checks. |
+| Document | What it covers |
+|---|---|
+| [Contributing](../CONTRIBUTING.md) | How the code is organized and what to run before you send a change |
+| [Architecture](architecture.md) | How requests are handled, and which part of the code can write each record |
+| [Area guides](areas/README.md) | The files, data and tests behind each part of the board |
+| [Interface kit](../workers/bbs/app/kit/README.md) | The windows, buttons and lists to use when you build a screen |
+| [Visual themes](../workers/bbs/app/looks/README.md) | The style sheets of the three themes, called looks in the code |
+| [Art credits](../ART.md) | Who or what made each picture and font, and the licence that applies |
+| [How to rebuild the art](../tools/art/README.md) | The commands, and the original files they need |
+| [Where the art comes from](../tools/art/PROVENANCE.md) | The history of each set of icons, from the first sketch to the corrections |
+| [Bug report form](../.github/ISSUE_TEMPLATE/fault.md) | What to include when something doesn’t work |
+| [Feature request form](../.github/ISSUE_TEMPLATE/feature.md) | How to describe what you’d like the board to do |
+| [Pull request form](../.github/pull_request_template.md) | What to write when you send a change |
 
 ## Area guides
 
-Each guide follows one action for the person changing it.
+Each guide follows one action through the code. Choose the part of the board you want to change.
 
-| Reader | Guide and first action |
+| Part of the board | Guides |
 |---|---|
-| Account developer | [Sign in](areas/sign.md) with an email link or [trace an account receipt](areas/leave.md). |
-| Page author | [Open a public address](areas/public.md), [save a Desktop setting](areas/desk.md) or [find the Help text](areas/words.md). |
-| Developer working on shared data | [Match a typed request](areas/shapes.md) or [follow a tree update](areas/board.md). |
-| Discussion maintainer | [Check conference rights](areas/conf.md), [send a letter](areas/mail.md) or [reconnect to chat](areas/chat.md). |
-| Member tools developer | [Open a profile](areas/people.md), [answer an invitation](areas/dates.md) or [search for a post](areas/search.md). |
-| File or portal developer | [Attach a photo](areas/files.md) or [connect an agent](areas/agent.md). |
-| Console developer | [Read a telemetry graph](areas/ops.md). |
+| Accounts | [Sign-in](areas/sign.md), and [copying or deleting an account](areas/leave.md) |
+| Pages and Desktop | [Public addresses](areas/public.md), [the Desktop](areas/desk.md) and [the text of the interface](areas/words.md) |
+| Shared data | [Request formats](areas/shapes.md) and [the list of conferences](areas/board.md) |
+| Discussions | [Conferences](areas/conf.md), [mail](areas/mail.md) and [chat](areas/chat.md) |
+| Member tools | [Profiles](areas/people.md), [the calendar](areas/dates.md) and [search](areas/search.md) |
+| Files and connections | [Files](areas/files.md) and [the connected agent](areas/agent.md) |
+| Operator’s Console | [Reports, members and Telemetry](areas/ops.md) |

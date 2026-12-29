@@ -1,40 +1,41 @@
 # Directory and Profile
 
-Find a listed member in **Directory** and open their name. The profile shows the current details and the reader’s own block status. Use **My Profile** to change your details.
+Members look somebody up in the **Directory** and open their name to see their profile. The profile also shows whether the reader has blocked that person. **My Profile** is where a member changes their own details.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [people/directory.ts](../../workers/bbs/app/people/directory.ts) | It searches and opens the selected person or conference. |
-| [people/person.ts](../../workers/bbs/app/people/person.ts) and [people/profile.ts](../../workers/bbs/app/people/profile.ts) | The first displays a member. The second edits the current member’s profile. |
-| [people/doors.ts](../../workers/bbs/src/people/doors.ts) | It combines the selected member’s profile with the caller’s block list. |
-| [people/directory.ts](../../workers/bbs/src/people/directory.ts) and [people/person.ts](../../workers/bbs/src/people/person.ts) | The Directory maintains the lookup. The member object supplies the profile. |
+| [people/directory.ts](../../workers/bbs/app/people/directory.ts) | Searches, and opens the person or conference that was chosen |
+| [people/person.ts](../../workers/bbs/app/people/person.ts) and [people/profile.ts](../../workers/bbs/app/people/profile.ts) | The first shows a member’s profile. The second lets members edit their own |
+| [people/doors.ts](../../workers/bbs/src/people/doors.ts) | Combines a member’s profile with the reader’s list of blocked people |
+| [people/directory.ts](../../workers/bbs/src/people/directory.ts) and [people/person.ts](../../workers/bbs/src/people/person.ts) | The Directory finds the names, and the member’s object supplies the profile |
 
-## Data owner
+## Stored data
 
-`Directory.names` records reserved names. `Directory.people` and `Directory.words` support listings. Each `Person` owns its profile, presence and blocks. See the [store register](../../workers/bbs/stores.txt#L123-L133).
+`Directory.names` holds the names that are taken. `Directory.people` and `Directory.words` are used for the list and the search. Each `Person` holds its own profile, online status and list of blocked people. See the [register](../../workers/bbs/stores.txt#L123-L133).
 
-## Doors
+## Routes
 
-`GET /api/people` counts `find`. The member routes also cover online and blocked lists, `GET /api/people/:id`, `PUT /api/people/me` and changes to blocks. See the [door table](../../workers/bbs/doors.txt#L18-L24).
+`GET /api/people` is limited by the counter `find`. Other routes list the people who are online or blocked, read a profile (`GET /api/people/:id`), save one’s own (`PUT /api/people/me`) and block somebody. See the [list](../../workers/bbs/doors.txt#L18-L24).
 
-## From the click to the store
+## What happens when a member looks somebody up
 
-1. Type part of a name. The Directory window asks for matches and the server queries the listed members.
-2. Open a person row. The window sends the selected number to the profile door.
-3. The door asks that person’s object for the current profile and the reader’s object for blocks. It adds the reader’s block status to the response. A stored picture has its own [file route](files.md).
+1. They type part of a name. The window asks the Directory, which searches the members who are listed.
+2. They open a person. The window sends that person’s number.
+3. The route asks that person’s object for the profile, and the reader’s object for the list of blocked people, then combines the two. The picture has a [route of its own](files.md).
 
-## Protection
+## Access and errors
 
-Listing and showing online status are separate choices. The Directory lists members who opt in. A member can have a profile without appearing in that list. A missing, unfinished or departing account gives a missing profile. Editing uses the session owner.
+Being listed and showing when you’re online are two separate choices. The Directory only lists members who ask for it, and a member who isn’t listed can still have a profile. If the account doesn’t exist, isn’t finished or is being deleted, the board answers that the profile doesn’t exist. Members can only edit their own profile.
 
 ## Tests
 
-[people/directory.test.ts](../../test/people/directory.test.ts) checks name reservation and matching. [people/people.test.ts](../../test/people/people.test.ts) follows a name to the profile.
+[people/directory.test.ts](../../test/people/directory.test.ts) covers reserved names and the search. [people/people.test.ts](../../test/people/people.test.ts) goes from a name to its profile.
 
 ## Where to start a change
 
-For a missing search result check listing preferences and the Directory. For a missing profile field start with the member’s response and the display window.
+- If somebody is missing from the results, check whether they chose to be listed, then the Directory.
+- If a detail is missing from a profile, start with what the member’s object returns, then the window.
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

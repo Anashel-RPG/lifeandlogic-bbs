@@ -1,40 +1,40 @@
-# Shared requests and live updates
+# The format of requests and live updates
 
-Open **Bulletin Boards** and leave it open. The first list comes from a request. A later change can arrive on a live line. Shapes describes both exchanges and has no window of its own.
+The folder `shapes` describes what the page and the board send each other. It has no window of its own. This guide uses **Bulletin Boards** as an example, because the first list comes from a request, and later changes arrive through a live connection.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [shapes/doors.ts](../../workers/bbs/src/shapes/doors.ts) | It pairs each typed request with its input and result. |
-| [shapes/lines.ts](../../workers/bbs/src/shapes/lines.ts) | It describes messages from members, lobbies, conferences and rooms. |
-| [kit/api.ts](../../workers/bbs/app/kit/api.ts) and [kit/lines.ts](../../workers/bbs/app/kit/lines.ts) | These helpers send requests and interpret live messages. |
-| [desk/board.ts](../../workers/bbs/app/desk/board.ts) and [kit/store.ts](../../workers/bbs/app/kit/store.ts) | The window watches the tree held by the page. |
+| [shapes/doors.ts](../../workers/bbs/src/shapes/doors.ts) | Gives the input and the result of each request |
+| [shapes/lines.ts](../../workers/bbs/src/shapes/lines.ts) | Describes the live messages of members, lobbies, conferences and rooms |
+| [kit/api.ts](../../workers/bbs/app/kit/api.ts) and [kit/lines.ts](../../workers/bbs/app/kit/lines.ts) | Send the requests and read the live messages |
+| [desk/board.ts](../../workers/bbs/app/desk/board.ts) and [kit/store.ts](../../workers/bbs/app/kit/store.ts) | The window shows the tree that the page keeps in memory |
 
-## Data owner
+## Stored data
 
-Shapes owns no records. In this example `Board` owns `Board.branches` and `Board.v`. See the [store register](../../workers/bbs/stores.txt#L16-L28).
+`shapes` doesn’t store anything. In this example, the data is in `Board.branches` and `Board.v`. See the [register](../../workers/bbs/stores.txt#L16-L28).
 
-## Doors
+## Routes
 
-Shapes registers no doors. The example uses the open `GET /api/desk/board` and the member line `GET /api/lobby`. See the [door table](../../workers/bbs/doors.txt#L130-L131).
+`shapes` has no routes of its own. The example uses `GET /api/desk/board`, which is open to everybody, and the live connection `GET /api/lobby`, for members. See the [list](../../workers/bbs/doors.txt#L130-L131).
 
-## From the click to the store
+## What happens when the tree changes
 
-1. Open the window with no tree on the page. The store asks for a tree with an optional version number. The typed result is `Tree`.
-2. [board/doors.ts](../../workers/bbs/src/board/doors.ts) selects the reader’s view. On a cache miss [board/board.ts](../../workers/bbs/src/board/board.ts) builds the tree from the saved branches and rooms.
-3. A lobby update of type `LobbySays` with `say` set to `board` gives the version and may include moves. The page applies the moves. If its tree still trails, it schedules another read.
+1. The window opens, and the page doesn’t have a tree yet. It asks for one and can give the version it already knows. The result has the type `Tree`.
+2. [board/doors.ts](../../workers/bbs/src/board/doors.ts) chooses what this reader can see. If there’s no shared copy, [board/board.ts](../../workers/bbs/src/board/board.ts) builds the tree from the saved conferences and rooms.
+3. Later, the lobby sends a message of type `LobbySays`, with `say` set to `board`. It gives the new version and may include the changes. The page applies them. If its tree is still behind, it plans another read.
 
-## Protection
+## Access and errors
 
-Types describe the exchange. The door checks the caller at runtime. A seat or session can end while a line opens. The board can close that line and require the page to connect again.
+The types only describe the messages. The board still checks who is asking each time. If a member loses access or their session ends while a connection opens, the board can close it, and the page has to connect again.
 
 ## Tests
 
-Use [board/line-and-session.test.ts](../../test/board/line-and-session.test.ts) for changes during connection and [board/tree.test.ts](../../test/board/tree.test.ts) for the versioned read.
+[board/line-and-session.test.ts](../../test/board/line-and-session.test.ts) covers changes during a connection. [board/tree.test.ts](../../test/board/tree.test.ts) covers reading the tree with a version.
 
 ## Where to start a change
 
-Change the shape beside its related messages. Check the handler and both page helpers with the [type and behaviour checks](../../CONTRIBUTING.md#before-you-send-a-change).
+Change the type next to the related messages. Then check the route and both helpers of the page with the [type check and the tests](../../CONTRIBUTING.md#before-you-send-a-change).
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

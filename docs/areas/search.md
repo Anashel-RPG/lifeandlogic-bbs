@@ -1,41 +1,43 @@
 # Find and search results
 
-Open **Find**, type a phrase and choose where to search. Open a result to read the letter or post in its own window.
+A member opens **Find**, types a few words and chooses where to search. Each result opens the message or post in its own window.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [search/index.ts](../../workers/bbs/app/search/index.ts) | It builds the query, draws results and opens a selection. |
-| [search/doors.ts](../../workers/bbs/src/search/doors.ts) and [search/reach.ts](../../workers/bbs/src/search/reach.ts) | The handler chooses the sources. The reach calculation selects conferences from the tree and the member’s places. |
-| [search/words.ts](../../workers/bbs/src/search/words.ts) | It writes and queries the shared index. |
-| [mail/box.ts](../../workers/bbs/src/mail/box.ts) | It searches the member’s own letters. |
+| [search/index.ts](../../workers/bbs/app/search/index.ts) | Sends the search, shows the results and opens the one that’s chosen |
+| [search/doors.ts](../../workers/bbs/src/search/doors.ts) and [search/reach.ts](../../workers/bbs/src/search/reach.ts) | Choose where to search. The second works out which conferences the person can see |
+| [search/words.ts](../../workers/bbs/src/search/words.ts) | Writes and searches the shared index |
+| [mail/box.ts](../../workers/bbs/src/mail/box.ts) | Searches the member’s own messages |
 
-## Data owner
+## Stored data
 
-`Index` at `words-1` owns `Index.words`, `Index.places` and `Index.sources`. The conference owns the post itself. Mail uses [`Person.letter_words`](../../workers/bbs/stores.txt#L88) in the member’s own store. See the [store register](../../workers/bbs/stores.txt#L134-L141).
+The shared index is the object `Index` named `words-1`, with `Index.words`, `Index.places` and `Index.sources`. The post itself stays in its conference. For private messages, the index is [`Person.letter_words`](../../workers/bbs/stores.txt#L88), in the member’s own database. See the [register](../../workers/bbs/stores.txt#L134-L141).
 
-## Doors
+## Routes
 
-`GET /api/search` is open and counts `search`. Its scope is `all`, `mail`, `conferences`, `files` or `here`. See the [door table](../../workers/bbs/doors.txt#L107).
+`GET /api/search` is open to everybody and limited by the counter `search`. It can search in `all`, `mail`, `conferences`, `files` or `here`. See the [list](../../workers/bbs/doors.txt#L107).
 
-## From the click to the store
+## What happens when a member searches from a conference
 
-1. Search from an open conference and choose the current place. The results window sends the phrase, scope and conference number.
-2. The door reads the tree and the member’s places. This scope includes the conference and those inside it. The index returns candidate post numbers.
-3. The handler asks each conference to read the current post as this reader. It checks the current words before returning a match.
-4. For a MailBox search the door asks the member object directly. A search across all sources can combine both paths.
+1. They choose to search in the current place. The window sends the words, `here` and the number of the conference.
+2. The route reads the tree and the list of the member’s conferences. The search covers this conference and the ones inside it. The index returns the numbers of the posts that may match.
+3. The route asks each conference for the current post, as this reader sees it. It checks that the words are still there before it returns the result.
+4. When the search includes the MailBox, the route asks the member’s own object. A search everywhere combines both.
 
-## Protection
+## Access and errors
 
-Visitors can search public posts. A private conference can give the same answer as a missing one. A removed post or a lost right can invalidate a match. If a source cannot answer, the page can show partial results with a warning.
+Visitors can search public posts. For a private conference, the answer can be the same as for one that doesn’t exist. If a post was removed, or the person lost the right to read it, it disappears from the results. If one source doesn’t answer, the page can show the other results with a warning.
 
 ## Tests
 
-[search/door.test.ts](../../test/search/door.test.ts) checks scope, current rights and changed posts. Check both the result and the window it opens.
+[search/door.test.ts](../../test/search/door.test.ts) covers the choice of place, current rights and posts that have changed. When you test a change, check the window that a result opens as well.
 
 ## Where to start a change
 
-Start with reach for a missing conference. For a stale result compare the index entry with the current post. For mailbox results start in the mail layer.
+- If a conference is missing from the results, start in `search/reach.ts`.
+- If a result is out of date, compare the index with the current post.
+- For private messages, start in `mail/box.ts`.
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

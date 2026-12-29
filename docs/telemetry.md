@@ -1,135 +1,137 @@
 # Telemetry
 
-Telemetry answers three questions for the person who looks after a board. Are people able to use it? Is it quick? What is filling up? It answers with totals. It cannot tell you who came or what they wrote.
+The Telemetry window tells operators whether their board is working well. It shows how many requests the board receives, how many fail, how long the answers take and how much space the files use. It only shows totals, so it can’t tell you who visited or what they wrote.
 
-**On this page:** [Open it](#open-it) · [The Requests page](#the-requests-page) · [The Objects page](#the-objects-page) · [The Files page](#the-files-page) · [A five-minute check](#a-five-minute-check) · [How a visit becomes a number](#how-a-visit-becomes-a-number) · [Who may look](#who-may-look) · [The count of the night](#the-count-of-the-night) · [What is kept, and for how long](#what-is-kept-and-for-how-long) · [When a figure looks wrong](#when-a-figure-looks-wrong) · [Turn it on or off](#turn-it-on-or-off)
+**On this page:** [Open Telemetry](#open-telemetry) · [The Requests page](#the-requests-page) · [The Objects page](#the-objects-page) · [The Files page](#the-files-page) · [A five-minute weekly check](#a-five-minute-weekly-check) · [How requests are counted](#how-requests-are-counted) · [Who can see the numbers](#who-can-see-the-numbers) · [The nightly count](#the-nightly-count) · [How long the numbers are kept](#how-long-the-numbers-are-kept) · [When a number looks wrong](#when-a-number-looks-wrong) · [Turn Telemetry on or off](#turn-telemetry-on-or-off)
 
-## Open it
+## Open Telemetry
 
-Sign in as an operator, then choose **Service → Operator’s Console → Telemetry**. The window has three pages, **Requests**, **Objects** and **Files**. You can try it on the [practice board](../README.md#read-a-discussion) of your own computer with the address `operator@example.test`. The graph will be almost empty there, because counting began when you started the board.
+Sign in as an operator, then choose **Service → Operator’s Console → Telemetry**. The window has three pages: **Requests**, **Objects** and **Files**.
+
+You can try it on the [practice board](../README.md#read-a-discussion) on your own computer. Sign in as `operator@example.test`. The graph will be almost empty, because the count begins when you start the board.
 
 ![The Operator’s Console, with its Telemetry button](pictures/screen-console.png)
 
 ## The Requests page
 
-A request is one question from a browser to the board. Opening a window sends a few of them.
+A request is one question from a browser to the board. Opening a window usually sends several.
 
-![The Requests page with five numbered notes](pictures/telemetry-window.png)
+![The Requests page, with five numbered notes that explain it](pictures/telemetry-window.png)
 
-**The four large figures** sum up the period.
+**The four large numbers** sum up the period you chose.
 
-| Figure | What it means | How to read it |
+| Number | What it means | How to read it |
 |---|---|---|
-| Requests | How many questions the board received | Compare it with the same hour of another day |
-| Errors | How many ended in a fault of the board | Zero is normal. A visitor who closes the page early does not count as an error |
-| Typical time | Half of the answers were quicker than this | The everyday experience. Under 100 ms feels immediate |
-| Where the slowest tenth begins | One answer in ten took longer than this | The experience of somebody who is unlucky. This is the first figure to move when trouble starts |
+| Requests | How many requests the board received | Compare it with the same hour on another day |
+| Errors | How many requests failed because of a fault in the board | It should be zero, or close to it. A visitor who closes the page early doesn’t count as an error |
+| Typical time | Half of the answers were faster than this | This is what most people experience. Under 100 ms feels immediate |
+| Where the slowest tenth begins | One answer in ten took longer than this | This is what the least lucky visitors experience. It often rises before the typical time does |
 
-One millisecond (ms) is a thousandth of a second. The times are estimates taken from narrow bands, so a figure can be off by several percent.
+One millisecond (ms) is a thousandth of a second. The times are estimates and can be off by several percent.
 
-**The graph** has one column for each minute, quarter hour or day. The last column is still filling, so it looks short. A dashed vertical line marks a new version of the board. If the errors start at a dashed line, the new version is the first suspect.
+**The graph** has one column for each minute, quarter hour or day. The last column looks short because it’s still filling up. A dashed vertical line marks a new version of the board. If errors start at a dashed line, look at that version first.
 
-**The table** has one row for each way into the board, the busiest first. The names are those of the code. `GET` means that a page asked for something, and `POST` that a person did something. `POST /api/drafts/:id/send`, for example, is the Send button. The `:id` stands for any number. The telemetry never knows which one.
+**The table** lists the kinds of request, with the busiest first. It uses the names from the code. `GET` usually means that a window asked for something to display, and `POST` that a person did something. For example, `POST /api/drafts/:id/send` is the Send button. The `:id` takes the place of a message number, which Telemetry doesn’t record.
 
 ## The Objects page
 
-Objects are the cabinets of the board. [How the board works](how-it-works.md#where-the-data-lives) introduces them.
+The board keeps its data in small databases called Durable Objects. There’s one for each member, each conference and each chat room, as [How the board works](how-it-works.md#where-the-data-is-kept) explains. This page shows how much work each kind does.
 
-![The Objects page, with a row for each class](pictures/screen-telemetry-objects.png)
+![The Objects page, with one row for each kind of Durable Object](pictures/screen-telemetry-objects.png)
 
 | Column | What it means |
 |---|---|
-| How many | How many cabinets of this kind exist. `Person` is close to your number of members |
-| Rows held | How many lines are filed in all of them together |
-| Calls | How many times a clerk was asked something in the period |
-| Rows read | How many lines the clerks looked at to answer |
-| Rows written | How many lines they added or changed |
+| How many | The number of databases of this kind. For `Person`, it’s close to your number of members |
+| Rows held | The number of rows stored in all of them together |
+| Calls | The number of times they were asked for something during the period |
+| Rows read | The number of rows they went through to answer |
+| Rows written | The number of rows they added or changed |
 
-Divide the rows read by the calls. If the result climbs from week to week while your members do the same things, some question is getting heavier, and it is time to look at [Capacity](capacity.md). Cloudflare also charges for rows beyond the monthly allowance, so these columns explain part of the bill.
+To see whether your board is getting slower, divide the rows read by the calls. If the result climbs from week to week while your members do the same things, one of the requests is getting heavier. [The capacity study](capacity.md) shows what’s normal for each one. Cloudflare also charges for rows beyond the monthly allowance, so these columns explain part of your bill.
 
-The first two columns come from the copies of the night, so they change once a day. A dash means that the board has no nightly count of that kind.
+The first two columns come from the nightly backups, so they change once a day. A dash means that this kind isn’t counted at night.
 
 ## The Files page
 
-![The Files page, with the weight of the files and of the night copies](pictures/screen-telemetry-files.png)
+![The Files page, with the space used by members’ files and by nightly backups](pictures/screen-telemetry-files.png)
 
-This page weighs the two storerooms. **Files of the members** are the photos, sounds and documents. **Copies of the night** are the safety copies. The tables below the graphs say what the files are for, what type they are, and what the copies were made from. The page changes once a night.
+This page shows how much space your files use. **Files of the members** covers their photos, sounds and documents. **Copies of the night** covers the nightly backups. The tables below the graphs show what the files are used for, their type, and which data the backups contain. The page is updated once a night.
 
-A slow, steady climb is healthy. A sudden step usually means that one person sent a lot of files. Each member has a limit of 100 MB.
+A slow, steady rise is normal. A sudden jump usually means that one person sent a lot of files. Each member can store up to 100 MB.
 
-*The figures in the pictures of this page are invented.*
+*The numbers in the pictures on this page are invented.*
 
-## A five-minute check
+## A five-minute weekly check
 
 Do this once a week, and after each new version.
 
-1. Open **Requests** and choose **Day**. Are the errors at zero, or close to it?
-2. Look at **Where the slowest tenth begins**. Is it near what you saw last week?
-3. If one of them looks wrong, go down the table and find the row that has the errors or the long time. Its name tells you the area. [The area index](areas/README.md) says which file to open.
+1. Open **Requests** and choose **Day**. Are there any errors?
+2. Look at **Where the slowest tenth begins**. Is it close to last week’s number?
+3. If either one looks wrong, go down the table and find the request with the errors or the long time. Its name tells you which part of the board it belongs to, and [the area guides](areas/README.md) tell you which file to open.
 4. Check whether the trouble started at a dashed line. If it did, read [Go back](operator.md#go-back).
-5. Open **Files**. Would the next three months, at the same pace, still fit your budget?
+5. Open **Files**. If the files keep growing at this pace, will the next three months fit your budget?
 
-## How a visit becomes a number
+## How requests are counted
 
-![Four steps: the board answers, a slip is passed on, most of it is dropped, the sums are added](pictures/telemetry-path.png)
+![Four steps: the board answers, Cloudflare passes the request on, most details are dropped, and the totals are added up](pictures/telemetry-path.png)
 
-The counting happens after the answer has left. Cloudflare hands each finished visit to a separate program, `ll-bbs-telemetry`, which is called a Tail Worker. The visitor never waits for it, and if it stops, the board goes on without it.
+The board answers the visitor first. Cloudflare then passes a record of the finished request to a separate program, `ll-bbs-telemetry`. Cloudflare calls this kind of program a Tail Worker. The visitor never waits for it. If it stops, the board keeps running.
 
-Here is the same path with everybody who takes part. Time runs from top to bottom.
+The next picture shows the same path with every part involved. Time runs from top to bottom.
 
-![A sequence in nine steps, from the click of the visitor to the notebook of the listener](pictures/sequence-visit.png)
+![Nine steps, from the visitor’s click to the moment the request is added to the totals](pictures/sequence-visit.png)
 
-The listener reads a few things and lets the rest go. For a request it takes the label of the door, whether it failed, and how long it took. The label comes from a fixed list, so an address typed by a visitor can never become a label. For a cabinet it takes the kind, the call, and the rows read and written. It also notes which version of the board answered.
+Telemetry keeps only a few details of each request: which kind it was, whether it failed, how long it took, and which version of the board answered. The kind comes from a fixed list, so nothing that a visitor types can end up in the numbers. For a Durable Object, it keeps the kind, the call, and the rows read and written.
 
-Then it adds a batch of visits into one sum and gives that sum a number. If the sum cannot be filed, the listener tries again, three times in all. The number lets the counter recognise a sum that it already has, so a repeated attempt does not count twice.
+It then adds a batch of requests together and gives the batch a number. If a batch can’t be saved, Telemetry tries again, up to three times in all. The number shows whether a batch was already saved, so nothing is counted twice.
 
-## Who may look
+## Who can see the numbers
 
-Only an operator sees the figures, and two doors check it. The front desk checks the person. The listener checks that the board itself is calling.
+Only operators can see them. The board checks that the person is an operator, and Telemetry checks that the question really comes from the board.
 
-![A sequence in nine steps: the operator asks, both doors check, and the figures come back](pictures/sequence-open.png)
+![Nine steps: the operator opens the window, both checks are made, and the numbers come back](pictures/sequence-open.png)
 
-The Requests and Objects pages read their figures again about once a minute while the window is in sight. Press **Refresh** to read them at once.
+While the window is visible, the Requests and Objects pages update about once a minute. Press **Refresh** to update them right away.
 
-## The count of the night
+## The nightly count
 
-Weighing every file takes too long to do while you wait, so a cabinet named `Watch` does it once a night. It begins after the night copies, walks through the two storerooms a page at a time, and sends the totals to the listener.
+Measuring every file takes too long to do while you wait, so the board does it once a night. After the nightly backups, a Durable Object named `Watch` goes through the files and the backups and sends the totals to Telemetry.
 
-![A sequence in eight steps: the watch walks through the copies and the files, then sends the totals](pictures/sequence-night.png)
+![Eight steps: Watch goes through the backups and the files, then sends the totals](pictures/sequence-night.png)
 
-This is why the Files page and the first two columns of Objects are empty on the first day of a new board.
+That’s why the Files page and the first two columns of the Objects page are empty on a new board’s first day.
 
-## What is kept, and for how long
+## How long the numbers are kept
 
-![Hour, Day and 90 Days: the size of a column and how long it is kept](pictures/telemetry-kept.png)
+![Hour, Day and 90 Days, with the size of each column and how long it’s kept](pictures/telemetry-kept.png)
 
-The three views are three separate notebooks, filled at the same time. A minute is forgotten after two hours, a quarter hour after two days, and a day after 90 days. The nightly weights stay for 90 days, and the mark of a version for 180 days after its last answer. The columns of **90 Days** begin at midnight in Montréal.
+The three views are stored separately. The numbers for one minute are deleted after two hours, those for a quarter hour after two days, and those for a day after 90 days. The nightly totals are kept for 90 days. The mark of a version is kept for 180 days after that version last answered a request. In the **90 Days** view, a day begins at midnight in Montréal.
 
-The [register of the telemetry](../workers/telemetry/stores.txt) lists each table with its reader and its lifetime.
+The [list of stored data for Telemetry](../workers/telemetry/stores.txt) describes each table, who reads it and how long it’s kept.
 
-## When a figure looks wrong
+## When a number looks wrong
 
 | What you see | What it means | What to do |
 |---|---|---|
-| No Telemetry button | The board was shipped without the listener, or your account is not an operator | See [Turn it on or off](#turn-it-on-or-off) and [the operators](operator.md#add-an-operator-or-take-one-away) |
-| A striped area | Nothing was counted then, usually because counting had not begun | Nothing. The area moves off the graph with time |
-| A total lower than you expected | A few sums were lost. A lost sum lowers the total and leaves no visible hole | Look for `STORE_FAILED` on `Counts` in the log of `ll-bbs-telemetry` |
-| A row named **Not known** (`other` in the code) | A visit whose label is not in the list | Normal in small numbers |
-| Few requests, many people online | An open Desktop keeps one line open, and that line counts when it closes | Nothing |
-| Old figures in Files or Objects | The last nightly count has not finished | Look again the next day, then read [the nightly count](architecture.md#what-is-counted) |
+| There’s no Telemetry button | Telemetry is off on this board, or your account isn’t an operator | See [Turn Telemetry on or off](#turn-telemetry-on-or-off) and [Add or remove an operator](operator.md#add-or-remove-an-operator) |
+| Part of the graph is striped | Nothing was counted at that time, usually because counting hadn’t started yet | Nothing. The striped part moves off the graph with time |
+| A total is lower than you expected | A few batches were lost. The total is too low, and the graph shows no gap | Look for `STORE_FAILED` on `Counts` in the log of `ll-bbs-telemetry` |
+| A row is named **Not known** (`other` in the code) | The request isn’t in the fixed list | Nothing, if there are only a few |
+| There are few requests although many people are online | An open Desktop keeps one connection open, which is counted when it closes | Nothing |
+| The numbers in Files or Objects are old | The last nightly count hasn’t finished | Look again the next day, then read [how the nightly count works](architecture.md#what-is-counted) |
 
-A graph with no errors says that the visits which were counted went well. It does not prove that the board was reachable, because a visitor who never got through leaves no visit to count. To check that, open the board from another network, or ask `/health` as in [Check the running release](operator.md#check-the-running-release).
+A graph without errors means that the requests that reached the board went well. If somebody couldn’t reach the board at all, there’s nothing to count. To check that people can reach it, open it from another network, or open `/health` as described in [Check the running version](operator.md#check-the-running-version).
 
-## Turn it on or off
+## Turn Telemetry on or off
 
-The practice place always includes the listener. For your live board, add this line to your place file and ship again.
+The practice board always has Telemetry. For your live board, add this line to `place.json` and send a new version online.
 
 ```
 "telemetry": { "live": true }
 ```
 
-Set it to `false` and ship again to stop counting. The listener needs the Workers Paid plan of Cloudflare. It has no public address and no secret, and only your board can read it.
+To stop counting, set it to `false` and send a new version. Telemetry needs Cloudflare’s Workers Paid plan. It has no public address, and only your board can ask it for the numbers.
 
 ---
 
-Next: [the operator’s guide](operator.md) · [how the board works](how-it-works.md) · [glossary](glossary.md) · [contents](README.md)
+Next: [the operator’s guide](operator.md) · [how the board works](how-it-works.md) · [glossary](glossary.md) · [documentation index](README.md)

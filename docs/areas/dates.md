@@ -1,40 +1,41 @@
 # Calendar and invitations
 
-Open an invitation in the MailBox and choose **Accept**. The event appears on your Calendar and the organiser sees your answer. A conference can also share dates with its readers.
+A member opens an invitation in the MailBox and chooses **Accept**. The event appears in their Calendar, and the organizer sees the answer. A conference can also share dates with its readers.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [dates/event.ts](../../workers/bbs/app/dates/event.ts) and [dates/calendar.ts](../../workers/bbs/app/dates/calendar.ts) | The editor saves an event. Calendar requests a period and refreshes on changes. |
-| [dates/invitation.ts](../../workers/bbs/app/dates/invitation.ts) and [dates/show.ts](../../workers/bbs/app/dates/show.ts) | The invitation shows the choices and sends the selected answer. |
-| [dates/doors.ts](../../workers/bbs/src/dates/doors.ts) | It separates personal events from conference dates and combines the lists for a period. |
-| [dates/person.ts](../../workers/bbs/src/dates/person.ts) and [dates/conference.ts](../../workers/bbs/src/dates/conference.ts) | These layers write the personal and shared records respectively. |
+| [dates/event.ts](../../workers/bbs/app/dates/event.ts) and [dates/calendar.ts](../../workers/bbs/app/dates/calendar.ts) | The first saves an event. The second shows a day, a week or a month, and updates when something changes |
+| [dates/invitation.ts](../../workers/bbs/app/dates/invitation.ts) and [dates/show.ts](../../workers/bbs/app/dates/show.ts) | Show the invitation and send the answer |
+| [dates/doors.ts](../../workers/bbs/src/dates/doors.ts) | Separates personal events from conference dates, and combines them for the period on screen |
+| [dates/person.ts](../../workers/bbs/src/dates/person.ts) and [dates/conference.ts](../../workers/bbs/src/dates/conference.ts) | Save the personal events and the shared dates |
 
-## Data owner
+## Stored data
 
-The organiser’s `Person` owns the event and `Person.guests`. Each invitee has a `Person.dates` row. A conference owns `Conference.dates`. See the [store register](../../workers/bbs/stores.txt#L58-L61).
+The organizer’s `Person` holds the event and its guests, in `Person.guests`. Each guest has a copy in their own `Person.dates`. A conference holds its shared dates in `Conference.dates`. See the [register](../../workers/bbs/stores.txt#L58-L61).
 
-## Doors
+## Routes
 
-All date routes require `member`. `PUT /api/dates/:id` saves an event. `GET /api/dates` reads a period. `POST /api/dates/:id/answer` records a guest’s choice. See the [door table](../../workers/bbs/doors.txt#L91-L95).
+All of them require `member`. `PUT /api/dates/:id` saves an event, `GET /api/dates` reads a period, and `POST /api/dates/:id/answer` records a guest’s answer. See the [list](../../workers/bbs/doors.txt#L91-L95).
 
-## From the click to the store
+## What happens when somebody is invited
 
-1. Save a personal event with a guest. The organiser’s object records the date and guest and queues notification. The guest’s object saves the invitation and places a letter in the MailBox.
-2. Accept sends `yes`. The guest’s object updates its date, queues an answer and announces a calendar change.
-3. Calendar reads the period again. Accepted events appear alongside accessible shared dates. The organiser’s object updates the guest row when the answer arrives.
+1. The organizer saves an event with a guest. Their object saves the event and the guest, and prepares the invitation. The guest’s object then saves the date and puts a message in the MailBox.
+2. The guest chooses **Accept**, which sends `yes`. The guest’s object updates the date, prepares the answer for the organizer and tells the open windows that the calendar changed.
+3. The Calendar reads the period again, and shows accepted events beside the shared dates that the member can see. When the answer reaches the organizer, their list of guests is updated.
 
-## Protection
+## Access and errors
 
-A guest can change an answer. An answer from someone no longer invited cannot update the guest list. Conference dates have no guests. Writing one requires approval rights and changing another author’s date requires removal rights.
+A guest can change their answer. An answer from a person who’s no longer invited is ignored. Conference dates don’t have guests. To add one, a member needs the right to approve messages. To change somebody else’s date, they need the right to remove messages.
 
 ## Tests
 
-[dates/dates.test.ts](../../test/dates/dates.test.ts) checks replies, time zones and repeated invitations. [dates/shared.test.ts](../../test/dates/shared.test.ts) checks a loss of rights before saving.
+[dates/dates.test.ts](../../test/dates/dates.test.ts) covers answers, time zones and repeated invitations. [dates/shared.test.ts](../../test/dates/shared.test.ts) covers a member who loses their rights before saving.
 
 ## Where to start a change
 
-Start with the invitation for a new answer control. For a missing event check whether its owner is a person or a conference before changing the period query.
+- For the buttons of an invitation, start in `dates/invitation.ts`.
+- If an event is missing, first find out whether it belongs to a person or to a conference. Then look at how the period is read.
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

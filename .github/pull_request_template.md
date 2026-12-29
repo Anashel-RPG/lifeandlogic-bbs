@@ -1,12 +1,12 @@
-## Change
+## What changes
 
-Which [feature](../docs/features.md) or [request](../ROADMAP.md) does this affect? What changes for someone using the board?
+What will be different for the person using the board? If this is about a [feature](../docs/features.md) or a [roadmap idea](../ROADMAP.md), give its number.
 
-## Checks
+## How you checked it
 
-Give the steps, results and any checks still to run. Follow the [submission guide](../CONTRIBUTING.md#before-you-send-a-change).
+List what you did and what you saw, and say what you haven’t checked. [Before you send a change](../CONTRIBUTING.md#before-you-send-a-change) explains which checks to run.
 
-- [ ] The commit passes `npm run check` and the public scan.
-- [ ] A test fails without each new behaviour.
-- [ ] Each new store has a register entry with its erase action.
-- [ ] [Art credits](../ART.md) identify the source of each new picture.
+- [ ] The commit passes `npm run check` and `node tools/scan.mjs --open`.
+- [ ] Each new behaviour has a test that fails without it.
+- [ ] Everything new that’s stored is described in its `stores.txt`, including what happens to it when an account is deleted.
+- [ ] [The art credits](../ART.md) say where each new picture comes from.

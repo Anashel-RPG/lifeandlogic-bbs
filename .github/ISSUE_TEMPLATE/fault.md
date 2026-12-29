@@ -3,16 +3,16 @@ name: Something is broken
 about: What you did, what you saw, and what you expected
 ---
 
-For a fault that could harm members, [report it privately](../../SECURITY.md). Leave names, addresses, messages and sign-in links out of public reports.
+If the fault could harm members, please [report it privately](../../SECURITY.md) instead. Don’t include names, addresses, messages or sign-in links in a public report.
 
 ## How to repeat the fault
 
-Give the steps in order. Name the window, browser and version, the look (Stripes, Office or Early) and whether you use a phone or computer.
+List the steps in order. Tell us which window it’s in, your browser and its version, the look you use (Stripes, Office or Early), and whether you’re on a phone or a computer.
 
-## Result
+## What happens
 
-What do you expect? What appears instead?
+What did you expect to see, and what did you see instead?
 
-## Release
+## Version
 
-Give the local commit or the [running version and tag](../../docs/operator.md#check-the-running-release).
+Give the commit you’re running, or the [version and tag](../../docs/operator.md#check-the-running-version) of a board that’s online.

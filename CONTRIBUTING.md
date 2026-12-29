@@ -1,57 +1,68 @@
 # Contributing
 
-Open an issue before a large change, so that we agree on what it does before you write it. A small repair can come directly as a pull request.
-Choose a [roadmap item](ROADMAP.md) or use the [feature form](.github/ISSUE_TEMPLATE/feature.md). Use the [fault form](.github/ISSUE_TEMPLATE/fault.md) for ordinary problems. Report [security faults privately](SECURITY.md).
+You can send a small repair directly as a pull request. For a larger change, please open an issue first, so we can agree on what it should do before you write it.
 
-## Follow one change
+If you’re looking for something to build, choose an idea from [the roadmap](ROADMAP.md) or suggest one with the [feature request form](.github/ISSUE_TEMPLATE/feature.md). If something doesn’t work, use the [bug report form](.github/ISSUE_TEMPLATE/fault.md). [Report security problems privately](SECURITY.md).
 
-[Run the local board](README.md#run-it-on-your-own-computer). Find the window in the [area index](docs/areas/README.md). Page and test folders can have different names from the server area. For example, the portal screens use the agent service.
+## Your first change
 
-For a change to **New Message**, follow [a draft](docs/areas/mail.md) from the editor to the typed request, member door and saved revision. Check what happens on another device as well as in the window that sends it. Give each new behaviour a test.
+Start by [running the board on your own computer](README.md#run-it-on-your-own-computer). Then find the window you want to change in [the area guides](docs/areas/README.md), which tell you where its files are. The folders of the page and of the tests don’t always have the same name as the server folder. The portal screens, for example, use the server folder `agent`.
 
-Use the [kit](workers/bbs/app/kit/README.md) for controls and the [looks](workers/bbs/app/looks/README.md) for shared styles. In page comments, “the model” means the original drawing of the page without a server. It lives outside this repository. “Version 1” means the [released features](docs/features.md).
+For a good example, follow [a draft](docs/areas/mail.md) from the **New Message** window to the place where it’s saved. When you change something like this, check it on a second device as well as in the window you’re using. Every new behaviour needs a test.
+
+Build screens with the controls of the [interface kit](workers/bbs/app/kit/README.md) and the styles of the [visual themes](workers/bbs/app/looks/README.md).
+
+Two expressions in the code comments may surprise you. “The model” is the original drawing of the page, without a server, which isn’t in this repository. “Version 1” means the [features already released](docs/features.md).
 
 ## Generated lists
 
-Register an area door in its route file and include it in the [board table](workers/bbs/src/index.ts). Specify the input, right and count. Only the [owner of a record](docs/architecture.md#who-keeps-what) writes it. Document its readers, lifetime and erase action in the source register. The [storage checks](hub-core/check/kept.ts) flag stores they find without a register entry.
+Some files are built by a script, so don’t edit them by hand. Edit their source, then run `node tools/assemble.mjs`.
 
-| Edit these sources | Assembly writes |
+| What you edit | What the script writes |
 |---|---|
-| Board table and area routes | [Registered doors](workers/bbs/doors.txt) |
-| Door names and exported object classes | [Telemetry vocabulary](workers/telemetry/src/lists.json) |
-| [Common stores](workers/bbs/src/stores.txt) and `workers/bbs/src/<area>/stores.txt` | [Board register](workers/bbs/stores.txt) |
-| `test/<area>/bites.json` | [Combined planted faults](test/bites.json) |
+| The table of routes in [`index.ts`](workers/bbs/src/index.ts) and the route file of each area | [The list of routes](workers/bbs/doors.txt) |
+| The names of routes and the exported object classes | [The names used by Telemetry](workers/telemetry/src/lists.json) |
+| [The common stores](workers/bbs/src/stores.txt) and `workers/bbs/src/<area>/stores.txt` | [The register of stored data](workers/bbs/stores.txt) |
+| `test/<area>/bites.json` | [The list of planted faults](test/bites.json) |
 
-Run `node tools/assemble.mjs` to rebuild the lists. Use `node tools/assemble.mjs --check` to detect stale files without writing. [Assembly](tools/assemble.mjs) also checks that each fault’s source text occurs once in its file. For a rule that protects people, plant a fault that makes its test fail. Run `npm run bites` to check those failures.
+**To add a route,** which the code calls a door, write it in the route file of its area, then add it to the [table of the board](workers/bbs/src/index.ts). Say what it receives, which right it needs and which counter limits it.
 
-The first line of a code file names the rules it follows, such as `// follows: door, need`. `npm run check` reads them. Some declaration files start with an ordinary comment. Leave the comments that a tool reads as they are. The shared library in `hub-core` has a recorded version and file prints. Open an issue to propose a change there.
+**To store something new,** describe it in the `stores.txt` of its area: who reads it, how long it’s kept and what happens to it when an account is deleted. Only the [owner of a record](docs/architecture.md#who-keeps-what) can write it. [A check](hub-core/check/kept.ts) reports any store that isn’t described.
+
+**To protect people with a rule,** plant a fault, a small deliberate change that breaks the rule, and make sure a test catches it. `npm run bites` runs those tests. The [script](tools/assemble.mjs) also checks that the text of each planted fault appears exactly once in its file.
+
+To see whether a list is out of date without changing it, run `node tools/assemble.mjs --check`.
+
+The first line of a code file names the rules it follows, such as `// follows: door, need`, and `npm run check` reads it. Leave these comments as they are. Some declaration files begin with an ordinary comment instead.
+
+The library in `hub-core` is a copy with its own version number and a checksum for each file. To suggest a change to it, open an issue.
 
 ## Choose a check
 
-| Scope | How to check it |
+| What you want to check | How |
 |---|---|
-| Working files | `npm test` builds the page, runs Vitest and checks the style sheets. |
-| One window | [Stage a scene](workers/bbs/app/kit/README.md#to-look-at-one-screen) in a browser with invented answers. |
-| Feature references | `node tools/scan/features.mjs` checks the [two lists](docs/features.md) and test references. |
-| Acceptance | [The runner](tools/accept.mjs) needs a private folder with `ACCEPT.md`. It selects numbered [scripts](tools/accept/order.mjs) from that list. The public copy lacks those inputs. |
+| Your files, as they are now | `npm test` builds the page, runs the tests and checks the style sheets. It takes about five minutes. Some tests make the board fail on purpose, so error messages are normal. Look for zero failures in each summary |
+| One window | [Open one screen](workers/bbs/app/kit/README.md#to-look-at-one-screen) in a browser with sample answers |
+| The numbers in the list of features | `node tools/scan/features.mjs` checks the [two lists](docs/features.md) and the tests they name |
+| The whole board, the way a person uses it | [The acceptance tests](tools/accept.mjs) run numbered [scripts](tools/accept/order.mjs). They need a private folder with a file named `ACCEPT.md`, which isn’t in this repository |
 
 ## Before you send a change
 
-1. Commit the change on your copy.
-2. Run `npm run check`. It installs the last commit in an empty folder and checks the rules, types, tests and dry build.
-3. Run `node tools/scan.mjs --open` to check files and history for keys, personal paths, addresses and picture metadata. If you change the scan, run `npm run scan:test` too.
-4. In the [pull request](.github/pull_request_template.md), describe what changes for the person using the board and give the checks and results.
+1. Commit the change in your copy.
+2. Run `npm run check`. It installs your last commit in an empty folder, then checks the rules, the types, the tests and the build.
+3. Run `node tools/scan.mjs --open`. It looks through the files and the history for keys, personal paths, addresses and hidden data in pictures. If you changed the scan itself, run `npm run scan:test` too.
+4. In the [pull request](.github/pull_request_template.md), say what changes for the person using the board, which checks you ran and what they showed.
 
-Use invented people in tests and examples. End addresses in `example.com` or `example.test`.
+Use invented people in tests and examples, with addresses that end in `example.com` or `example.test`.
 
-## Words
+## Text
 
-The board speaks plain English, in complete sentences. A message says what happened and what the person can do next.
+Write the text of the board in plain English and full sentences. An error message says what happened and what the person can do next.
 
 ## Pictures
 
-Say who or what drew a picture and with which tool. [ART.md](ART.md) explains why.
+Tell us who or what drew each picture, and with which tool. [The art credits](ART.md) explain why.
 
-## License of what you send
+## Licence of what you send
 
-Your code is under the MIT License, and your pictures are under CC BY 4.0, like the rest of the project.
+Your code is under the MIT License and your pictures are under CC BY 4.0, like the rest of the project.

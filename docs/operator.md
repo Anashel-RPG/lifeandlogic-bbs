@@ -1,71 +1,92 @@
-# The operator's guide
+# The operator’s guide
 
-![A version goes from your computer to the practice place, then to the live board, and can come back](pictures/release.png)
+![A new version goes from your computer to the practice board, then to the live board. You can go back to the version before](pictures/release.png)
 
-How to put a board online, look after it, and repair it. An operator is the person whom the boards of the 1990s called the sysop.
+This guide is for the person who runs a board. It covers putting it online, looking after its members, updating it and fixing it when something breaks.
 
-## Choose a place
+**On this page:** [Choose a board](#choose-a-board) · [Put a board online](#put-a-board-online) · [Every day](#every-day) · [Share a link](#share-a-link) · [Add or remove an operator](#add-or-remove-an-operator) · [Send a new version online](#send-a-new-version-online) · [Telemetry settings](#telemetry-settings) · [Go back](#go-back) · [When something goes wrong](#when-something-goes-wrong) · [Backups](#backups)
 
-| Place | Settings | Services |
+## Choose a board
+
+The same code runs in three places. Try a change on your computer, then on the practice board, then on the live board.
+
+| Board | Where its settings come from | What runs |
 |---|---|---|
-| [Local board](../README.md#run-it-on-your-own-computer) | The practice tool supplies temporary settings. | The board, seal and telemetry run with a stand-in for mail, the vault and the portal. |
-| Hosted practice (`next`) | The release combines the place file with each Worker’s practice settings. | It ships the stand-in, seal, telemetry and board. The stand-in keeps the letters and supplies BoardLink for a configured portal. |
-| Live (`live`) | The place file supplies the account and overrides the release settings. | The seal uses the vault and Resend. The board uses the seal. The portal and [telemetry](#the-telemetry) are optional. |
+| [On your computer](../README.md#run-it-on-your-own-computer) | The practice tool creates temporary settings | The board, the seal (the program that encrypts addresses and sends emails) and Telemetry. A stand-in replaces the email service, the Secrets Store and the portal |
+| Practice, online (`next`) | Your `place.json`, combined with the practice settings of each Worker | The board, the seal, Telemetry and the stand-in, which keeps the emails instead of sending them. It also plays the portal, if you set one up |
+| Live (`live`) | Your `place.json`, which replaces the default settings | The board and the seal, which uses the Secrets Store and Resend. The portal and [Telemetry](#telemetry-settings) are optional |
 
 ## Put a board online
 
-This is the short form, for somebody who knows Cloudflare. If you do not, [Your own board, step by step](cloudflare.md) explains each step and what you should see.
+This is the short version, for people who know Cloudflare. If you don’t, [Your own board, step by step](cloudflare.md) explains each step and what you should see.
 
-You need a Cloudflare account with a domain in it, and an account at Resend, which delivers the letters. Both have a price list of their own. Read what they ask for the use you expect.
+You need a Cloudflare account with a domain, and an account at Resend, which delivers the emails. Check the prices of both for the use you expect.
 
-### 1. Your place
+### 1. Your settings file
 
-Copy [the example](../tools/release/place.example.json) to a folder outside the repository, and write your own values in it. This file has addresses and numbers. Keep keys out of this file. Replace the sample domains and account and store numbers before shipping. [The release checks](../tools/release/settings.ts) reject example values for a real release. Use different hosts. The live host cannot be below the practice host.
+Copy [the example](../tools/release/place.example.json) to a folder outside the repository, name it `place.json`, and replace every sample value with your own. [The release tool](../tools/release/settings.ts) refuses the sample values. Never write a key in this file.
+
+The live board and the practice board need different addresses, and the live address can’t be a subdomain of the practice one.
 
 | Line | What it is |
 |---|---|
-| `account` | the number of your Cloudflare account |
-| `host` | the address of your board |
-| `practice` | the address of your practice place, where each release goes first |
-| `mail` | who the letters come from. Resend must know this domain |
-| `vault.store` | the number of your Secrets Store |
-| `vault.mail` | the name of the line of the vault that has the key of Resend |
-| `vars` | the name of the board, who runs it, the contact page, and whether it is open |
-| `portal` | the Worker of a portal in the same account (`service`, `entrypoint`), its `name` for people, its `page` where a member connects their agent, its `home` where an agent accepts new terms, and `live`: whether the board binds it. An operator selects the portal folders in Customize This BBS. The background icon needs a configured portal and a visible BBS with a portal folder. An existing shortcut takes its place. |
-| `telemetry.live` | Set this to `true` to include the listener on the live board. |
-| `log` | the folder where the releases are written down, beside this file |
+| `account` | The ID of your Cloudflare account |
+| `host` | The address of your live board |
+| `practice` | The address of your practice board, where each version goes first |
+| `mail` | The name and address that the emails come from. The domain must be verified at Resend |
+| `vault.store` | The ID of your Secrets Store |
+| `vault.mail` | The name, in the Secrets Store, of your Resend key |
+| `vars` | The name of the board, who runs it, the contact page, and whether the board is open |
+| `portal` | An optional website of yours that members can connect to the board. See [the portal line](#the-portal-line) |
+| `telemetry.live` | `true` to have Telemetry on the live board |
+| `log` | The folder, beside this file, where releases are recorded |
 
-In `vars`, change an existing text or number to another of the same kind. The host, page, sender and portal values come from their own fields. Change lists and nested settings such as `LIMITS` in [the board settings](../workers/bbs/wrangler.jsonc) and commit them.
+In `vars`, you can replace a text with another text, or a number with another number. The address, contact page, sender and portal have lines of their own. Lists and nested settings, such as `LIMITS`, are in [the board settings](../workers/bbs/wrangler.jsonc), so change them there and commit the change.
 
-A file called `Life-and-Logic-BBS-User-Guide.pdf` beside the place file replaces the downloadable PDF. The default PDF names no board address. The [reader](../workers/bbs/app/guide/reader.ts) draws its own pages and inserts the browser’s host.
+You can also put two files beside `place.json`:
 
-A file called `portal-site.png` beside the place file replaces the icon of the portal’s website. It is a PNG of 96 by 96 pixels.
+- `Life-and-Logic-BBS-User-Guide.pdf` replaces the PDF that members can download. The default one doesn’t mention the address of any board. The [User Guide on screen](../workers/bbs/app/guide/reader.ts) isn’t affected, and shows the address of your board.
+- `portal-site.png` replaces the icon of the portal’s website. It must be a PNG of 96 by 96 pixels.
 
-In bash or zsh, set the path with this command.
+Then tell the terminal where the settings file is. In bash or zsh:
 
 ```sh
 export BBS_PLACE="<your folder>/place.json"
 ```
 
-In PowerShell, use this command.
+In PowerShell:
 
 ```powershell
 $env:BBS_PLACE = "<your folder>\place.json"
 ```
 
-### 2. The key of the mail service
+#### The portal line
 
-For a new installation, replace the quoted placeholders with the store name, store number and vault entry name. Create the store first. The command prompts for the key separately. Keep the value out of the command line.
+The portal is a Worker in the same Cloudflare account. The line has six values.
+
+| Value | What it is |
+|---|---|
+| `service` and `entrypoint` | The Worker and the entry point that the board calls |
+| `name` | The name that members see |
+| `page` | The page where a member connects their agent |
+| `home` | The page where an agent accepts new terms |
+| `live` | Whether the live board uses the portal |
+
+An operator chooses the portal folders in **Customize This BBS**. The portal’s icon appears on the Desktop once the portal is set up and the member can see a BBS with a portal folder. If a shortcut is already there, the shortcut stays.
+
+### 2. The Resend key
+
+Create the store first, then save the key in it. Replace the quoted placeholders with the name of the store, its ID and the name you wrote at `vault.mail`. The last command asks for the key separately, so it never appears in the command line.
 
 ```
 npx wrangler login
 npx wrangler secrets-store store create "<name>" --remote
-npx wrangler secrets-store secret create "<number of the store>" --name "<vault.mail>" --scopes workers --remote
+npx wrangler secrets-store secret create "<ID of the store>" --name "<vault.mail>" --scopes workers --remote
 ```
 
 ### 3. The buckets
 
-Each hosted place needs two buckets. The copies of the live board leave after 30 days, as [the data guide](data.md) promises to members. The practice copies leave after one day.
+Each board that is online needs two buckets, one for files and one for backups. Backups of the live board are deleted after 30 days, as [the data guide](data.md) promises members. Backups of the practice board are deleted after one day.
 
 ```
 npx wrangler r2 bucket create ll-bbs-files
@@ -76,36 +97,36 @@ npx wrangler r2 bucket lifecycle add ll-bbs-copies thirty-days --expire-days 30
 npx wrangler r2 bucket lifecycle add ll-bbs-copies-next one-day --expire-days 1
 ```
 
-Check the age and the scope of each rule in R2. [The release](../tools/release/road.ts) checks only for an enabled deletion rule on each copies bucket. A wrong age or a prefix that misses the copies can pass.
+Check in R2 that each rule has the right number of days and covers the whole bucket. [The release tool](../tools/release/road.ts) only checks that a deletion rule exists and is turned on, so it won’t notice a wrong number.
 
 ### 4. The secrets
 
-Each one is a line of at least 32 random characters, except the two lists of addresses. Make a different one for each name. Protect `NAMES_SECRET_1`. Without it the seal cannot open the stored addresses.
+`OPERATORS` and `INVITED` are lists of addresses. Every other secret is a line of at least 32 random characters, different each time. Keep a copy of `NAMES_SECRET_1` in a safe place, because the stored email addresses can’t be decrypted without it.
 
-| Worker | Secret | What it is |
+| Worker | Secret | What it does |
 |---|---|---|
-| `ll-bbs-seal` | `NAMES_SECRET_1` | seals the email addresses |
-| `ll-bbs` | `SESSION_SECRET_1` | signs the sessions and the links |
-| `ll-bbs` | `OPERATORS` | the addresses of the operators, with commas |
-| `ll-bbs` | `INVITED` | the addresses that may join while the board is closed, with commas. You can leave it out |
+| `ll-bbs-seal` | `NAMES_SECRET_1` | Encrypts the email addresses |
+| `ll-bbs` | `SESSION_SECRET_1` | Signs the sessions and the sign-in links |
+| `ll-bbs` | `OPERATORS` | Lists the operators’ addresses, separated with commas |
+| `ll-bbs` | `INVITED` | Lists the addresses that can join while the board is closed, separated with commas. Optional |
 
 ```
 npx wrangler secret put NAMES_SECRET_1 --name ll-bbs-seal
 ```
 
-Do the same for the practice place, with the names `ll-bbs-seal-next` and `ll-bbs-next`, and other values. The practice stand-in, `ll-bbs-stand-in-next`, has one secret, `SEED`.
+Do the same for the practice board, with `ll-bbs-seal-next`, `ll-bbs-next` and different values. The stand-in, `ll-bbs-stand-in-next`, has one secret, `SEED`.
 
-Check [which service closes](../SECURITY.md#service-access) when you see `SECRET_MISSING`. List the names on the affected Worker. For the seal use `ll-bbs-seal`.
+If you see `SECRET_MISSING`, a secret isn’t set. [Service access](../SECURITY.md#service-access) says which part of the board stops in each case. List the names that the Worker has, using `ll-bbs-seal` for the seal:
 
 ```
 npx wrangler secret list --name ll-bbs
 ```
 
-Restore the missing setting with its original value. Check [the running release](#check-the-running-release) and record any new Worker version as in [the operator change](#add-an-operator-or-take-one-away).
+Put the missing secret back with its original value. Then [check the running version](#check-the-running-version) and record the new version, as you would after [changing the operators](#add-or-remove-an-operator).
 
 ### 5. The first release
 
-Commit your files. Build without shipping first. Then ship to hosted practice. Check the result there before you ship the same commit to live. Use `--first` only for a new place with an empty release log.
+Commit your files, then start with a dry run, which builds the board without sending it. Send it to the practice board, look at the result, and send the same commit to the live board. Use `--first` only for a board that has no releases yet.
 
 ```sh
 node publish.mjs next --dry-run
@@ -113,75 +134,80 @@ node publish.mjs next --go --first "a new board"
 node publish.mjs live --go --first "a new board"
 ```
 
-A dry run can build uncommitted files and skip the commit check. A release requires a clean commit. It gathers problems across Workers, including settings, secrets, buckets and release history. It can reuse a successful check of the same commit with the same Node version for less than 12 hours. Live checks the practice record for each Worker.
+A dry run accepts files you haven’t committed. A real release doesn’t. It checks the settings, secrets, buckets and past releases of every Worker, and lists all the problems together. If the same commit passed the checks less than 12 hours ago with the same version of Node.js, the release uses that result. A release to the live board also checks that each Worker passed on the practice board.
 
-### 6. Open the doors
+### 6. Open the board
 
-With the default hosted settings the board is closed. Only addresses in `OPERATORS` or `INVITED` can join. Bulletin Boards opens with eight icons. The six language rooms sit inside Language Rooms. Support is on the home screen and opens from Help too. Community shows the [boards this member can find](areas/conf.md). Sign in with your own address and look around.
+A new board is closed, so only the addresses in `OPERATORS` and `INVITED` can join. Sign in with your own address and look around. Bulletin Boards has eight icons, and the six language rooms are inside **Language Rooms**. Support is on the home screen and in the Help menu. Community shows the [BBSs that a member can find](areas/conf.md).
 
-To open it to everybody, write `"OPENING": "open"` in the `vars` of your place and ship again. A request to the board queues the opening date and the first announcement. Look in the home folder. The News window has its own announcements.
+Read `/terms` and `/privacy` before you open. They describe this code as it is, and the laws of your country may require more.
 
-Read `/terms` and `/privacy` before you open. They describe this code as it is, and the laws of your country may ask for more.
+To open the board to everybody, write `"OPENING": "open"` in the `vars` of `place.json` and send a new version online. The next time somebody visits, the board records its opening date and publishes a first announcement in the home folder. The News window has its own announcements.
 
-### When a sign-in letter does not arrive
+### When a sign-in email doesn’t arrive
 
-A confirmation on the page tells you that the board received a request. Check the address, the wait on the page and whether the address may join. A repeated request during a wait need not produce a letter.
+The confirmation on the page only means that the board received the request. First check the address, whether it’s allowed to join, and whether the page asks the person to wait. If they ask again before the wait is over, the board may not send another email.
 
 | What you find | What to do |
 |---|---|
-| The seal cannot make an address print. | Check its [required bindings](../SECURITY.md#service-access). Restore service and request a new link. |
-| The log says `UNEXPECTED` with `ask-link`. | Check the address lookup and member service. If the member has no saved request, ask again after the wait. |
-| The log says `COUNT_REACHED` with `links-of-one`. | Use a valid link already sent or request one when the daily limit allows it. |
-| The log says `VENDOR_REFUSED`. | Check the seal’s mail log, vault access, sending domain and provider quota. A temporary failure leaves the letter for another attempt. |
-| The log says `OWED_REFUSED`. | The refusal ends this delivery. Correct the cause and request a fresh link. |
+| The seal can’t look up the address | Check the [settings it needs](../SECURITY.md#service-access). Once it works again, request a new link |
+| The log says `UNEXPECTED` with `ask-link` | The board couldn’t look up the address or reach the member’s data. If no request was saved for the member, ask again after the wait |
+| The log says `COUNT_REACHED` with `links-of-one` | This address reached its limit for the day. Use a link that was already sent, or ask again when the limit allows it |
+| The log says `VENDOR_REFUSED` | Resend refused the email. Check the seal’s log, its access to the Secrets Store, the sending domain and your Resend quota. If the problem is temporary, the board tries again |
+| The log says `OWED_REFUSED` | The email was refused for good. Fix the cause and request a new link |
 
-Set `LIMITS.letters` to a whole number from 1 to 100,000 within the mail plan. Newcomers can use three quarters of the daily budget, rounded down with a minimum of one. Each address has a separate limit of 20 links a day. The first ten links per operator use a separate budget within that limit. Allow for these and for alerts, which go directly through the seal to each operator.
+`LIMITS.letters` is the number of emails the board can send each day. Set it to a whole number from 1 to 100,000 that your Resend plan allows.
+
+- New members can use up to three quarters of that number.
+- Each address can receive 20 links a day.
+- The first ten links of each operator come from a separate allowance, so operators can still sign in when the daily number is used up.
+- Alerts to operators don’t count towards the limit, so leave room for them in your plan.
 
 ## Every day
 
 ![The Operator’s Console, with the reports in the middle and the switches below](pictures/screen-console.png)
 
-Choose **Service → Operator’s Console** to find the reports, members, notices, switches and the log.
+Choose **Service → Operator’s Console**. This is where you’ll find the reports, the members, the notices, the switches and the log.
 
-| You want to | Where |
+| What you want to do | Where to do it |
 |---|---|
-| Answer a report | Reports. Choose a decision and write its reason. The member who reported receives the answer |
-| Remove, fold or restore an item | in its report |
-| Suspend a member, for some days or until you decide | Members, or the report. They can still copy and delete their account |
-| Bar an address | Members, or the report. The account closes, and the same address cannot join again |
-| Lift the bar of an address | Members. When the account has ended, type the address |
-| Tell something to everybody | Notice to Everyone. It shows on every open page |
-| Stop new members for a while | the switch of the sign-ups. Somebody who has a link and no name yet waits too. The addresses of `OPERATORS` and `INVITED` still join |
-| Read the first messages of new members before the others do | the switch that makes them wait |
-| See who decided what | the log |
+| Answer a report | **Reports**. Choose a decision and write your reason. The member who sent the report receives the answer |
+| Remove, fold or restore an item | In the report about that item |
+| Suspend a member, for a few days or until you decide | **Members**, or the report. They can still copy and delete their account |
+| Bar an address | **Members**, or the report. The account closes, and nobody can join again with that address |
+| Let a barred address back in | **Members**. If the account no longer exists, type the address |
+| Tell something to everybody | **Notice to Everyone**. It appears on every open page |
+| Stop new members for a while | The sign-up switch. It also holds people who have a link but haven’t chosen a name. The addresses in `OPERATORS` and `INVITED` can still join |
+| Read the first messages of new members before they’re published | The switch that makes them wait |
+| See who decided what | The log |
 
-Each decision asks for a reason and is written in the log. So is each opening of a reported message, post or chat line. The console offers no command to edit the log. Keep names out of reasons because the people concerned read them. The log substitutes member numbers for recognised names and covers email addresses.
+Every decision asks for a reason, which is written in the log. The log also records each time an operator opens a reported message, post or chat line, and the console has no command to change it.
+
+The people concerned can read your reasons, so don’t write names in them. If you do, the log replaces the names it recognizes with member numbers and hides email addresses.
 
 ### Accounts and access
 
-An operator can close a report about themself, and the log shows who decided. When there are two operators, let the other one judge it.
+**Reports about an operator.** An operator can close a report about themself, and the log shows it. If there are two of you, let the other one decide. An operator can’t suspend, bar or delete another operator until that person’s address is taken out of `OPERATORS`.
 
-An operator cannot suspend, bar or erase another operator. Take the address out of `OPERATORS` first.
+**Removing something.** When you remove a file, you remove the whole message that contains it, with its text and its other files. The text of a removed post is deleted after 30 days, and you can’t bring it back after that. A chat line is deleted 30 days after it was written. You can still close a report about a text that’s gone.
 
-A file is removed with the whole message that contains it, its words and its other files included. The text of a removed post leaves after 30 days, and you cannot show it again after that. A chat line leaves its room 30 days after it was said. You can still close a report about a text that has left.
+**Barring an address.** A bar applies to one address. The same person can return with another one, or with a variation such as `name+tag@example.com`. If that happens, hold the first messages of new members, or stop sign-ups for a while.
 
-A bar holds one address. The same person can come back with another address, or with a tag in the same one, as `name+tag@example.com`. When that happens, make the first messages of new members wait, or stop the sign-ups for a while.
+**Suspending a member.** A suspended member can delete their account, then join again with the same address. If you want to keep that address out, bar it while the account still exists.
 
-A suspended member can delete their account, then join again with the same address. To keep that address out, bar it while the account is still there. A suspension never takes the place of a bar.
+**Ending an account.** If you delete the account of a suspended member, they receive your reason in their last email. Their name is then replaced with “Former member” in the reasons kept in the log and in the reports.
 
-When you erase the account of a suspended member, your reason goes to them in the last letter. When an account ends, the name of the member leaves every reason of the log and of the reports, and “Former member” stands in its place.
+**Making a conference private.** When a conference becomes private, visitors lose access to it. If it’s opened again later, an operator can give them access back. Members who can read a whole message can open its files. Visitors and suspended members can only read the text.
 
-A conference that becomes private takes the access of visitors away. An operator can give it again once the conference is open. Every member who can read a whole message can open its files. A visitor and a suspended member read the words alone.
+**When a barred person writes to you.** They may ask for a copy of their account, or for its deletion. For a copy, restore the account, then suspend it and give your reason. The person can then sign in and copy or delete the account, but can’t write. Once they have their copy, bar the address again if it must stay out. You can also delete the account yourself when they ask for it. The board keeps the print of the address, so the bar still works.
 
-A barred person can ask you for a copy of their account, or for its deletion. Restore the account, then suspend it with your reason. The member can sign in and copy or delete the account while writing stays closed. Bar the address again when they have their copy, if it must stay out. You can also erase the account yourself when they ask for it, and the print of the address stays.
-
-While the only controller of a private conference is suspended or barred, nobody runs it, and that includes you. Once their account is erased, the console marks it « no controller » in « Messages to approve », and you can read it and give that role to somebody.
+**When a private conference has nobody in charge.** If its only controller is suspended or barred, nobody runs it, and you can’t open it either. Once that person’s account is deleted, the console marks the conference « no controller » in « Messages to approve ». You can then read it and give the controller role to somebody.
 
 ### Reports and replies
 
-Three reports by three members who joined more than a week ago fold a post, a chat line or a file of a conference by themselves. It stays folded until you decide. A private message and a profile never fold.
+If three members who joined more than a week ago report the same post, chat line or conference file, the board folds it automatically. It stays folded until you decide. Private messages and profiles are never folded this way.
 
-An answer keeps the title of the post and the words that it quotes. After a post is removed or sealed, read the answers under it, report each one that repeats what had to go, and decide on it in the same way.
+A reply keeps the title of the post and the words it quotes. After you remove or seal a post, read the replies under it. Report each one that repeats what had to go, and decide on it in the same way.
 
 ### An item that may harm a child
 
@@ -212,80 +238,89 @@ The terms, the privacy page and the letter to a barred person promise five thing
 
 ## Share a link
 
-Each address opens its window. A visitor who needs an account signs in first, and the window opens after.
+Each address opens a window. If it needs an account, visitors sign in first and the window opens afterwards.
 
-| Address | What opens |
+| Address | What it opens |
 |---|---|
-| `/news`, `/news/4` | the announcements, and announcement 4 |
+| `/news`, `/news/4` | The announcements, or announcement 4 |
 | `/board` | Bulletin Boards |
-| `/board/introduce-yourself`, `/board/introduce-yourself/12` | a board, and its message 12. The names are in [the list of board names](../workers/bbs/src/words/links.ts) |
-| `/user-guide`, `/user-guide/7` | the User Guide, and its page 7 |
-| `/bbs/the-night-pier` | the BBS named « The Night Pier » |
-| `/community`, `/chat`, `/calendar`, `/files`, `/directory`, `/search`, `/mail`, `/settings` | the window of that name |
+| `/board/introduce-yourself`, `/board/introduce-yourself/12` | A conference, or its message 12. See [the list of names](../workers/bbs/src/words/links.ts) |
+| `/user-guide`, `/user-guide/7` | The User Guide, or its page 7 |
+| `/bbs/the-night-pier` | The BBS named « The Night Pier » |
+| `/community`, `/chat`, `/calendar`, `/files`, `/directory`, `/search`, `/mail`, `/settings` | The window with that name |
 
-A board that you make later is at `/c/` and its number.
+A conference that you create later has the address `/c/` followed by its number.
 
-## Add an operator, or take one away
+## Add or remove an operator
 
-Change the secret `OPERATORS`. A new operator signs in again to receive the console. The [staff gate](../workers/bbs/src/ops/gate.ts) checks the current address list and the right in `Access` on each request. Somebody who is no longer in the list loses the console at their next request. Keep at least one address in the list. An empty list closes the [registered doors](../SECURITY.md#service-access).
+Change the secret `OPERATORS`, then record the new version.
 
 ```
 npx wrangler secret put OPERATORS --name ll-bbs
 node publish.mjs live --note "a new operator" --only bbs --go
 ```
 
-The second command writes the new version in the log of releases. Without it, the next release stops, because it finds a version that it does not know.
+Don’t skip the second command. Without it, your next release stops, because it finds a version that isn’t in the list of releases.
 
-## Ship a change
+A new operator has to sign in again to see the console. The board [checks the list](../workers/bbs/src/ops/gate.ts) at each request, so a person you remove loses the console right away. Always keep at least one address in the list. If it’s empty, [the board stops answering](../SECURITY.md#service-access).
 
-Commit it, then ship it to `next` and to `live`.
+## Send a new version online
+
+Commit your change, send it to the practice board (`next`), then to the live board.
 
 ```
 node publish.mjs next --go
 node publish.mjs live --go
 ```
 
-For a live Worker with a previous release and a return class other than A, include a line like this in the commit message. Explain what remains after a return.
+The release tool gives each change a class, from A to D, that says how safely the board can go back to the version before it. If the class isn’t A and the live board already has a previous release, add a line like this one to your commit message. It explains what would remain after going back.
 
 ```
 Stays: the new column of the reports, which the version before does not read
 ```
 
-The release checks each Worker after shipping it. Practice rehearses a return and comes forward again when there is an earlier successful commit and the class allows it. It skips classes C and D.
+The release tool checks each Worker after sending it. On the practice board, it also rehearses going back and forward again, if an earlier version exists and the class is A or B.
 
-### Check the running release
+### Check the running version
 
-Read the log for the affected place. Compare each Worker’s version and commit with the version serving there.
+Compare the version and commit of each Worker in the list of releases with what’s running.
 
 ```sh
 node publish.mjs next --log
 node publish.mjs live --log
 ```
 
-For the board, `GET /health` returns `name`, `version` and `tag`. A release uses the first 12 characters of the commit as the tag. Missing metadata can leave the tag empty. Adding `?commit` changes nothing. The path works from every country and needs the [board settings](../SECURITY.md#service-access).
+To see what the board itself is running, open `/health`. It answers with `name`, `version` and `tag`, where the tag is the first 12 characters of the commit. The tag can be empty if that information is missing. Unlike the rest of the board, `/health` answers visitors from every country. It still needs the [board’s settings](../SECURITY.md#service-access).
 
-A failed check can trigger a return of that Worker. Classes C and D and an uncertain verdict stop automatic return. A result of `returned` confirms a return. With `stopped`, check every Worker before trying again. Earlier Workers may already serve the new version. A group return skips the stand-in. It leaves a new seal or telemetry Worker on its first version if it has only one recorded commit. The board is still a return target.
+If a check fails after a release, the tool can take that Worker back to its previous version. It doesn’t do so for classes C and D, or when the result of the check is unclear.
 
-Check [object wait times](architecture.md#request-path) before changing `PATIENCE`. Its hosted setting is 1.
+- `returned` means that the Worker is back on its previous version.
+- `stopped` means that you have to look at every Worker before you try again, because some may already run the new version.
 
-## The telemetry
+When several Workers go back together, the stand-in isn’t included. A seal or Telemetry Worker that has only one recorded version stays on it, and the board still goes back.
 
-[Telemetry](telemetry.md) explains the three pages, what each figure means and what to do about it. This part covers the settings and the faults.
+Before you change `PATIENCE`, read [how long the board waits for an object](architecture.md#request-path). It’s set to 1 online.
 
-Open **Operator’s Console → Telemetry** for requests, objects and files. Practice includes the listener. To ship it before the board on live, add this field to the place file.
+## Telemetry settings
+
+[The telemetry guide](telemetry.md) explains the three pages, what each number means and what to do about it. This section covers the settings and the faults.
+
+The practice board always has Telemetry. To have it on the live board, add this field to `place.json` and send a new version online.
 
 ```
 "telemetry": { "live": true }
 ```
 
-The listener needs no secret or public address. Set the live option to `false` and ship to remove it. A return restores the bindings of the selected board version. An older version can hide the window while the listener still counts. A new release sets both together.
+It needs no secret and no public address. To turn it off, set it to `false` and send a new version.
+
+If you go back to a version of the board from before Telemetry was turned on, the window disappears but the counting goes on. The next release puts both back in step.
 
 | What you see | What to check |
 |---|---|
-| No Telemetry button | Check the operator’s access and whether the board reports a telemetry binding. Omitting the option disables it on live only. |
-| Empty columns | Check when collection starts. Earlier periods have no measurement. A missed run or a sum lost after retries can also leave a gap. Look for `STORE_FAILED` on `Counts` before drawing conclusions about availability. |
-| Old object or file totals | Check the last completed [nightly count](architecture.md#what-is-counted). Watch saves its place between pages and reports a whole night together. |
-| No recent sweep | A `job: sweep` entry sums minute buckets from the start of the minute one hour ago. It schedules another hour only while doors, objects, nights or versions still have rows. |
+| There’s no Telemetry button | Whether you’re signed in as an operator, and whether Telemetry is turned on for the live board |
+| Some columns are empty | When counting started, because earlier periods have no numbers. Lost batches can also leave a gap. Look for `STORE_FAILED` on `Counts` before you conclude that the board was unreachable |
+| The totals for objects or files are old | When the last [nightly count](architecture.md#what-is-counted) finished. `Watch` sends the totals of a night only once it has gone through everything |
+| There’s no recent `job: sweep` in the log | Whether the board has received any requests lately. Once an hour, this job logs the number of requests of the past hour and deletes the numbers that are too old to keep. It stops when no numbers are left |
 
 ## Go back
 
@@ -294,34 +329,32 @@ node publish.mjs live --back
 node publish.mjs live --back --go --why "<the reason>"
 ```
 
-The first command previews the return. Check the target, then give a reason in the second command. A return changes the running version and leaves stored rows and files in place.
+The first command shows which version you’d go back to. If it’s the right one, run the second command with your reason. Going back changes the version that runs. The messages, members and files stay as they are.
 
 ## When something goes wrong
 
-The board alerts the operators when a new kind of trouble appears. The first window of the console shows what is still open. After five report calls in the last hour, an ordinary report waits. Each call can reach several operators. A sealed case bypasses the wait and counts towards it.
+The board emails the operators when a new kind of problem appears, and the first window of the console shows the problems that are still open. Once five alerts about reports have gone out in an hour, the next ordinary report waits. A report about an item that may harm a child never waits, but it counts as one of the five.
 
-| The letter says | What to do |
+| The email says | What to do |
 |---|---|
-| Some requests could not be answered | Read the log of the Worker at that time. If it began with a release, go back |
-| Work has waited for more than an hour | Read the log for `OWED_LATE` and `JOB_FAILED`. The work is kept and tried again |
-| The copy of the night failed | Look at the bucket of the copies. The copy is tried again each hour |
-| An object is too big for the copy of the night | It has no new copy, and its last one expires under the [bucket rule](#3-the-buckets). When it is a conference, open a second one for what comes next: see [Capacity](capacity.md). The copy is tried again each night, and the object can pause answers for up to 20 seconds during a large copy |
-| No copy is recent enough | Look at the bucket and at the log of the Worker |
-| One place has asked for sign-in links up to its limit | Nothing, unless it lasts. Look at the reports and at the new accounts of the day |
-| The letters of today are used up | Raise `LIMITS.letters` when your plan at Resend allows it, or wait for tomorrow. Check the separate [operator allowance](#when-a-sign-in-letter-does-not-arrive) |
+| Some requests could not be answered | Read the log of the Worker at that time. If the trouble began with a release, go back |
+| Work has waited for more than an hour | Look for `OWED_LATE` and `JOB_FAILED` in the log. The work is saved, and the board tries again |
+| The copy of the night failed | Look at the backup bucket. The board tries the backup again each hour |
+| An object is too big for the copy of the night | It has no new backup, and its last one will be deleted under the [bucket rule](#3-the-buckets). If it’s a conference, open a second one for new messages, as explained in [Capacity](capacity.md). The board tries again each night, and that conference can stop answering for up to 20 seconds during a large backup |
+| No copy is recent enough | Look at the backup bucket and at the log of the Worker |
+| One place has asked for sign-in links up to its limit | Nothing, unless it lasts. Then look at the reports and at the accounts created that day |
+| The letters of today are used up | Raise `LIMITS.letters` if your Resend plan allows it, or wait until tomorrow. Operators have a [separate allowance](#when-a-sign-in-email-doesnt-arrive) |
 
-Once a week, look for `CEILING_NEAR` in the log of the Worker. It says that an object has reached half of a ceiling, and [Capacity](capacity.md) says what to do.
+Once a week, look for `CEILING_NEAR` in the log of the Worker. It means that an object has reached half of one of its limits. [Capacity](capacity.md) says what to do.
 
-## Copies
+## Backups
 
-[Objects with the copy layer](../workers/bbs/src/kept.ts) request a night copy on change and renew after 14 days. Access, Watch, Tries and PrintIndex lack this layer. Member copies omit sessions, sign-in links and portal state. Check the [bucket rules](#3-the-buckets) before relying on an older copy.
+The board makes a nightly backup of each Durable Object that [has this feature](../workers/bbs/src/kept.ts) and has changed. If nothing changes, it makes a new one after 14 days. `Access`, `Watch`, `Tries` and `PrintIndex` aren’t backed up. A member’s backup leaves out sessions, sign-in links and the connection to the portal. The backups list the files, and the files themselves stay in the bucket `FILES`.
 
-There is no command here to restore a live board. Prepare a procedure and rehearse it in the practice place before relying on recovery. The [copy methods](../hub-core/object/copy.ts) work on one object at a time.
+There’s no command that restores a live board. If you want to rely on the backups, write your own procedure and rehearse it on the practice board first. The [functions that read a backup](../hub-core/object/copy.ts) work on one object at a time.
 
-1. Identify the class, object name and time. Check the copy list and which original files remain in `FILES`. Use `loadCopy` for a saved copy or `returnTo` for a moment within the last 30 days.
-2. Keep the object closed. Read `copyState` and wait for loading and table changes to finish.
-3. Reconcile later erasures, work already sent, the highest number seen outside the object and any newer files. Review newer records before acknowledging them. Supply these details to `reopen`. Check the [limits after recovery](data.md#recovery) before restoring access.
+1. Find the class of the object, its name and the moment you want to return to. Check which backups exist and which of its files are still in `FILES`. Use `loadCopy` for a saved backup, or `returnTo` for any moment in the last 30 days.
+2. Keep the object closed. Read `copyState`, and wait until the loading and the changes to the tables are finished.
+3. Work out what happened after the backup: accounts that were deleted, work that was already sent, the highest number seen outside the object, and newer files. Look at newer records before you accept their loss. Give these details to `reopen`. Before you let people back in, check [the limits after a recovery](data.md#after-a-recovery).
 
-[Exercise 56](../tools/accept/56.mjs) uses a local practice tool to restore a conference and a MailBox. It gives an empty list of erasures and checks two files still in their bucket. It does not test a return to a moment in time.
-
-Night copies contain file records. The original bytes stay in `FILES`.
+[Exercise 56](../tools/accept/56.mjs) restores a conference and a MailBox on your own computer. It assumes that no account was deleted since the backup, and checks two files that are still in their bucket. It doesn’t test `returnTo`.

@@ -322,7 +322,7 @@ Aucune commande ne sert ici à restaurer un BBS en service. Préparez une procé
 
 1. Trouvez la classe, le nom de l’objet et le moment. Vérifiez la liste des copies et quels fichiers d’origine restent dans `FILES`. Utilisez `loadCopy` pour une copie enregistrée ou `returnTo` pour un moment des 30 derniers jours.
 2. Gardez l’objet fermé. Lisez `copyState` et attendez la fin du chargement et des changements aux tables.
-3. Tenez compte des suppressions faites depuis, du travail déjà envoyé, du numéro le plus élevé vu en dehors de l’objet et de tout fichier plus récent. Examinez les entrées plus récentes avant de les accepter. Fournissez ces renseignements à `reopen`. Vérifiez les [limites après une récupération](../data.md#recovery) (en anglais) avant de rétablir l’accès.
+3. Tenez compte des suppressions faites depuis, du travail déjà envoyé, du numéro le plus élevé vu en dehors de l’objet et de tout fichier plus récent. Examinez les entrées plus récentes avant de les accepter. Fournissez ces renseignements à `reopen`. Vérifiez les [limites après une récupération](../data.md#after-a-recovery) (en anglais) avant de rétablir l’accès.
 
 [L’exercice 56](../../tools/accept/56.mjs) utilise un outil d’essai local pour restaurer un babillard et une Boîte aux lettres. Il donne une liste de suppressions vide et vérifie deux fichiers qui sont encore dans leur bucket. Il ne teste pas un retour à un moment précis.
 

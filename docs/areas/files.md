@@ -1,40 +1,41 @@
 # Attachments and File Library
 
-Choose **Attach a File…** in a draft. The attachment row shows progress. Open an attached photo to see it in the picture viewer.
+A member chooses **Attach a File…** in a draft and sees the progress of the upload. When they open an attached photo, it appears in the picture viewer.
 
 ## Files
 
-| File | Purpose |
+| File | What it does |
 |---|---|
-| [files/attach.ts](../../workers/bbs/app/files/attach.ts) and [files/uploads.ts](../../workers/bbs/app/files/uploads.ts) | The chooser adds a row. The uploader prepares the file and sends missing parts. |
-| [files/photo.ts](../../workers/bbs/app/files/photo.ts) and [files/viewer.ts](../../workers/bbs/app/files/viewer.ts) | The first removes photo metadata where possible. The second displays pictures, text, audio and video. |
-| [files/doors.ts](../../workers/bbs/src/files/doors.ts) and [files/parts.ts](../../workers/bbs/src/files/parts.ts) | These files route uploads, complete the file in the bucket and check its contents. |
-| [files/person.ts](../../workers/bbs/src/files/person.ts) and [files/kinds.ts](../../workers/bbs/src/files/kinds.ts) | The member layer records progress. The type rules check the bytes and extension. |
+| [files/attach.ts](../../workers/bbs/app/files/attach.ts) and [files/uploads.ts](../../workers/bbs/app/files/uploads.ts) | Add the file to the message, prepare it and send the parts that are missing |
+| [files/photo.ts](../../workers/bbs/app/files/photo.ts) and [files/viewer.ts](../../workers/bbs/app/files/viewer.ts) | The first removes hidden information from photos when it can. The second shows pictures, text, sound and video |
+| [files/doors.ts](../../workers/bbs/src/files/doors.ts) and [files/parts.ts](../../workers/bbs/src/files/parts.ts) | Receive the parts, complete the file in the bucket and check its contents |
+| [files/person.ts](../../workers/bbs/src/files/person.ts) and [files/kinds.ts](../../workers/bbs/src/files/kinds.ts) | Record the progress of the upload, and check the type of the file from its bytes and its extension |
 
-## Data owner
+## Stored data
 
-`Person.uploads` identifies the member’s file. `Person.upload_parts` records part numbers and bucket tags. The bytes go to `FILES`. The bucket’s hold records link the file to places that use it. See the [store register](../../workers/bbs/stores.txt#L71-L78).
+`Person.uploads` lists the member’s files, and `Person.upload_parts` the number and bucket tag of each part. The file itself is in the bucket `FILES`. Other records in the bucket link the file to the places that use it. See the [register](../../workers/bbs/stores.txt#L71-L78).
 
-## Doors
+## Routes
 
-`POST /api/files` counts `upload`. File changes and attachment downloads require `member`. `GET /api/conferences/:id/library` is an open route for listing files. See the [door table](../../workers/bbs/doors.txt#L96-L106).
+`POST /api/files` is limited by the counter `upload`. Changing a file or downloading an attachment requires `member`. `GET /api/conferences/:id/library`, which lists files, is an open route. See the [list](../../workers/bbs/doors.txt#L96-L106).
 
-## From the click to the store
+## What happens when a member attaches a photo
 
-1. Select a photo. The page prepares the bytes and sends the identifier, name and size to start an upload. The member object records the upload.
-2. Each `PUT /api/files/:id/parts/:n` writes a part to the bucket. The member object records its tag. After a break the page can ask which parts are present.
-3. `POST /api/files/:id/finish` completes the upload and checks the stored file. The page can use the draft attachment route to open the saved picture.
+1. The page prepares the photo, then sends its identifier, name and size to start the upload. The member’s object records it.
+2. Each `PUT /api/files/:id/parts/:n` saves one part in the bucket, and the member’s object records its tag. If the connection breaks, the page can ask which parts have arrived.
+3. `POST /api/files/:id/finish` completes the upload and checks the file. The page can then open the saved photo from the draft.
 
-## Protection
+## Access and errors
 
-The door checks the member’s right again during upload. A missing upload at the bucket can require a fresh start. See [file privacy and access](../data.md#files) before changing photo handling.
+The board checks the member’s rights again during the upload. If the bucket no longer has the upload, it may have to start again from the beginning. Before you change the way photos are handled, read [what the data guide says about files](../data.md#files).
 
 ## Tests
 
-[files/upload.test.ts](../../test/files/upload.test.ts) covers interrupted and repeated parts. [files/download.test.ts](../../test/files/download.test.ts) covers access to stored files.
+[files/upload.test.ts](../../test/files/upload.test.ts) covers interrupted uploads and parts sent twice. [files/download.test.ts](../../test/files/download.test.ts) covers who can open a file.
 
 ## Where to start a change
 
-Start in the uploader for progress and retries. Check the part handler and the member’s record together for completion problems.
+- For progress and new attempts, start in `files/uploads.ts`.
+- If an upload doesn’t complete, look at `files/parts.ts` and the member’s record together.
 
-[All areas and shared files](README.md)
+[All the area guides](README.md)

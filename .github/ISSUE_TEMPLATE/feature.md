@@ -1,16 +1,16 @@
 ---
 name: A feature
-about: Something that the board does not do
+about: Something you’d like the board to do
 ---
 
-## Task
+## What you want to do
 
-What does a person want to do? Give the [roadmap number](../../ROADMAP.md) if there is one.
+Describe what a person would like to do. If the idea is in [the roadmap](../../ROADMAP.md), give its number.
 
-## Window
+## Where it happens
 
-Where do they start and how do they do it today?
+Which window would they start in, and how do they manage today?
 
-## Result
+## What should change
 
-What should the person see or be able to do when the change works?
+What would the person see, or be able to do, once this is built?
